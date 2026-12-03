@@ -1,0 +1,233 @@
+{
+  "clipId": "short-vws3dplpexo",
+  "source": {
+    "studio": "https://shizen-studio.vercel.app/experiments/clips/short-vws3dplpexo",
+    "public": "https://shizen-studio.vercel.app/api/public/clips/short-vws3dplpexo",
+    "pulled": "2026-12-03"
+  },
+  "level": "N5",
+  "media": {
+    "videoId": "vwS3DPLpExo",
+    "start": 0,
+    "end": 25.408,
+    "title": "【天才娘vsママ】こんなことある？😳 #shorts #おもしろ",
+    "channel": "Take & Mei Story たけめい ストーリー",
+    "thumbnail": "https://i.ytimg.com/vi/vwS3DPLpExo/hqdefault.jpg"
+  },
+  "lines": [
+    {
+      "jp": "ママ、どっちにする？",
+      "en": "Mama, which one should we get?",
+      "start": 0.055,
+      "end": 1.275,
+      "tokens": [
+        {
+          "surface": "ママ",
+          "start": 0.055,
+          "end": 0.295
+        },
+        {
+          "surface": "どっち",
+          "start": 0.495,
+          "end": 0.855
+        },
+        {
+          "surface": "に",
+          "start": 0.895,
+          "end": 0.955
+        },
+        {
+          "surface": "する",
+          "start": 1.015,
+          "end": 1.275
+        }
+      ]
+    },
+    {
+      "jp": "ケンタッキーとマック？",
+      "en": "Kentucky or McDonald's?",
+      "start": 1.816,
+      "end": 3.116,
+      "tokens": [
+        {
+          "surface": "ケンタッキー",
+          "start": 1.816,
+          "end": 2.536
+        },
+        {
+          "surface": "と",
+          "start": 2.576,
+          "end": 2.656
+        },
+        {
+          "surface": "マック",
+          "start": 2.716,
+          "end": 3.116
+        }
+      ]
+    },
+    {
+      "jp": "早く決めて",
+      "en": "Hurry up and decide.",
+      "start": 3.216,
+      "end": 4.636,
+      "tokens": [
+        {
+          "surface": "早く",
+          "reading": "はやく",
+          "start": 3.216,
+          "end": 4.256
+        },
+        {
+          "surface": "決めて",
+          "reading": "きめて",
+          "start": 4.296,
+          "end": 4.636
+        }
+      ]
+    },
+    {
+      "jp": "じゃあ、ケンタッキーで",
+      "en": "Well then, Kentucky it is.",
+      "start": 5.077,
+      "end": 6.577,
+      "tokens": [
+        {
+          "surface": "じゃあ",
+          "start": 5.077,
+          "end": 5.197
+        },
+        {
+          "surface": "ケンタッキー",
+          "start": 5.657,
+          "end": 6.397
+        },
+        {
+          "surface": "で",
+          "start": 6.457,
+          "end": 6.577
+        }
+      ]
+    },
+    {
+      "jp": "ああ、おいしそう",
+      "en": "Ah, it looks delicious.",
+      "start": 7.197,
+      "end": 8.498,
+      "tokens": [
+        {
+          "surface": "ああ",
+          "start": 7.197,
+          "end": 7.577
+        },
+        {
+          "surface": "おいしそう",
+          "start": 7.837,
+          "end": 8.498
+        }
+      ]
+    },
+    {
+      "jp": "いただきまーす",
+      "en": "Let's eat!",
+      "start": 11.279,
+      "end": 14.26,
+      "tokens": [
+        {
+          "surface": "いただきまーす",
+          "start": 11.279,
+          "end": 14.26
+        }
+      ]
+    },
+    {
+      "jp": "えっ？サラダ？",
+      "en": "Huh? A salad?",
+      "start": 14.64,
+      "end": 15.72,
+      "tokens": [
+        {
+          "surface": "えっ",
+          "start": 14.64,
+          "end": 15.4
+        },
+        {
+          "surface": "サラダ",
+          "start": 15.42,
+          "end": 15.72
+        }
+      ]
+    },
+    {
+      "jp": "残念でした",
+      "en": "Too bad.",
+      "start": 17.16,
+      "end": 18.561,
+      "tokens": [
+        {
+          "surface": "残念",
+          "reading": "ざんねん",
+          "start": 17.16,
+          "end": 17.881
+        },
+        {
+          "surface": "でした",
+          "start": 18.001,
+          "end": 18.561
+        }
+      ]
+    },
+    {
+      "jp": "えー、それ私のケンタッキーじゃない？",
+      "en": "What, isn't that my Kentucky?",
+      "start": 19.261,
+      "end": 21.862,
+      "tokens": [
+        {
+          "surface": "えー",
+          "start": 19.261,
+          "end": 19.541
+        },
+        {
+          "surface": "それ",
+          "start": 19.961,
+          "end": 20.181
+        },
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "start": 20.221,
+          "end": 20.541
+        },
+        {
+          "surface": "の",
+          "start": 20.582,
+          "end": 20.642
+        },
+        {
+          "surface": "ケンタッキー",
+          "start": 20.722,
+          "end": 21.282
+        },
+        {
+          "surface": "じゃない",
+          "start": 21.302,
+          "end": 21.862
+        }
+      ]
+    },
+    {
+      "jp": "うま",
+      "en": "Delicious.",
+      "start": 23.522,
+      "end": 23.843,
+      "tokens": [
+        {
+          "surface": "うま",
+          "start": 23.522,
+          "end": 23.843
+        }
+      ]
+    }
+  ]
+}

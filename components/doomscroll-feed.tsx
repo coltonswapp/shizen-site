@@ -1,218 +1,428 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import clip from "@/content/demo/clip-kfc-or-mac.json";
 
 type Token = {
-  text: string;
+  surface: string;
   reading?: string;
+  start: number;
+  end: number;
 };
 
 type Line = {
-  time: string;
+  jp: string;
+  en: string;
+  start: number;
+  end: number;
   tokens: Token[];
-  english: string;
-  hit?: number;
 };
 
-const CLIP = {
-  poster: "/assets/places/store.jpg",
-  elapsed: "0:09 / 0:24",
-  lines: [
-    {
-      time: "0:02",
-      tokens: [
-        { text: "今日", reading: "きょう" },
-        { text: "の" },
-        { text: "ランチ" },
-        { text: "は" },
-        { text: "コンビニ" },
-        { text: "で" },
-        { text: "済ませた", reading: "すませた" },
-        { text: "。" },
-      ],
-      english: "I grabbed lunch at the convenience store.",
-    },
-    {
-      time: "0:07",
-      tokens: [
-        { text: "この" },
-        { text: "お茶", reading: "おちゃ" },
-        { text: "、" },
-        { text: "めっちゃ" },
-        { text: "美味しい", reading: "おいしい" },
-        { text: "。" },
-      ],
-      english: "This tea is really good.",
-      hit: 4,
-    },
-    {
-      time: "0:11",
-      tokens: [
-        { text: "次", reading: "つぎ" },
-        { text: "は" },
-        { text: "駅", reading: "えき" },
-        { text: "の" },
-        { text: "近く", reading: "ちかく" },
-        { text: "を" },
-        { text: "歩いて", reading: "あるいて" },
-        { text: "みる。" },
-      ],
-      english: "Next I’ll walk around near the station.",
-    },
-  ] satisfies Line[],
+type Entry = {
+  reading: string;
+  lemma: string;
+  romaji: string;
+  gloss: string;
+  note: string;
 };
 
-function Word({ token, hit }: { token: Token; hit?: boolean }) {
-  const body = token.reading ? (
-    <ruby>
-      {token.text}
-      <rt>{token.reading}</rt>
-    </ruby>
-  ) : (
-    token.text
-  );
-  return <span className={hit ? "w hit" : "w"}>{body}</span>;
+type YTPlayer = {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  getCurrentTime: () => number;
+  getPlayerState: () => number;
+  destroy: () => void;
+};
+
+const PLAYING = 1;
+const END = clip.media.end;
+
+const dict: Record<string, Entry> = {
+  ママ: {
+    reading: "ママ",
+    lemma: "ママ",
+    romaji: "mama",
+    gloss: "mom; mama",
+    note: "What the kid calls her.",
+  },
+  どっち: {
+    reading: "どっち",
+    lemma: "どっち",
+    romaji: "dotchi",
+    gloss: "which one",
+    note: "Casual どちら. どっちにする: which should we pick?",
+  },
+  に: {
+    reading: "に",
+    lemma: "に",
+    romaji: "ni",
+    gloss: "to",
+    note: "Marks the choice in どっちにする.",
+  },
+  する: {
+    reading: "する",
+    lemma: "する",
+    romaji: "suru",
+    gloss: "to do; to pick",
+    note: "Here: decide on one.",
+  },
+  ケンタッキー: {
+    reading: "ケンタッキー",
+    lemma: "ケンタッキー",
+    romaji: "kentakkī",
+    gloss: "KFC",
+    note: "Kentucky Fried Chicken, as people say it.",
+  },
+  と: {
+    reading: "と",
+    lemma: "と",
+    romaji: "to",
+    gloss: "and; or",
+    note: "Joins the two options.",
+  },
+  マック: {
+    reading: "マック",
+    lemma: "マック",
+    romaji: "makku",
+    gloss: "McDonald's",
+    note: "Casual. マクドナルド clipped.",
+  },
+  早く: {
+    reading: "はやく",
+    lemma: "早く",
+    romaji: "hayaku",
+    gloss: "quickly; hurry up",
+    note: "",
+  },
+  決めて: {
+    reading: "きめて",
+    lemma: "決めて",
+    romaji: "kimete",
+    gloss: "decide",
+    note: "て-form of 決める, telling her to pick.",
+  },
+  じゃあ: {
+    reading: "じゃあ",
+    lemma: "じゃあ",
+    romaji: "jā",
+    gloss: "well then",
+    note: "Casual では. She's settling it.",
+  },
+  で: {
+    reading: "で",
+    lemma: "で",
+    romaji: "de",
+    gloss: "with; it is",
+    note: "ケンタッキーで: Kentucky it is.",
+  },
+  ああ: {
+    reading: "ああ",
+    lemma: "ああ",
+    romaji: "ā",
+    gloss: "ah",
+    note: "A little sound of noticing.",
+  },
+  おいしそう: {
+    reading: "おいしそう",
+    lemma: "おいしそう",
+    romaji: "oishisō",
+    gloss: "looks tasty",
+    note: "そう: it looks that way.",
+  },
+  いただきまーす: {
+    reading: "いただきまーす",
+    lemma: "いただきます",
+    romaji: "itadakimāsu",
+    gloss: "let's eat",
+    note: "いただきます, stretched.",
+  },
+  えっ: {
+    reading: "えっ",
+    lemma: "えっ",
+    romaji: "e",
+    gloss: "huh?",
+    note: "Surprise.",
+  },
+  サラダ: {
+    reading: "サラダ",
+    lemma: "サラダ",
+    romaji: "sarada",
+    gloss: "salad",
+    note: "",
+  },
+  残念: {
+    reading: "ざんねん",
+    lemma: "残念",
+    romaji: "zannen",
+    gloss: "too bad; a shame",
+    note: "",
+  },
+  でした: {
+    reading: "でした",
+    lemma: "でした",
+    romaji: "deshita",
+    gloss: "it was",
+    note: "Polite past of です.",
+  },
+  えー: {
+    reading: "えー",
+    lemma: "えー",
+    romaji: "ē",
+    gloss: "whaaat",
+    note: "Drawn-out え.",
+  },
+  それ: {
+    reading: "それ",
+    lemma: "それ",
+    romaji: "sore",
+    gloss: "that",
+    note: "The thing in front of them.",
+  },
+  私: {
+    reading: "わたし",
+    lemma: "私",
+    romaji: "watashi",
+    gloss: "I; me",
+    note: "",
+  },
+  の: {
+    reading: "の",
+    lemma: "の",
+    romaji: "no",
+    gloss: "my; 's",
+    note: "私のケンタッキー: my Kentucky.",
+  },
+  じゃない: {
+    reading: "じゃない",
+    lemma: "じゃない",
+    romaji: "janai",
+    gloss: "isn't it?",
+    note: "Rising: that's mine, right?",
+  },
+  うま: {
+    reading: "うま",
+    lemma: "うまい",
+    romaji: "uma",
+    gloss: "tasty",
+    note: "うまい, clipped.",
+  },
+};
+
+const lines = clip.lines as Line[];
+
+function pieces(line: Line) {
+  const out: { text: string; token?: Token }[] = [];
+  let cursor = 0;
+  for (const token of line.tokens) {
+    const at = line.jp.indexOf(token.surface, cursor);
+    if (at === -1) {
+      out.push({ text: token.surface, token });
+      continue;
+    }
+    if (at > cursor) out.push({ text: line.jp.slice(cursor, at) });
+    out.push({ text: token.surface, token });
+    cursor = at + token.surface.length;
+  }
+  if (cursor < line.jp.length) out.push({ text: line.jp.slice(cursor) });
+  return out;
 }
 
-function GlassIcon({
-  label,
-  children,
+function loadYouTubeApi() {
+  if (window.YT?.Player) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      resolve();
+    };
+    if (!document.querySelector("script[src='https://www.youtube.com/iframe_api']")) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(script);
+    }
+  });
+}
+
+function Word({
+  token,
+  hit,
+  on,
+  onPick,
 }: {
-  label: string;
-  children: ReactNode;
+  token: Token;
+  hit: boolean;
+  on: boolean;
+  onPick: (token: Token) => void;
 }) {
+  const entry = dict[token.surface];
+  const reading = token.reading ?? entry?.reading;
+  const body =
+    reading && reading !== token.surface ? (
+      <ruby>
+        {token.surface}
+        <rt>{reading}</rt>
+      </ruby>
+    ) : (
+      token.surface
+    );
+  const className = ["w", entry ? "vocab" : "", hit ? "hit" : "", on ? "on" : ""]
+    .filter(Boolean)
+    .join(" ");
+  if (!entry) return <span className={className}>{body}</span>;
   return (
-    <span className="feed-glass" aria-label={label}>
-      {children}
-    </span>
+    <button
+      type="button"
+      className={className}
+      onClick={(event) => {
+        event.stopPropagation();
+        onPick(token);
+      }}
+    >
+      {body}
+    </button>
   );
 }
 
 export function DoomscrollFeed() {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const playerRef = useRef<YTPlayer | null>(null);
+  const [time, setTime] = useState(clip.media.start);
+  const [picked, setPicked] = useState<string | null>(null);
+
+  const liveIndex = useMemo(() => {
+    let index = 0;
+    for (let i = 0; i < lines.length; i += 1) {
+      if (time >= lines[i].start) index = i;
+    }
+    return index;
+  }, [time]);
+
+  const liveToken = useMemo(() => {
+    const line = lines[liveIndex];
+    return line.tokens.find((token) => time >= token.start && time < token.end)?.surface;
+  }, [liveIndex, time]);
+
+  const entry = picked ? dict[picked] : null;
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+    let cancelled = false;
+    let poll = 0;
+    let player: YTPlayer | null = null;
+
+    loadYouTubeApi().then(() => {
+      if (cancelled || !mountRef.current || !window.YT?.Player) return;
+      player = new window.YT.Player(mountRef.current, {
+        width: "100%",
+        height: "100%",
+        videoId: clip.media.videoId,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: {
+          start: Math.floor(clip.media.start),
+          end: Math.ceil(END),
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin,
+        },
+        events: {
+          onReady() {
+            if (cancelled) return;
+            poll = window.setInterval(() => {
+              const current = playerRef.current;
+              if (!current) return;
+              const now = current.getCurrentTime();
+              if (current.getPlayerState() === PLAYING && now >= END) {
+                current.pauseVideo();
+              }
+              setTime(now);
+            }, 100);
+          },
+        },
+      }) as YTPlayer;
+      playerRef.current = player;
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(poll);
+      playerRef.current?.destroy();
+      playerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const row = listRef.current?.querySelector("[data-live='true']");
+    if (!(row instanceof HTMLElement)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [liveIndex]);
+
+  function pickToken(token: Token) {
+    setPicked(token.surface);
+    playerRef.current?.pauseVideo();
+  }
+
   return (
-    <figure className="feed-device" aria-label="Shizen clip player">
-      <div className="feed-status" aria-hidden="true">
-        <span>12:14</span>
-        <span className="feed-status-end">
-          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
-            <rect x="0" y="3" width="3" height="8" rx="0.6" />
-            <rect x="4.5" y="1.5" width="3" height="9.5" rx="0.6" />
-            <rect x="9" y="0" width="3" height="11" rx="0.6" />
-            <rect x="13.5" y="2" width="3.2" height="9" rx="0.6" opacity="0.35" />
-          </svg>
-        </span>
+    <figure className="feed-player">
+      <div className="feed-video">
+        <div ref={mountRef} />
       </div>
-      <header className="feed-nav" aria-hidden="true">
-        <GlassIcon label="Dictionary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v13H8.5A2.5 2.5 0 0 1 6 17.5v-13Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M6 17.5A2.5 2.5 0 0 1 8.5 15H18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-            <path
-              d="M10 8.5h5M10 12h5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
-        </GlassIcon>
-        <p className="feed-nav-title">Shizen</p>
-        <GlassIcon label="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              fillRule="evenodd"
-              d="M10.15 2.7h3.7l.32 2.15a7 7 0 0 1 1.66.69l1.9-1.05 1.82 1.82-1.05 1.9c.3.52.53 1.08.69 1.66l2.15.32v3.7l-2.15.32a7 7 0 0 1-.69 1.66l1.05 1.9-1.82 1.82-1.9-1.05a7 7 0 0 1-1.66.69l-.32 2.15h-3.7l-.32-2.15a7 7 0 0 1-1.66-.69l-1.9 1.05-1.82-1.82 1.05-1.9a7 7 0 0 1-.69-1.66L2.7 13.85v-3.7l2.15-.32a7 7 0 0 1 .69-1.66L4.5 6.27 6.32 4.45l1.9 1.05a7 7 0 0 1 1.66-.69L10.15 2.7ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"
-            />
-          </svg>
-        </GlassIcon>
-      </header>
-      <div className="feed-tabs" aria-hidden="true">
-        <span>Dialogue</span>
-        <span>Practice</span>
-        <span className="on">Feed</span>
-      </div>
-      <div className="feed-stage">
-        <div className="feed-ambient" aria-hidden="true">
-          <img src={CLIP.poster} width="900" height="720" alt="" />
-        </div>
-        <div className="feed-video">
-          <img src={CLIP.poster} width="900" height="720" alt="" />
-        </div>
-        <div className="feed-grabber" aria-hidden="true" />
-        <ol className="feed-lines" aria-label="Sample transcript">
-          {CLIP.lines.map((line, lineIndex) => {
-            const spoken = line.hit != null || lineIndex === 0;
-            const live = line.hit != null;
-            return (
-              <li
-                key={line.time}
-                className={["feed-line", spoken && "spoken", live && "live"]
-                  .filter(Boolean)
-                  .join(" ")}
-                lang="ja"
-              >
-                <p className="feed-time">{line.time}</p>
-                <div className="feed-row">
-                  <p className="feed-jp">
-                    {line.tokens.map((token, index) => (
-                      <Word
-                        key={`${token.text}-${index}`}
-                        token={token}
-                        hit={live && index === line.hit}
-                      />
-                    ))}
-                  </p>
-                  <span className="feed-chevron" aria-hidden="true">
-                    <svg width="8" height="14" viewBox="0 0 8 14" fill="none">
-                      <path
-                        d="M1.5 1.5 6.5 7l-5 5.5"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
-                <p className="feed-en" lang="en">
-                  {line.english}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="feed-transport" aria-hidden="true">
-          <span className="feed-glass feed-speed">1×</span>
-          <GlassIcon label="Back 5 seconds">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M11 6.1a7 7 0 1 1-6.1 3.2"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-              />
-              <path
-                d="M4.2 4.8v4.2h4.2"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </GlassIcon>
-          <p className="feed-elapsed">{CLIP.elapsed}</p>
-          <GlassIcon label="Play">
-            <svg width="16" height="16" viewBox="0 0 18 18">
-              <path d="M5 3.2v11.6L15 9 5 3.2Z" fill="currentColor" />
-            </svg>
-          </GlassIcon>
-        </div>
-      </div>
+      <ol className="feed-lines" ref={listRef} aria-label="Transcript">
+        {lines.map((line, index) => (
+          <li
+            key={`${line.start}-${line.jp}`}
+            className={index === liveIndex ? "feed-line live" : "feed-line"}
+            data-live={index === liveIndex ? "true" : undefined}
+            lang="ja"
+          >
+            <p className="feed-jp">
+              {pieces(line).map((piece, pieceIndex) =>
+                piece.token ? (
+                  <Word
+                    key={`${piece.token.start}-${piece.token.surface}`}
+                    token={piece.token}
+                    hit={piece.token.surface === liveToken && index === liveIndex}
+                    on={piece.token.surface === picked}
+                    onPick={pickToken}
+                  />
+                ) : (
+                  <span key={`${piece.text}-${pieceIndex}`}>{piece.text}</span>
+                ),
+              )}
+            </p>
+            <p className="feed-en" lang="en">
+              {line.en}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {entry ? (
+        <aside className="feed-def">
+          <p className="feed-def-read">{entry.reading}</p>
+          <p className="feed-def-lemma">{entry.lemma}</p>
+          <p className="feed-def-roma">{entry.romaji}</p>
+          <p className="feed-def-gloss">{entry.gloss}</p>
+          {entry.note ? <p className="feed-def-note">{entry.note}</p> : null}
+        </aside>
+      ) : (
+        <p className="feed-hint">Tap a word.</p>
+      )}
     </figure>
   );
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        element: HTMLElement,
+        options: Record<string, unknown>,
+      ) => YTPlayer;
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
 }

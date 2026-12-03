@@ -224,180 +224,54 @@
         }
         .feed-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-columns: minmax(0, 1fr) 280px;
           gap: 48px;
-          align-items: start;
+          align-items: center;
         }
-        .feed-layout > div:first-child { padding-top: 96px; }
         .feed-layout .sub { margin-bottom: 0; }
-        .feed-device {
-          flex: none;
-          width: 360px;
+        .feed-player {
           margin: 0;
-          overflow: hidden;
-          border-radius: 44px;
-          background: var(--page);
-          box-shadow:
-            0 28px 64px rgba(0, 0, 0, 0.12),
-            0 0 0 1px rgba(0, 0, 0, 0.06);
-        }
-        .feed-status {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 14px 26px 0;
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-        }
-        .feed-status-end { display: flex; color: var(--ink); }
-        .feed-nav {
-          display: grid;
-          grid-template-columns: 36px 1fr 36px;
-          align-items: center;
-          gap: 12px;
-          height: 44px;
-          padding: 0 14px;
-        }
-        .feed-nav-title {
-          margin: 0;
-          text-align: center;
-          font-size: 17px;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-        }
-        .feed-glass {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 36px;
-          height: 36px;
-          border: 1px solid rgba(255, 255, 255, 0.72);
-          border-radius: 999px;
-          background: linear-gradient(to top, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.52));
-          -webkit-backdrop-filter: blur(14px) saturate(180%);
-          backdrop-filter: blur(14px) saturate(180%);
-          box-shadow:
-            0 8px 18px rgba(0, 0, 0, 0.08),
-            inset 0 1px 1px rgba(255, 255, 255, 0.75),
-            inset 0 -1px 1px rgba(255, 255, 255, 0.35);
-          color: var(--ink);
-        }
-        .feed-tabs {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          height: 44px;
-          font-size: 14px;
-          font-weight: 400;
-          color: var(--secondary);
-        }
-        .feed-tabs .on {
-          padding: 8px 16px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.86);
-          box-shadow:
-            0 4px 12px rgba(0, 0, 0, 0.12),
-            0 0 0 1px rgba(255, 255, 255, 0.22);
-          color: var(--ink);
-          font-weight: 700;
-        }
-        .feed-stage {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          min-height: 520px;
-        }
-        .feed-ambient {
-          position: absolute;
-          top: 0;
-          left: 50%;
-          z-index: 0;
-          width: 220px;
-          height: 300px;
-          overflow: hidden;
-          transform: translateX(-50%);
-          filter: blur(28px) saturate(1.1);
-          opacity: 0.45;
-          pointer-events: none;
-        }
-        .feed-ambient img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
         }
         .feed-video {
-          position: relative;
-          z-index: 1;
-          width: 152px;
-          height: 270px;
-          margin: 4px auto 0;
+          width: 168px;
+          aspect-ratio: 9 / 16;
+          margin: 0 auto 16px;
           overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.16);
           border-radius: 16px;
           background: #111;
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
         }
-        .feed-video img {
+        .feed-video > div,
+        .feed-video iframe {
           display: block;
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          object-position: 30% 50%;
-        }
-        .feed-grabber {
-          position: relative;
-          z-index: 1;
-          width: 36px;
-          height: 5px;
-          margin: 10px auto 2px;
-          border-radius: 2.5px;
-          background: rgba(60, 60, 67, 0.28);
+          border: 0;
         }
         .feed-lines {
-          position: relative;
-          z-index: 1;
-          flex: 1;
-          overflow: hidden;
+          overflow: auto;
+          max-height: 220px;
           margin: 0;
-          padding: 10px 20px 8px;
+          padding: 0 4px 4px 0;
           list-style: none;
-          mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 12px), transparent);
+          scrollbar-width: thin;
         }
         .feed-line {
-          margin: 0 0 18px;
-          opacity: 0.45;
+          margin: 0 0 12px;
+          opacity: 0.4;
         }
-        .feed-line.spoken { opacity: 1; }
-        .feed-time {
-          margin: 0;
-          color: rgba(60, 60, 67, 0.36);
-          font-size: 12px;
-          font-weight: 500;
-          font-variant-numeric: tabular-nums;
-          font-family: ui-monospace, "SF Mono", Menlo, monospace;
-        }
-        .feed-row {
-          display: flex;
-          align-items: center;
-          gap: 4px;
-        }
+        .feed-line.live { opacity: 1; }
         .feed-jp {
-          flex: 1;
           margin: 0;
           font-size: 22px;
           font-weight: 400;
-          line-height: 1.35;
+          line-height: 1.45;
           line-break: strict;
         }
-        .feed-jp:has(rt) {
-          padding-top: 14px;
-          line-height: 2.05;
-        }
+        .feed-jp:has(rt) { padding-top: 12px; }
         .feed-jp ruby { ruby-align: center; }
         .feed-jp rt {
+          margin: 0 -0.5em;
           font-size: 0.5em;
           font-weight: 400;
           line-height: 1;
@@ -405,12 +279,18 @@
           user-select: none;
         }
         .feed-jp .w {
-          display: inline-block;
-          margin-right: 5px;
-          white-space: nowrap;
+          display: inline;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          appearance: none;
+          background: none;
+          font: inherit;
+          color: inherit;
+          cursor: pointer;
         }
-        .feed-jp .w:last-child { margin-right: 0; }
-        .feed-line .hit {
+        .feed-jp .w.vocab { box-shadow: inset 0 -0.14em 0 var(--blue); }
+        .feed-jp .w.hit {
           border-radius: 2px;
           background: linear-gradient(
             to top,
@@ -419,13 +299,12 @@
             transparent 34%
           );
         }
-        .feed-chevron {
-          display: inline-flex;
-          flex: none;
-          align-items: center;
-          justify-content: center;
-          width: 28px;
-          color: rgba(60, 60, 67, 0.3);
+        .feed-jp .w.on {
+          border-radius: 6px;
+          color: #fff;
+          background: var(--blue);
+          box-shadow: none;
+          padding: 0 0.12em;
         }
         .feed-en {
           margin: 4px 0 0;
@@ -433,34 +312,43 @@
           line-height: 1.35;
           color: var(--secondary);
         }
-        .feed-transport {
-          position: relative;
-          z-index: 2;
-          display: grid;
-          grid-template-columns: 44px 44px 1fr 44px;
-          align-items: center;
-          gap: 12px;
-          padding: 8px 16px 18px;
+        .feed-hint {
+          margin: 8px 0 0;
+          font-size: 13px;
+          color: var(--secondary);
         }
-        .feed-transport .feed-glass {
-          width: 44px;
-          height: 44px;
-          color: var(--yellow);
+        .feed-def {
+          margin-top: 12px;
+          padding: 14px 16px 16px;
+          border-radius: 16px;
+          background: var(--card);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
         }
-        .feed-speed {
-          color: var(--ink) !important;
-          font-size: 15px;
-          font-weight: 600;
+        .feed-def-read {
+          margin: 0;
+          font-size: 13px;
+          color: var(--secondary);
+        }
+        .feed-def-lemma {
+          margin: 2px 0 0;
+          font-size: 22px;
+          font-weight: 650;
           letter-spacing: -0.02em;
         }
-        .feed-elapsed {
-          margin: 0;
-          text-align: center;
+        .feed-def-roma {
+          margin: 2px 0 0;
+          font-size: 14px;
           color: var(--secondary);
-          font-size: 15px;
+        }
+        .feed-def-gloss {
+          margin: 10px 0 0;
+          font-size: 16px;
           font-weight: 500;
-          font-variant-numeric: tabular-nums;
-          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        }
+        .feed-def-note {
+          margin: 6px 0 0;
+          font-size: 14px;
+          color: var(--secondary);
         }
         .stats { text-align: center; padding-bottom: 12px; }
         .stats .sub { margin-left: auto; margin-right: auto; }
@@ -1017,11 +905,10 @@
             grid-template-columns: 1fr;
             gap: 28px;
           }
-          .feed-layout > div:first-child { padding-top: 0; }
-          .feed-device {
+          .feed-player {
             order: -1;
             justify-self: center;
-            width: min(320px, 86vw);
+            width: min(280px, 86vw);
           }
           .close { padding-top: 88px; }
           .close .sticker { width: 170px; }
@@ -1136,7 +1023,7 @@
           .stage:not(.used) .line:first-of-type .bubble { animation: none; }
           .stage.playing .line { opacity: 1; }
           .play:active { transform: none; }
-          .feed-line { opacity: 0.45; }
-          .feed-line.spoken { opacity: 1; }
+          .feed-line { opacity: 0.4; }
+          .feed-line.live { opacity: 1; }
         }
 }

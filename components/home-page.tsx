@@ -116,7 +116,7 @@ export function HomePage() {
         <div>
           <p className="kicker">Doomscroll Japanese</p>
           <h2 id="feed-title">Scroll native clips.</h2>
-          <p className="sub">YouTube, already processed. Furigana, a synced transcript, English under the line. Tap a word to take it apart.</p>
+          <p className="sub">A real clip from the feed. Furigana, a synced transcript, English under the line. Tap a word to take it apart.</p>
         </div>
         <DoomscrollFeed />
       </div>
