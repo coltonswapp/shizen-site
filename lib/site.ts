@@ -18,7 +18,7 @@ export const OG_IMAGE = {
 };
 
 /** Last time the shipped page content changed (privacy/terms + product homepage). */
-export const CONTENT_LAST_MODIFIED = new Date("2026-11-03T19:33:53.000Z");
+export const CONTENT_LAST_MODIFIED = new Date("2026-12-03T00:00:00.000Z");
 
 export function pageMetadata({
   title,

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { DoomscrollFeed } from "@/components/doomscroll-feed";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
 import "@/app/home.css";
@@ -15,6 +16,7 @@ export function HomePage() {
       <Link className="mark" href="/">Shizen</Link>
       <nav className="nav" aria-label="Sections">
         <a href="#stage">Demo</a>
+        <a href="#feed">Feed</a>
         <a href="#moves">Method</a>
         <a href="#in-the-app">Stats</a>
         <a href="#places-title">Conversations</a>
@@ -108,6 +110,17 @@ export function HomePage() {
         </section>
       </div>
     </main>
+
+    <section className="section feed" id="feed" aria-labelledby="feed-title">
+      <div className="feed-layout">
+        <div>
+          <p className="kicker">Doomscroll Japanese</p>
+          <h2 id="feed-title">Scroll native clips.</h2>
+          <p className="sub">YouTube, already processed. Furigana, a synced transcript, English under the line. Tap a word to take it apart.</p>
+        </div>
+        <DoomscrollFeed />
+      </div>
+    </section>
 
     <section className="section" aria-labelledby="moves">
       <div className="head-row">
