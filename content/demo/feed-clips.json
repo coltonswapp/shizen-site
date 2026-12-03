@@ -1,0 +1,870 @@
+{
+  "pulled": "2026-12-03",
+  "clips": [
+    {
+      "clipId": "short-vws3dplpexo",
+      "level": "N5",
+      "media": {
+        "videoId": "vwS3DPLpExo",
+        "start": 0,
+        "end": 25.408,
+        "title": "【天才娘vsママ】こんなことある？😳 #shorts #おもしろ",
+        "channel": "Take & Mei Story たけめい ストーリー",
+        "thumbnail": "https://i.ytimg.com/vi/vwS3DPLpExo/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "ママ、どっちにする？",
+          "en": "Mama, which one should we get?",
+          "start": 0.055,
+          "end": 1.275,
+          "tokens": [
+            {
+              "surface": "ママ",
+              "start": 0.055,
+              "end": 0.295
+            },
+            {
+              "surface": "どっち",
+              "start": 0.495,
+              "end": 0.855
+            },
+            {
+              "surface": "に",
+              "start": 0.895,
+              "end": 0.955
+            },
+            {
+              "surface": "する",
+              "start": 1.015,
+              "end": 1.275
+            }
+          ]
+        },
+        {
+          "jp": "ケンタッキーとマック？",
+          "en": "Kentucky or McDonald's?",
+          "start": 1.816,
+          "end": 3.116,
+          "tokens": [
+            {
+              "surface": "ケンタッキー",
+              "start": 1.816,
+              "end": 2.536
+            },
+            {
+              "surface": "と",
+              "start": 2.576,
+              "end": 2.656
+            },
+            {
+              "surface": "マック",
+              "start": 2.716,
+              "end": 3.116
+            }
+          ]
+        },
+        {
+          "jp": "早く決めて",
+          "en": "Hurry up and decide.",
+          "start": 3.216,
+          "end": 4.636,
+          "tokens": [
+            {
+              "surface": "早く",
+              "start": 3.216,
+              "end": 4.256,
+              "reading": "はやく"
+            },
+            {
+              "surface": "決めて",
+              "start": 4.296,
+              "end": 4.636,
+              "reading": "きめて"
+            }
+          ]
+        },
+        {
+          "jp": "じゃあ、ケンタッキーで",
+          "en": "Well then, Kentucky it is.",
+          "start": 5.077,
+          "end": 6.577,
+          "tokens": [
+            {
+              "surface": "じゃあ",
+              "start": 5.077,
+              "end": 5.197
+            },
+            {
+              "surface": "ケンタッキー",
+              "start": 5.657,
+              "end": 6.397
+            },
+            {
+              "surface": "で",
+              "start": 6.457,
+              "end": 6.577
+            }
+          ]
+        },
+        {
+          "jp": "ああ、おいしそう",
+          "en": "Ah, it looks delicious.",
+          "start": 7.197,
+          "end": 8.498,
+          "tokens": [
+            {
+              "surface": "ああ",
+              "start": 7.197,
+              "end": 7.577
+            },
+            {
+              "surface": "おいしそう",
+              "start": 7.837,
+              "end": 8.498
+            }
+          ]
+        },
+        {
+          "jp": "いただきまーす",
+          "en": "Let's eat!",
+          "start": 11.279,
+          "end": 14.26,
+          "tokens": [
+            {
+              "surface": "いただきまーす",
+              "start": 11.279,
+              "end": 14.26
+            }
+          ]
+        },
+        {
+          "jp": "えっ？サラダ？",
+          "en": "Huh? A salad?",
+          "start": 14.64,
+          "end": 15.72,
+          "tokens": [
+            {
+              "surface": "えっ",
+              "start": 14.64,
+              "end": 15.4
+            },
+            {
+              "surface": "サラダ",
+              "start": 15.42,
+              "end": 15.72
+            }
+          ]
+        },
+        {
+          "jp": "残念でした",
+          "en": "Too bad.",
+          "start": 17.16,
+          "end": 18.561,
+          "tokens": [
+            {
+              "surface": "残念",
+              "start": 17.16,
+              "end": 17.881,
+              "reading": "ざんねん"
+            },
+            {
+              "surface": "でした",
+              "start": 18.001,
+              "end": 18.561
+            }
+          ]
+        },
+        {
+          "jp": "えー、それ私のケンタッキーじゃない？",
+          "en": "What, isn't that my Kentucky?",
+          "start": 19.261,
+          "end": 21.862,
+          "tokens": [
+            {
+              "surface": "えー",
+              "start": 19.261,
+              "end": 19.541
+            },
+            {
+              "surface": "それ",
+              "start": 19.961,
+              "end": 20.181
+            },
+            {
+              "surface": "私",
+              "start": 20.221,
+              "end": 20.541,
+              "reading": "わたし"
+            },
+            {
+              "surface": "の",
+              "start": 20.582,
+              "end": 20.642
+            },
+            {
+              "surface": "ケンタッキー",
+              "start": 20.722,
+              "end": 21.282
+            },
+            {
+              "surface": "じゃない",
+              "start": 21.302,
+              "end": 21.862
+            }
+          ]
+        },
+        {
+          "jp": "うま",
+          "en": "Delicious.",
+          "start": 23.522,
+          "end": 23.843,
+          "tokens": [
+            {
+              "surface": "うま",
+              "start": 23.522,
+              "end": 23.843
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clipId": "short-mxtrgrhvmqm",
+      "level": "N5",
+      "media": {
+        "videoId": "mxtRGrhVMQM",
+        "start": 0,
+        "end": 25.634,
+        "title": "ルールガン無視で勝ちに来るローレン #shorts",
+        "channel": "Bari【手描き切り抜き】",
+        "thumbnail": "https://i.ytimg.com/vi/mxtRGrhVMQM/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "ワンって言ってねちゃんと",
+          "en": "Say woof properly.",
+          "start": 0.355,
+          "end": 1.236,
+          "tokens": [
+            {
+              "surface": "ワン",
+              "start": 0.355,
+              "end": 0.555
+            },
+            {
+              "surface": "って",
+              "start": 0.555,
+              "end": 0.655
+            },
+            {
+              "surface": "言って",
+              "start": 0.715,
+              "end": 0.876,
+              "reading": "いって"
+            },
+            {
+              "surface": "ね",
+              "start": 0.916,
+              "end": 0.956
+            },
+            {
+              "surface": "ちゃんと",
+              "start": 0.996,
+              "end": 1.236
+            }
+          ]
+        },
+        {
+          "jp": "オッケーオッケー",
+          "en": "Okay, okay.",
+          "start": 1.256,
+          "end": 2.316,
+          "tokens": [
+            {
+              "surface": "オッケー",
+              "start": 1.256,
+              "end": 2.056
+            },
+            {
+              "surface": "オッケー",
+              "start": 2.056,
+              "end": 2.316
+            }
+          ]
+        },
+        {
+          "jp": "大型犬のやつでいくわ俺",
+          "en": "I'm going with a large dog.",
+          "start": 2.396,
+          "end": 4.037,
+          "tokens": [
+            {
+              "surface": "大型犬",
+              "start": 2.396,
+              "end": 2.977,
+              "reading": "おおがたけん"
+            },
+            {
+              "surface": "の",
+              "start": 3.097,
+              "end": 3.197
+            },
+            {
+              "surface": "やつ",
+              "start": 3.257,
+              "end": 3.497
+            },
+            {
+              "surface": "で",
+              "start": 3.497,
+              "end": 3.537
+            },
+            {
+              "surface": "いく",
+              "start": 3.537,
+              "end": 3.677
+            },
+            {
+              "surface": "わ",
+              "start": 3.857,
+              "end": 3.917
+            },
+            {
+              "surface": "俺",
+              "start": 3.977,
+              "end": 4.037,
+              "reading": "おれ"
+            }
+          ]
+        },
+        {
+          "jp": "あ、オッケーオッケーオッケー",
+          "en": "Ah, okay, okay, okay.",
+          "start": 4.037,
+          "end": 5.398,
+          "tokens": [
+            {
+              "surface": "あ",
+              "start": 4.037,
+              "end": 4.057
+            },
+            {
+              "surface": "オッケー",
+              "start": 4.057,
+              "end": 4.217
+            },
+            {
+              "surface": "オッケー",
+              "start": 4.217,
+              "end": 4.598
+            },
+            {
+              "surface": "オッケー",
+              "start": 4.598,
+              "end": 5.398
+            }
+          ]
+        },
+        {
+          "jp": "すれおれもそう、ドーベルマン",
+          "en": "Me too, a Doberman.",
+          "start": 5.418,
+          "end": 6.719,
+          "tokens": [
+            {
+              "surface": "すれ",
+              "start": 5.418,
+              "end": 5.578
+            },
+            {
+              "surface": "おれ",
+              "start": 5.578,
+              "end": 5.718
+            },
+            {
+              "surface": "も",
+              "start": 5.778,
+              "end": 5.818
+            },
+            {
+              "surface": "そう",
+              "start": 5.878,
+              "end": 5.998
+            },
+            {
+              "surface": "ドーベルマン",
+              "start": 6.359,
+              "end": 6.719
+            }
+          ]
+        },
+        {
+          "jp": "オッケーオッケーオッケー",
+          "en": "Okay, okay, okay.",
+          "start": 6.719,
+          "end": 7.559,
+          "tokens": [
+            {
+              "surface": "オッケー",
+              "start": 6.719,
+              "end": 6.899
+            },
+            {
+              "surface": "オッケー",
+              "start": 6.939,
+              "end": 7.299
+            },
+            {
+              "surface": "オッケー",
+              "start": 7.299,
+              "end": 7.559
+            }
+          ]
+        },
+        {
+          "jp": "俺はチワワ、チワワ、チワワ、チワワ",
+          "en": "I'm a Chihuahua, Chihuahua, Chihuahua, Chihuahua.",
+          "start": 7.599,
+          "end": 13.983,
+          "tokens": [
+            {
+              "surface": "俺",
+              "start": 7.599,
+              "end": 7.779,
+              "reading": "おれ"
+            },
+            {
+              "surface": "は",
+              "start": 7.839,
+              "end": 7.899,
+              "reading": "わ"
+            },
+            {
+              "surface": "チワワ",
+              "start": 7.999,
+              "end": 8.28
+            },
+            {
+              "surface": "チワワ",
+              "start": 8.32,
+              "end": 8.6
+            },
+            {
+              "surface": "チワワ",
+              "start": 8.78,
+              "end": 12.322
+            },
+            {
+              "surface": "チワワ",
+              "start": 12.542,
+              "end": 13.983
+            }
+          ]
+        },
+        {
+          "jp": "お前チワワマジかよ",
+          "en": "You're a Chihuahua, seriously?",
+          "start": 14.643,
+          "end": 24.028,
+          "tokens": [
+            {
+              "surface": "お前",
+              "start": 14.643,
+              "end": 15.363,
+              "reading": "おまえ"
+            },
+            {
+              "surface": "チワワ",
+              "start": 15.584,
+              "end": 16.764
+            },
+            {
+              "surface": "マジ",
+              "start": 16.904,
+              "end": 17.445,
+              "reading": "まじ"
+            },
+            {
+              "surface": "かよ",
+              "start": 17.625,
+              "end": 24.028
+            }
+          ]
+        },
+        {
+          "jp": "うん",
+          "en": "Yeah.",
+          "start": 24.208,
+          "end": 24.268,
+          "tokens": [
+            {
+              "surface": "うん",
+              "start": 24.208,
+              "end": 24.268
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clipId": "short-0jte8lne4dw",
+      "level": "N5",
+      "media": {
+        "videoId": "0Jte8LNe4Dw",
+        "start": 0,
+        "end": 33.738,
+        "title": "連絡先知ってる男の子が多すぎる(❓)彼女‪💢vs男の子が出てきたら実は怒る彼氏 #カップルの日常 #カップル",
+        "channel": "絶対監視彼女",
+        "thumbnail": "https://i.ytimg.com/vi/0Jte8LNe4Dw/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "連絡先知ってる男の子の名前話そう！",
+          "en": "Let's talk about the names of the guys whose contact info we have!",
+          "start": 0.015,
+          "end": 7.419,
+          "tokens": [
+            {
+              "surface": "連絡先",
+              "start": 0.015,
+              "end": 4.838,
+              "reading": "れんらくさき"
+            },
+            {
+              "surface": "知ってる",
+              "start": 4.838,
+              "end": 5.138,
+              "reading": "しってる"
+            },
+            {
+              "surface": "男の子",
+              "start": 5.138,
+              "end": 6.318,
+              "reading": "おとこのこ"
+            },
+            {
+              "surface": "の",
+              "start": 6.318,
+              "end": 6.458
+            },
+            {
+              "surface": "名前",
+              "start": 6.478,
+              "end": 6.939,
+              "reading": "なまえ"
+            },
+            {
+              "surface": "話そう",
+              "start": 6.939,
+              "end": 7.419,
+              "reading": "はなそう"
+            }
+          ]
+        },
+        {
+          "jp": "りょう！",
+          "en": "Ryo!",
+          "start": 7.579,
+          "end": 7.679,
+          "tokens": [
+            {
+              "surface": "りょう",
+              "start": 7.579,
+              "end": 7.679
+            }
+          ]
+        },
+        {
+          "jp": "しゅん",
+          "en": "Shun",
+          "start": 7.819,
+          "end": 8.199,
+          "tokens": [
+            {
+              "surface": "しゅん",
+              "start": 7.819,
+              "end": 8.199
+            }
+          ]
+        },
+        {
+          "jp": "連絡先知ってる男の子のね、言って",
+          "en": "Say the names of the guys whose contact info you have, come on.",
+          "start": 8.6,
+          "end": 10.04,
+          "tokens": [
+            {
+              "surface": "連絡先",
+              "start": 8.6,
+              "end": 9.1,
+              "reading": "れんらくさき"
+            },
+            {
+              "surface": "知ってる",
+              "start": 9.12,
+              "end": 9.44,
+              "reading": "しってる"
+            },
+            {
+              "surface": "男の子",
+              "start": 9.5,
+              "end": 9.8,
+              "reading": "おとこのこ"
+            },
+            {
+              "surface": "の",
+              "start": 9.8,
+              "end": 9.84
+            },
+            {
+              "surface": "ね",
+              "start": 9.84,
+              "end": 9.92
+            },
+            {
+              "surface": "言って",
+              "start": 9.94,
+              "end": 10.04,
+              "reading": "いって"
+            }
+          ]
+        },
+        {
+          "jp": "分かりました。",
+          "en": "Got it.",
+          "start": 10.06,
+          "end": 11.061,
+          "tokens": [
+            {
+              "surface": "分かりました",
+              "start": 10.06,
+              "end": 11.061,
+              "reading": "わかりました"
+            }
+          ]
+        },
+        {
+          "jp": "連絡先知ってる男の子の名前話そう！",
+          "en": "Let's talk about the names of the guys whose contact info we have!",
+          "start": 12.542,
+          "end": 15.043,
+          "tokens": [
+            {
+              "surface": "連絡先",
+              "start": 12.542,
+              "end": 12.982,
+              "reading": "れんらくさき"
+            },
+            {
+              "surface": "知ってる",
+              "start": 13.022,
+              "end": 13.302,
+              "reading": "しってる"
+            },
+            {
+              "surface": "男の子",
+              "start": 13.442,
+              "end": 13.922,
+              "reading": "おとこのこ"
+            },
+            {
+              "surface": "の",
+              "start": 14.063,
+              "end": 14.143
+            },
+            {
+              "surface": "名前",
+              "start": 14.243,
+              "end": 14.563,
+              "reading": "なまえ"
+            },
+            {
+              "surface": "話そう",
+              "start": 14.623,
+              "end": 15.043,
+              "reading": "はなそう"
+            }
+          ]
+        },
+        {
+          "jp": "こうき",
+          "en": "Koki",
+          "start": 15.063,
+          "end": 16.064,
+          "tokens": [
+            {
+              "surface": "こうき",
+              "start": 15.063,
+              "end": 16.064
+            }
+          ]
+        },
+        {
+          "jp": "りく",
+          "en": "Riku",
+          "start": 16.184,
+          "end": 16.444,
+          "tokens": [
+            {
+              "surface": "りく",
+              "start": 16.184,
+              "end": 16.444
+            }
+          ]
+        },
+        {
+          "jp": "じゅん",
+          "en": "Jun",
+          "start": 16.444,
+          "end": 16.544,
+          "tokens": [
+            {
+              "surface": "じゅん",
+              "start": 16.444,
+              "end": 16.544
+            }
+          ]
+        },
+        {
+          "jp": "てく",
+          "en": "Teku",
+          "start": 16.604,
+          "end": 18.205,
+          "tokens": [
+            {
+              "surface": "てく",
+              "start": 16.604,
+              "end": 18.205
+            }
+          ]
+        },
+        {
+          "jp": "お前さ",
+          "en": "Hey you,",
+          "start": 19.525,
+          "end": 22.427,
+          "tokens": [
+            {
+              "surface": "お前",
+              "start": 19.525,
+              "end": 20.006,
+              "reading": "おまえ"
+            },
+            {
+              "surface": "さ",
+              "start": 22.307,
+              "end": 22.427
+            }
+          ]
+        },
+        {
+          "jp": "連絡先全部消せ",
+          "en": "delete all your contacts.",
+          "start": 22.947,
+          "end": 24.028,
+          "tokens": [
+            {
+              "surface": "連絡先",
+              "start": 22.947,
+              "end": 23.448,
+              "reading": "れんらくさき"
+            },
+            {
+              "surface": "全部",
+              "start": 23.468,
+              "end": 23.688,
+              "reading": "ぜんぶ"
+            },
+            {
+              "surface": "消せ",
+              "start": 23.728,
+              "end": 24.028,
+              "reading": "けせ"
+            }
+          ]
+        },
+        {
+          "jp": "りゅうと",
+          "en": "Ryuto",
+          "start": 24.168,
+          "end": 25.569,
+          "tokens": [
+            {
+              "surface": "りゅうと",
+              "start": 24.168,
+              "end": 25.569
+            }
+          ]
+        },
+        {
+          "jp": "連絡先知ってる女の子の名前話そう！",
+          "en": "Let's talk about the names of the girls whose contact info we have!",
+          "start": 25.589,
+          "end": 32.652,
+          "tokens": [
+            {
+              "surface": "連絡先",
+              "start": 25.589,
+              "end": 26.929,
+              "reading": "れんらくさき"
+            },
+            {
+              "surface": "知ってる",
+              "start": 27.029,
+              "end": 31.212,
+              "reading": "しってる"
+            },
+            {
+              "surface": "女の子",
+              "start": 31.212,
+              "end": 31.492,
+              "reading": "おんなのこ"
+            },
+            {
+              "surface": "の",
+              "start": 31.492,
+              "end": 31.532
+            },
+            {
+              "surface": "名前",
+              "start": 31.592,
+              "end": 32.312,
+              "reading": "なまえ"
+            },
+            {
+              "surface": "話そう",
+              "start": 32.312,
+              "end": 32.652,
+              "reading": "はなそう"
+            }
+          ]
+        },
+        {
+          "jp": "無理だね",
+          "en": "No way.",
+          "start": 32.793,
+          "end": 33.613,
+          "tokens": [
+            {
+              "surface": "無理",
+              "start": 32.793,
+              "end": 32.893,
+              "reading": "むり"
+            },
+            {
+              "surface": "だ",
+              "start": 32.893,
+              "end": 32.933
+            },
+            {
+              "surface": "ね",
+              "start": 33.133,
+              "end": 33.613
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

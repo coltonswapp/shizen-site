@@ -112,14 +112,7 @@ export function HomePage() {
     </main>
 
     <section className="section feed" id="feed" aria-labelledby="feed-title">
-      <div className="feed-layout">
-        <div>
-          <p className="kicker">Doomscroll Japanese</p>
-          <h2 id="feed-title">Scroll native clips.</h2>
-          <p className="sub">A real clip from the feed. Furigana, a synced transcript, English under the line. Tap a word to take it apart.</p>
-        </div>
-        <DoomscrollFeed />
-      </div>
+      <DoomscrollFeed />
     </section>
 
     <section className="section" aria-labelledby="moves">
