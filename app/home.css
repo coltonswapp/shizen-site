@@ -222,6 +222,15 @@
           line-height: 1.4;
           color: var(--secondary);
         }
+        .yt-audio {
+          position: absolute;
+          left: -9999px;
+          width: 200px;
+          height: 200px;
+          overflow: hidden;
+          opacity: 0;
+          pointer-events: none;
+        }
         .stats { text-align: center; padding-bottom: 12px; }
         .stats .sub { margin-left: auto; margin-right: auto; }
         .stat-row {
@@ -288,6 +297,7 @@
         .foot-links { display: flex; gap: 16px; }
 
         .sheet {
+          position: relative;
           letter-spacing: 0;
           --glow-h: 6%;
           --glow-bottom: 10px;
