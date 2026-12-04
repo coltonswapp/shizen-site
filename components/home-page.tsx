@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { DoomscrollFeed } from "@/components/doomscroll-feed";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
 import "@/app/home.css";
@@ -111,8 +110,69 @@ export function HomePage() {
       </div>
     </main>
 
-    <section className="section feed" id="feed" aria-labelledby="feed-title">
-      <DoomscrollFeed />
+    <section className="sheet" id="feed" aria-labelledby="feed-title">
+      <div className="stage" id="feed-stage">
+        <div className="thread">
+          <div className="intro">
+            <div>
+              <p className="setting">Take & Mei · N5</p>
+              <h2 id="feed-title">Tap a line. Take it apart.</h2>
+            </div>
+            <button type="button" className="play" id="play-feed" aria-label="Play native clip" aria-pressed="false">
+              <svg className="play-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M5 3.2v11.6L15 9 5 3.2Z" fill="currentColor" />
+              </svg>
+              <svg className="pause-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M4.5 3.5h3v11h-3v-11Zm6 0h3v11h-3v-11Z" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+          <section className="conversation" id="feed-chat" aria-label="Clip"></section>
+        </div>
+        <div className="divider" aria-hidden="true"></div>
+        <section className="reading" id="feed-reading" aria-label="This line" aria-hidden="true">
+          <button className="back" type="button" id="feed-back" aria-label="Back">
+            <svg width="13" height="20" viewBox="0.77 0 13 20" fill="none" aria-hidden="true">
+              <path d="M10 3.5 4 10l6 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"  />
+            </svg>
+          </button>
+          <p className="sentence" id="feed-sentence"></p>
+          <p className="sentence-en" id="feed-sentence-en"></p>
+          <p className="token-tip" id="feed-token-tip">
+            <svg className="point" width="25" height="32" viewBox="0 0 12.6304 16.3686" fill="currentColor" aria-hidden="true">
+              <g transform="matrix(0.00634765 0 0 0.00634765 -1.46364 15.7)">
+                <path d="M1361.61 105.319C1913.56 105.319 2220.35-229.254 2220.35-832.596L2220.35-1069.25C2220.35-1293.49 2111.65-1431.05 1988.13-1431.05C1960.13-1431.05 1945.3-1416.23 1945.3-1389.87L1945.3-1274.72C1945.3-1228.65 1920.53-1205.95 1893.07-1205.95C1861.89-1205.95 1838.16-1228.65 1838.16-1274.72L1838.16-1351.99C1838.16-1485.4 1752.51-1572.69 1637.22-1572.69C1584.52-1572.69 1561.46-1551.28 1561.46-1506.81L1561.46-1352.13C1561.46-1306.06 1537.29-1283.36 1509.84-1283.36C1478.65-1283.36 1454.92-1306.06 1454.92-1352.13L1454.92-1495.28C1454.92-1645.16 1367.63-1715.98 1255.63-1715.98C1206.22-1715.98 1179.87-1692.92 1179.87-1650.1L1179.87-1352.13C1179.87-1306.06 1156.31-1283.36 1128.25-1283.36C1097.07-1283.36 1073.94-1306.06 1073.94-1352.13L1073.94-2316.65C1073.94-2412.17 1012.14-2473.36 931.439-2473.36C847.193-2473.36 786.254-2412.17 786.254-2316.65L786.254-925.592C786.254-893.012 765.452-875.075 743.003-875.075C722.381-875.075 704.873-887.462 690.23-920.042L501.005-1361.82C472.397-1428.31 428.966-1456.13 373.938-1456.13C284.391-1456.13 230.58-1395.8 230.58-1322.12C230.58-1293.87 236.559-1269.77 243.756-1248.18L453.714-617.406C620.945-115.422 958.245 105.319 1361.61 105.319Z" />
+              </g>
+            </svg>
+            Tap a word, or drag across a few.
+          </p>
+          <div id="feed-word" hidden>
+          <hr className="rule" />
+          <div className="entry" id="feed-entry">
+            <p className="entry-read" id="feed-entry-read"></p>
+            <p className="entry-lemma" id="feed-entry-lemma"></p>
+            <p className="entry-roma" id="feed-entry-roma"></p>
+          </div>
+          <article className="gcard">
+            <p className="card-kicker">In this sentence</p>
+            <p className="meaning" id="feed-gloss-meaning"></p>
+            <p className="note" id="feed-gloss-note"></p>
+          </article>
+          <hr className="rule" id="feed-lex-rule" />
+          <div className="lex" id="feed-lex">
+            <section id="feed-kanji-block">
+              <p className="dict-kicker">Kanji</p>
+              <div className="kanji" id="feed-kanji"></div>
+            </section>
+            <section id="feed-defs-block">
+              <p className="dict-kicker">Definitions</p>
+              <ol className="defs" id="feed-defs"></ol>
+            </section>
+          </div>
+          </div>
+        </section>
+      </div>
+      <div id="feed-yt" className="yt-audio" aria-hidden="true"></div>
     </section>
 
     <section className="section" aria-labelledby="moves">
