@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+import { CONTENT_LAST_MODIFIED } from "@/lib/site";
+
+type SitemapEntry = MetadataRoute.Sitemap[number];
+
+export type SiteRoute = {
+  path: string;
+  changeFrequency: SitemapEntry["changeFrequency"];
+  priority: number;
+  lastModified?: Date;
+};
+
+/**
+ * Every indexable page on the site. `app/sitemap.ts` builds sitemap.xml from
+ * this list and fails the build if a page under app/ is missing from it.
+ * Dynamic routes (e.g. /scenes/[slug]) add their entries from their own data.
+ */
+export const STATIC_ROUTES: SiteRoute[] = [
+  { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+];
+
+/** Route patterns under app/ that are deliberately left out of the sitemap. */
+export const UNLISTED_ROUTES: string[] = [];
+
+export function routeLastModified(route: SiteRoute) {
+  return route.lastModified ?? CONTENT_LAST_MODIFIED;
+}

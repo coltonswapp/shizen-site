@@ -1,25 +1,41 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
 import type { MetadataRoute } from "next";
-import { CONTENT_LAST_MODIFIED, SITE_URL } from "@/lib/site";
+import { STATIC_ROUTES, UNLISTED_ROUTES, routeLastModified } from "@/lib/routes";
+import { SITE_URL } from "@/lib/site";
+
+/** Turns app/privacy/page.tsx into /privacy, dropping (groups). */
+function pageFileToRoute(file: string) {
+  const segments = path
+    .dirname(file)
+    .split(path.sep)
+    .filter((segment) => segment !== "." && !/^\(.*\)$/.test(segment));
+  return "/" + segments.join("/");
+}
+
+/** Fails the build if a page exists under app/ that the sitemap doesn't know about. */
+function assertEveryPageIsListed() {
+  const appDir = path.join(process.cwd(), "app");
+  const known = new Set([...STATIC_ROUTES.map((r) => r.path), ...UNLISTED_ROUTES]);
+  const missing = readdirSync(appDir, { recursive: true, encoding: "utf8" })
+    .filter((file) => /(^|[\\/])page\.(tsx?|jsx?|mdx?)$/.test(file))
+    .map(pageFileToRoute)
+    .filter((route) => !known.has(route));
+
+  if (missing.length > 0) {
+    throw new Error(
+      `sitemap: add these routes to lib/routes.ts (STATIC_ROUTES, or UNLISTED_ROUTES to leave them out): ${missing.join(", ")}`
+    );
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: CONTENT_LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/privacy`,
-      lastModified: CONTENT_LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${SITE_URL}/terms`,
-      lastModified: CONTENT_LAST_MODIFIED,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-  ];
+  assertEveryPageIsListed();
+
+  return STATIC_ROUTES.map((route) => ({
+    url: route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`,
+    lastModified: routeLastModified(route),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
 }
