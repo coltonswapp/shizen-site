@@ -17,7 +17,7 @@ export type SiteRoute = {
  */
 export const STATIC_ROUTES: SiteRoute[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.3, lastModified: new Date("2026-12-17T00:00:00.000Z") },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];
 

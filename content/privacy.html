@@ -1,7 +1,7 @@
 <!-- Inner HTML of <main class="legal">. Replace this file to update /privacy. -->
 <p class="kicker">Legal</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: November 3, 2026</p>
+      <p class="meta">Effective date: December 17, 2026</p>
 
       <p>
         Shizen is an iOS app for learning Japanese, provided by Swappfunc LLC
@@ -52,11 +52,23 @@
           You can unsubscribe or request deletion at any time.
         </li>
         <li>
-          <strong>Technical information.</strong> We do not use third-party
-          analytics or advertising SDKs, and we do not track you across apps
-          or sites. Our service providers may process standard technical data
-          such as IP address and device and operating-system information as
-          needed to run the service.
+          <strong>Usage analytics.</strong> We use PostHog to understand how
+          Shizen is used. In the app, we record events such as starting or
+          finishing a lesson, opening a word’s details, playing a clip, and
+          viewing the paywall, along with your app version and device type.
+          These events are linked to your account’s internal ID, not your
+          name or email. On shizenapp.com, we count page visits and actions
+          such as playing a scene or tapping a download link, without cookies
+          and without identifying you. We do not record your screen or
+          session, we do not send the text you search for, and we do not use
+          Apple’s advertising identifier.
+        </li>
+        <li>
+          <strong>Technical information.</strong> We do not use advertising
+          SDKs, and we do not track you across apps or sites owned by other
+          companies. Our service providers may process standard technical
+          data such as IP address and device and operating-system information
+          as needed to run the service.
         </li>
       </ul>
 
@@ -77,6 +89,10 @@
         <li>
           Email waitlist subscribers about launch and product updates
         </li>
+        <li>
+          Understand how the app and website are used, so we can fix problems
+          and improve them
+        </li>
         <li>Respond to support requests</li>
         <li>Comply with law and protect the service</li>
       </ul>
@@ -93,8 +109,14 @@
           and on-device speech recognition
         </li>
         <li>
-          <strong>Cloudflare</strong> to host shizenapp.com and store waitlist
-          email addresses
+          <strong>PostHog</strong> for usage analytics in the app and on
+          shizenapp.com
+        </li>
+        <li>
+          <strong>Vercel</strong> to host shizenapp.com
+        </li>
+        <li>
+          <strong>Cloudflare</strong> to store waitlist email addresses
         </li>
       </ul>
       <p>
@@ -143,7 +165,8 @@
       <h2>International processing</h2>
       <p>
         Your information may be processed in the United States and other
-        countries where our providers (including Google, Apple, and Cloudflare)
+        countries where our providers (including Google, Apple, PostHog, Vercel,
+        and Cloudflare)
         operate.
       </p>
 
