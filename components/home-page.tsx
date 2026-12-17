@@ -262,15 +262,21 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
     </section>
 
     <section className="section stats" aria-labelledby="in-the-app">
-      <h2 id="in-the-app">What’s in the app.</h2>
-      <p className="sub">Counted only from conversations you can play today.</p>
-      {/* From Neon, Oct 2026: 172 scenes with published audio, 2,510 spoken lines,
-           139 min of dialogue audio, 105 distinct patterns tagged on published scenes (68 N5). */}
-      <div className="stat-row">
-        <p className="stat"><b>170+</b><span>Conversations</span></p>
-        <p className="stat"><b>2,500+</b><span>Spoken lines</span></p>
-        <p className="stat"><b>2 hrs+</b><span>Of dialogue audio</span></p>
-        <p className="stat"><b>105</b><span>Grammar patterns</span></p>
+      <div className="stats-copy">
+        <h2 id="in-the-app">What’s in the app.</h2>
+        <p className="sub">Counted only from conversations you can play today.</p>
+        {/* From Neon, Oct 2026: 172 scenes with published audio, 2,510 spoken lines,
+             139 min of dialogue audio, 105 distinct patterns tagged on published scenes (68 N5). */}
+        <div className="stat-row">
+          <p className="stat"><b>170+</b><span>Conversations</span></p>
+          <p className="stat"><b>2,500+</b><span>Spoken lines</span></p>
+          <p className="stat"><b>2 hrs+</b><span>Of dialogue audio</span></p>
+          <p className="stat"><b>105</b><span>Grammar patterns</span></p>
+        </div>
+      </div>
+      <div className="phones">
+        <img src="/assets/screens/lesson-path.webp" width="780" height="1571" alt="Shizen home screen showing a unit’s lesson path, with one lesson finished, one in progress, and two locked" loading="lazy" />
+        <img src="/assets/screens/lesson-detail.webp" width="780" height="1571" alt="A Shizen lesson page with an illustration of two students in a lecture hall, a lesson score, and a list of scenes" loading="lazy" />
       </div>
     </section>
 
