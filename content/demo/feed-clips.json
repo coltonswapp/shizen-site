@@ -1,5 +1,4 @@
 {
-  "pulled": "2026-12-03",
   "clips": [
     {
       "clipId": "short-vws3dplpexo",
@@ -230,637 +229,504 @@
       ]
     },
     {
-      "clipId": "short-mxtrgrhvmqm",
+      "clipId": "short-iazklgiynv8",
+      "displayTitle": "大阪・梅田を歩く",
       "level": "N5",
       "media": {
-        "videoId": "mxtRGrhVMQM",
+        "videoId": "IazKlgIYnV8",
         "start": 0,
-        "end": 25.634,
-        "title": "ルールガン無視で勝ちに来るローレン #shorts",
-        "channel": "Bari【手描き切り抜き】",
-        "thumbnail": "https://i.ytimg.com/vi/mxtRGrhVMQM/hqdefault.jpg"
+        "end": 29.303,
+        "title": "【N5】Japanese listening practice #japanese #n5 #n54 #japaneselesson",
+        "channel": "Japanese with Shun",
+        "thumbnail": "https://i.ytimg.com/vi/IazKlgIYnV8/hqdefault.jpg"
       },
       "lines": [
         {
-          "jp": "ワンって言ってねちゃんと",
-          "en": "Say woof properly.",
-          "start": 0.355,
-          "end": 1.236,
+          "jp": "私は今、大阪の梅田にいます。",
+          "en": "I am in Umeda, Osaka right now.",
+          "start": 0.315,
+          "end": 3.658,
           "tokens": [
             {
-              "surface": "ワン",
-              "start": 0.355,
-              "end": 0.555
-            },
-            {
-              "surface": "って",
-              "start": 0.555,
-              "end": 0.655
-            },
-            {
-              "surface": "言って",
-              "start": 0.715,
-              "end": 0.876,
-              "reading": "いって"
-            },
-            {
-              "surface": "ね",
-              "start": 0.916,
-              "end": 0.956
-            },
-            {
-              "surface": "ちゃんと",
-              "start": 0.996,
-              "end": 1.236
-            }
-          ]
-        },
-        {
-          "jp": "オッケーオッケー",
-          "en": "Okay, okay.",
-          "start": 1.256,
-          "end": 2.316,
-          "tokens": [
-            {
-              "surface": "オッケー",
-              "start": 1.256,
-              "end": 2.056
-            },
-            {
-              "surface": "オッケー",
-              "start": 2.056,
-              "end": 2.316
-            }
-          ]
-        },
-        {
-          "jp": "大型犬のやつでいくわ俺",
-          "en": "I'm going with a large dog.",
-          "start": 2.396,
-          "end": 4.037,
-          "tokens": [
-            {
-              "surface": "大型犬",
-              "start": 2.396,
-              "end": 2.977,
-              "reading": "おおがたけん"
-            },
-            {
-              "surface": "の",
-              "start": 3.097,
-              "end": 3.197
-            },
-            {
-              "surface": "やつ",
-              "start": 3.257,
-              "end": 3.497
-            },
-            {
-              "surface": "で",
-              "start": 3.497,
-              "end": 3.537
-            },
-            {
-              "surface": "いく",
-              "start": 3.537,
-              "end": 3.677
-            },
-            {
-              "surface": "わ",
-              "start": 3.857,
-              "end": 3.917
-            },
-            {
-              "surface": "俺",
-              "start": 3.977,
-              "end": 4.037,
-              "reading": "おれ"
-            }
-          ]
-        },
-        {
-          "jp": "あ、オッケーオッケーオッケー",
-          "en": "Ah, okay, okay, okay.",
-          "start": 4.037,
-          "end": 5.398,
-          "tokens": [
-            {
-              "surface": "あ",
-              "start": 4.037,
-              "end": 4.057
-            },
-            {
-              "surface": "オッケー",
-              "start": 4.057,
-              "end": 4.217
-            },
-            {
-              "surface": "オッケー",
-              "start": 4.217,
-              "end": 4.598
-            },
-            {
-              "surface": "オッケー",
-              "start": 4.598,
-              "end": 5.398
-            }
-          ]
-        },
-        {
-          "jp": "すれおれもそう、ドーベルマン",
-          "en": "Me too, a Doberman.",
-          "start": 5.418,
-          "end": 6.719,
-          "tokens": [
-            {
-              "surface": "すれ",
-              "start": 5.418,
-              "end": 5.578
-            },
-            {
-              "surface": "おれ",
-              "start": 5.578,
-              "end": 5.718
-            },
-            {
-              "surface": "も",
-              "start": 5.778,
-              "end": 5.818
-            },
-            {
-              "surface": "そう",
-              "start": 5.878,
-              "end": 5.998
-            },
-            {
-              "surface": "ドーベルマン",
-              "start": 6.359,
-              "end": 6.719
-            }
-          ]
-        },
-        {
-          "jp": "オッケーオッケーオッケー",
-          "en": "Okay, okay, okay.",
-          "start": 6.719,
-          "end": 7.559,
-          "tokens": [
-            {
-              "surface": "オッケー",
-              "start": 6.719,
-              "end": 6.899
-            },
-            {
-              "surface": "オッケー",
-              "start": 6.939,
-              "end": 7.299
-            },
-            {
-              "surface": "オッケー",
-              "start": 7.299,
-              "end": 7.559
-            }
-          ]
-        },
-        {
-          "jp": "俺はチワワ、チワワ、チワワ、チワワ",
-          "en": "I'm a Chihuahua, Chihuahua, Chihuahua, Chihuahua.",
-          "start": 7.599,
-          "end": 13.983,
-          "tokens": [
-            {
-              "surface": "俺",
-              "start": 7.599,
-              "end": 7.779,
-              "reading": "おれ"
+              "surface": "私",
+              "start": 0.315,
+              "end": 0.636,
+              "reading": "わたし"
             },
             {
               "surface": "は",
-              "start": 7.839,
-              "end": 7.899,
+              "start": 0.676,
+              "end": 0.756,
               "reading": "わ"
             },
             {
-              "surface": "チワワ",
-              "start": 7.999,
-              "end": 8.28
+              "surface": "今",
+              "start": 1.176,
+              "end": 1.336,
+              "reading": "いま"
             },
             {
-              "surface": "チワワ",
-              "start": 8.32,
-              "end": 8.6
+              "surface": "大阪",
+              "start": 1.816,
+              "end": 2.297,
+              "reading": "おおさか"
             },
             {
-              "surface": "チワワ",
-              "start": 8.78,
-              "end": 12.322
+              "surface": "の",
+              "start": 2.377,
+              "end": 2.477,
+              "reading": "の"
             },
             {
-              "surface": "チワワ",
-              "start": 12.542,
-              "end": 13.983
+              "surface": "梅田",
+              "start": 2.817,
+              "end": 3.097,
+              "reading": "うめだ"
+            },
+            {
+              "surface": "に",
+              "start": 3.158,
+              "end": 3.238,
+              "reading": "に"
+            },
+            {
+              "surface": "います",
+              "start": 3.318,
+              "end": 3.658,
+              "reading": "います"
             }
           ]
         },
         {
-          "jp": "お前チワワマジかよ",
-          "en": "You're a Chihuahua, seriously?",
-          "start": 14.643,
-          "end": 24.028,
+          "jp": "梅田は大阪の北にあります。",
+          "en": "Umeda is in the north of Osaka.",
+          "start": 4.539,
+          "end": 8.181,
           "tokens": [
             {
-              "surface": "お前",
-              "start": 14.643,
-              "end": 15.363,
-              "reading": "おまえ"
+              "surface": "梅田",
+              "start": 4.539,
+              "end": 4.859,
+              "reading": "うめだ"
             },
             {
-              "surface": "チワワ",
-              "start": 15.584,
-              "end": 16.764
+              "surface": "は",
+              "start": 4.919,
+              "end": 5.019,
+              "reading": "わ"
             },
             {
-              "surface": "マジ",
-              "start": 16.904,
-              "end": 17.445,
-              "reading": "まじ"
+              "surface": "大阪",
+              "start": 5.599,
+              "end": 6.1,
+              "reading": "おおさか"
             },
             {
-              "surface": "かよ",
-              "start": 17.625,
-              "end": 24.028
+              "surface": "の",
+              "start": 6.18,
+              "end": 6.28,
+              "reading": "の"
+            },
+            {
+              "surface": "北",
+              "start": 6.84,
+              "end": 7.081,
+              "reading": "きた"
+            },
+            {
+              "surface": "に",
+              "start": 7.181,
+              "end": 7.281,
+              "reading": "に"
+            },
+            {
+              "surface": "あります",
+              "start": 7.681,
+              "end": 8.181,
+              "reading": "あります"
             }
           ]
         },
         {
-          "jp": "うん",
-          "en": "Yeah.",
-          "start": 24.208,
-          "end": 24.268,
+          "jp": "梅田にたくさんお店があります。",
+          "en": "There are many shops in Umeda.",
+          "start": 9.462,
+          "end": 13.165,
           "tokens": [
             {
-              "surface": "うん",
-              "start": 24.208,
-              "end": 24.268
+              "surface": "梅田",
+              "start": 9.462,
+              "end": 9.783,
+              "reading": "うめだ"
+            },
+            {
+              "surface": "に",
+              "start": 9.863,
+              "end": 9.963,
+              "reading": "に"
+            },
+            {
+              "surface": "たくさん",
+              "start": 10.263,
+              "end": 11.184,
+              "reading": "たくさん"
+            },
+            {
+              "surface": "お店",
+              "start": 11.824,
+              "end": 12.185,
+              "reading": "おみせ"
+            },
+            {
+              "surface": "が",
+              "start": 12.245,
+              "end": 12.325,
+              "reading": "が"
+            },
+            {
+              "surface": "あります",
+              "start": 12.605,
+              "end": 13.165,
+              "reading": "あります"
+            }
+          ]
+        },
+        {
+          "jp": "お店や居酒屋がたくさんあります。",
+          "en": "There are lots of shops and izakaya.",
+          "start": 14.566,
+          "end": 18.59,
+          "tokens": [
+            {
+              "surface": "お店",
+              "start": 14.566,
+              "end": 14.927,
+              "reading": "おみせ"
+            },
+            {
+              "surface": "や",
+              "start": 14.987,
+              "end": 15.087,
+              "reading": "や"
+            },
+            {
+              "surface": "居酒屋",
+              "start": 15.807,
+              "end": 16.228,
+              "reading": "いざかや"
+            },
+            {
+              "surface": "が",
+              "start": 16.288,
+              "end": 16.388,
+              "reading": "が"
+            },
+            {
+              "surface": "たくさん",
+              "start": 16.988,
+              "end": 17.449,
+              "reading": "たくさん"
+            },
+            {
+              "surface": "あります",
+              "start": 18.109,
+              "end": 18.59,
+              "reading": "あります"
+            }
+          ]
+        },
+        {
+          "jp": "今日はここで買い物をしたり、レストランで晩ご飯を食べたりします。",
+          "en": "Today I will do some shopping here and have dinner at a restaurant.",
+          "start": 19.971,
+          "end": 27.537,
+          "tokens": [
+            {
+              "surface": "今日",
+              "start": 19.971,
+              "end": 20.151,
+              "reading": "きょう"
+            },
+            {
+              "surface": "は",
+              "start": 20.211,
+              "end": 20.311,
+              "reading": "わ"
+            },
+            {
+              "surface": "ここで",
+              "start": 20.811,
+              "end": 21.172,
+              "reading": "ここで"
+            },
+            {
+              "surface": "買い物",
+              "start": 21.712,
+              "end": 22.233,
+              "reading": "かいもの"
+            },
+            {
+              "surface": "を",
+              "start": 22.373,
+              "end": 22.393,
+              "reading": "お"
+            },
+            {
+              "surface": "したり",
+              "start": 22.873,
+              "end": 23.273,
+              "reading": "したり"
+            },
+            {
+              "surface": "レストラン",
+              "start": 23.894,
+              "end": 24.374,
+              "reading": "レストラン"
+            },
+            {
+              "surface": "で",
+              "start": 24.434,
+              "end": 24.554,
+              "reading": "で"
+            },
+            {
+              "surface": "晩ご飯",
+              "start": 25.015,
+              "end": 25.555,
+              "reading": "ばんごはん"
+            },
+            {
+              "surface": "を",
+              "start": 25.675,
+              "end": 25.695,
+              "reading": "お"
+            },
+            {
+              "surface": "食べたりします",
+              "start": 26.176,
+              "end": 27.537,
+              "reading": "たべたりします"
+            }
+          ]
+        },
+        {
+          "jp": "またね。",
+          "en": "See you.",
+          "start": 28.457,
+          "end": 28.738,
+          "tokens": [
+            {
+              "surface": "また",
+              "start": 28.457,
+              "end": 28.638,
+              "reading": "また"
+            },
+            {
+              "surface": "ね",
+              "start": 28.678,
+              "end": 28.738,
+              "reading": "ね"
             }
           ]
         }
       ]
     },
     {
-      "clipId": "short-0jte8lne4dw",
-      "level": "N5",
+      "clipId": "short-bsyqarofqea",
+      "displayTitle": "部屋が海みたいになるライト",
+      "level": "N3",
       "media": {
-        "videoId": "0Jte8LNe4Dw",
+        "videoId": "bSYQarOfQeA",
         "start": 0,
-        "end": 33.738,
-        "title": "連絡先知ってる男の子が多すぎる(❓)彼女‪💢vs男の子が出てきたら実は怒る彼氏 #カップルの日常 #カップル",
-        "channel": "絶対監視彼女",
-        "thumbnail": "https://i.ytimg.com/vi/0Jte8LNe4Dw/hqdefault.jpg"
+        "end": 31.463,
+        "title": "世界で1番綺麗なライトを買ってみたらヤバすぎた #shorts",
+        "channel": "あーずかい",
+        "thumbnail": "https://i.ytimg.com/vi/bSYQarOfQeA/hqdefault.jpg"
       },
       "lines": [
         {
-          "jp": "連絡先知ってる男の子の名前話そう！",
-          "en": "Let's talk about the names of the guys whose contact info we have!",
-          "start": 0.015,
-          "end": 7.419,
+          "jp": "めちゃくちゃ可愛いライトを買ったんで、",
+          "en": "I bought an insanely cute light, so",
+          "start": 0,
+          "end": 1.656,
           "tokens": [
             {
-              "surface": "連絡先",
-              "start": 0.015,
-              "end": 4.838,
-              "reading": "れんらくさき"
+              "surface": "めちゃくちゃ",
+              "start": 0,
+              "end": 0.555,
+              "reading": "めちゃくちゃ"
             },
             {
-              "surface": "知ってる",
-              "start": 4.838,
-              "end": 5.138,
-              "reading": "しってる"
+              "surface": "可愛い",
+              "start": 0.615,
+              "end": 0.936,
+              "reading": "かわいい"
             },
             {
-              "surface": "男の子",
-              "start": 5.138,
-              "end": 6.318,
-              "reading": "おとこのこ"
+              "surface": "ライト",
+              "start": 0.956,
+              "end": 1.196,
+              "reading": "ライト"
+            },
+            {
+              "surface": "を",
+              "start": 1.236,
+              "end": 1.276,
+              "reading": "お"
+            },
+            {
+              "surface": "買った",
+              "start": 1.296,
+              "end": 1.556,
+              "reading": "かった"
+            },
+            {
+              "surface": "んで",
+              "start": 1.556,
+              "end": 1.656,
+              "reading": "んで"
+            }
+          ]
+        },
+        {
+          "jp": "ちょっと自慢させてください。",
+          "en": "let me show it off a bit.",
+          "start": 1.696,
+          "end": 2.757,
+          "tokens": [
+            {
+              "surface": "ちょっと",
+              "start": 1.696,
+              "end": 1.836,
+              "reading": "ちょっと"
+            },
+            {
+              "surface": "自慢させてください",
+              "start": 1.876,
+              "end": 2.757,
+              "reading": "じまんさせてください"
+            }
+          ]
+        },
+        {
+          "jp": "やばない、これ。",
+          "en": "Isn't this amazing?",
+          "start": 6.7,
+          "end": 7.981,
+          "tokens": [
+            {
+              "surface": "やばない",
+              "start": 6.7,
+              "end": 7.621,
+              "reading": "やばない"
+            },
+            {
+              "surface": "これ",
+              "start": 7.701,
+              "end": 7.981,
+              "reading": "これ"
+            }
+          ]
+        },
+        {
+          "jp": "めちゃくちゃ綺麗になった。",
+          "en": "It looks so gorgeous.",
+          "start": 8.641,
+          "end": 10.503,
+          "tokens": [
+            {
+              "surface": "めちゃくちゃ",
+              "start": 8.641,
+              "end": 9.502,
+              "reading": "めちゃくちゃ"
+            },
+            {
+              "surface": "綺麗",
+              "start": 9.602,
+              "end": 9.962,
+              "reading": "きれい"
+            },
+            {
+              "surface": "に",
+              "start": 10.022,
+              "end": 10.082,
+              "reading": "に"
+            },
+            {
+              "surface": "なった",
+              "start": 10.142,
+              "end": 10.503,
+              "reading": "なった"
+            }
+          ]
+        },
+        {
+          "jp": "まるで海の中のような。",
+          "en": "It's just like being under the sea.",
+          "start": 13.585,
+          "end": 15.266,
+          "tokens": [
+            {
+              "surface": "まるで",
+              "start": 13.585,
+              "end": 13.965,
+              "reading": "まるで"
+            },
+            {
+              "surface": "海",
+              "start": 14.085,
+              "end": 14.245,
+              "reading": "うみ"
             },
             {
               "surface": "の",
-              "start": 6.318,
-              "end": 6.458
+              "start": 14.326,
+              "end": 14.406,
+              "reading": "の"
             },
             {
-              "surface": "名前",
-              "start": 6.478,
-              "end": 6.939,
-              "reading": "なまえ"
-            },
-            {
-              "surface": "話そう",
-              "start": 6.939,
-              "end": 7.419,
-              "reading": "はなそう"
-            }
-          ]
-        },
-        {
-          "jp": "りょう！",
-          "en": "Ryo!",
-          "start": 7.579,
-          "end": 7.679,
-          "tokens": [
-            {
-              "surface": "りょう",
-              "start": 7.579,
-              "end": 7.679
-            }
-          ]
-        },
-        {
-          "jp": "しゅん",
-          "en": "Shun",
-          "start": 7.819,
-          "end": 8.199,
-          "tokens": [
-            {
-              "surface": "しゅん",
-              "start": 7.819,
-              "end": 8.199
-            }
-          ]
-        },
-        {
-          "jp": "連絡先知ってる男の子のね、言って",
-          "en": "Say the names of the guys whose contact info you have, come on.",
-          "start": 8.6,
-          "end": 10.04,
-          "tokens": [
-            {
-              "surface": "連絡先",
-              "start": 8.6,
-              "end": 9.1,
-              "reading": "れんらくさき"
-            },
-            {
-              "surface": "知ってる",
-              "start": 9.12,
-              "end": 9.44,
-              "reading": "しってる"
-            },
-            {
-              "surface": "男の子",
-              "start": 9.5,
-              "end": 9.8,
-              "reading": "おとこのこ"
+              "surface": "中",
+              "start": 14.466,
+              "end": 14.706,
+              "reading": "なか"
             },
             {
               "surface": "の",
-              "start": 9.8,
-              "end": 9.84
+              "start": 14.786,
+              "end": 14.866,
+              "reading": "の"
             },
             {
-              "surface": "ね",
-              "start": 9.84,
-              "end": 9.92
-            },
-            {
-              "surface": "言って",
-              "start": 9.94,
-              "end": 10.04,
-              "reading": "いって"
+              "surface": "ような",
+              "start": 14.926,
+              "end": 15.266,
+              "reading": "ような"
             }
           ]
         },
         {
-          "jp": "分かりました。",
-          "en": "Got it.",
-          "start": 10.06,
-          "end": 11.061,
+          "jp": "美しいですね、これ。",
+          "en": "It's so beautiful, isn't it?",
+          "start": 16.107,
+          "end": 17.268,
           "tokens": [
             {
-              "surface": "分かりました",
-              "start": 10.06,
-              "end": 11.061,
-              "reading": "わかりました"
-            }
-          ]
-        },
-        {
-          "jp": "連絡先知ってる男の子の名前話そう！",
-          "en": "Let's talk about the names of the guys whose contact info we have!",
-          "start": 12.542,
-          "end": 15.043,
-          "tokens": [
-            {
-              "surface": "連絡先",
-              "start": 12.542,
-              "end": 12.982,
-              "reading": "れんらくさき"
+              "surface": "美しい",
+              "start": 16.107,
+              "end": 16.627,
+              "reading": "うつくしい"
             },
             {
-              "surface": "知ってる",
-              "start": 13.022,
-              "end": 13.302,
-              "reading": "しってる"
+              "surface": "ですね",
+              "start": 16.667,
+              "end": 16.967,
+              "reading": "ですね"
             },
             {
-              "surface": "男の子",
-              "start": 13.442,
-              "end": 13.922,
-              "reading": "おとこのこ"
-            },
-            {
-              "surface": "の",
-              "start": 14.063,
-              "end": 14.143
-            },
-            {
-              "surface": "名前",
-              "start": 14.243,
-              "end": 14.563,
-              "reading": "なまえ"
-            },
-            {
-              "surface": "話そう",
-              "start": 14.623,
-              "end": 15.043,
-              "reading": "はなそう"
-            }
-          ]
-        },
-        {
-          "jp": "こうき",
-          "en": "Koki",
-          "start": 15.063,
-          "end": 16.064,
-          "tokens": [
-            {
-              "surface": "こうき",
-              "start": 15.063,
-              "end": 16.064
-            }
-          ]
-        },
-        {
-          "jp": "りく",
-          "en": "Riku",
-          "start": 16.184,
-          "end": 16.444,
-          "tokens": [
-            {
-              "surface": "りく",
-              "start": 16.184,
-              "end": 16.444
-            }
-          ]
-        },
-        {
-          "jp": "じゅん",
-          "en": "Jun",
-          "start": 16.444,
-          "end": 16.544,
-          "tokens": [
-            {
-              "surface": "じゅん",
-              "start": 16.444,
-              "end": 16.544
-            }
-          ]
-        },
-        {
-          "jp": "てく",
-          "en": "Teku",
-          "start": 16.604,
-          "end": 18.205,
-          "tokens": [
-            {
-              "surface": "てく",
-              "start": 16.604,
-              "end": 18.205
-            }
-          ]
-        },
-        {
-          "jp": "お前さ",
-          "en": "Hey you,",
-          "start": 19.525,
-          "end": 22.427,
-          "tokens": [
-            {
-              "surface": "お前",
-              "start": 19.525,
-              "end": 20.006,
-              "reading": "おまえ"
-            },
-            {
-              "surface": "さ",
-              "start": 22.307,
-              "end": 22.427
-            }
-          ]
-        },
-        {
-          "jp": "連絡先全部消せ",
-          "en": "delete all your contacts.",
-          "start": 22.947,
-          "end": 24.028,
-          "tokens": [
-            {
-              "surface": "連絡先",
-              "start": 22.947,
-              "end": 23.448,
-              "reading": "れんらくさき"
-            },
-            {
-              "surface": "全部",
-              "start": 23.468,
-              "end": 23.688,
-              "reading": "ぜんぶ"
-            },
-            {
-              "surface": "消せ",
-              "start": 23.728,
-              "end": 24.028,
-              "reading": "けせ"
-            }
-          ]
-        },
-        {
-          "jp": "りゅうと",
-          "en": "Ryuto",
-          "start": 24.168,
-          "end": 25.569,
-          "tokens": [
-            {
-              "surface": "りゅうと",
-              "start": 24.168,
-              "end": 25.569
-            }
-          ]
-        },
-        {
-          "jp": "連絡先知ってる女の子の名前話そう！",
-          "en": "Let's talk about the names of the girls whose contact info we have!",
-          "start": 25.589,
-          "end": 32.652,
-          "tokens": [
-            {
-              "surface": "連絡先",
-              "start": 25.589,
-              "end": 26.929,
-              "reading": "れんらくさき"
-            },
-            {
-              "surface": "知ってる",
-              "start": 27.029,
-              "end": 31.212,
-              "reading": "しってる"
-            },
-            {
-              "surface": "女の子",
-              "start": 31.212,
-              "end": 31.492,
-              "reading": "おんなのこ"
-            },
-            {
-              "surface": "の",
-              "start": 31.492,
-              "end": 31.532
-            },
-            {
-              "surface": "名前",
-              "start": 31.592,
-              "end": 32.312,
-              "reading": "なまえ"
-            },
-            {
-              "surface": "話そう",
-              "start": 32.312,
-              "end": 32.652,
-              "reading": "はなそう"
-            }
-          ]
-        },
-        {
-          "jp": "無理だね",
-          "en": "No way.",
-          "start": 32.793,
-          "end": 33.613,
-          "tokens": [
-            {
-              "surface": "無理",
-              "start": 32.793,
-              "end": 32.893,
-              "reading": "むり"
-            },
-            {
-              "surface": "だ",
-              "start": 32.893,
-              "end": 32.933
-            },
-            {
-              "surface": "ね",
-              "start": 33.133,
-              "end": 33.613
+              "surface": "これ",
+              "start": 17.048,
+              "end": 17.268,
+              "reading": "これ"
             }
           ]
         }

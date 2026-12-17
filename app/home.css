@@ -222,15 +222,6 @@
           line-height: 1.4;
           color: var(--secondary);
         }
-        .yt-audio {
-          position: absolute;
-          left: -9999px;
-          width: 200px;
-          height: 200px;
-          overflow: hidden;
-          opacity: 0;
-          pointer-events: none;
-        }
         .stats { text-align: center; padding-bottom: 12px; }
         .stats .sub { margin-left: auto; margin-right: auto; }
         .stat-row {
@@ -460,8 +451,8 @@
           -webkit-box-decoration-break: clone;
         }
         @media (hover: hover) {
-          .w.vocab:hover::after,
-          .w.vocab:focus-visible::after {
+          #stage .w.vocab:hover::after,
+          #stage .w.vocab:focus-visible::after {
             content: attr(data-tip);
             pointer-events: none;
             position: absolute;
@@ -507,8 +498,8 @@
         /* Room above the first line's furigana, and long readings overhang
            their neighbors instead of spreading the kanji apart. */
         .bubble:has(rt) { padding-top: 12px; }
-        .bubble ruby { ruby-align: center; }
-        .bubble rt {
+        .bubble ruby, .sentence ruby { ruby-align: center; }
+        .bubble rt, .sentence rt {
           margin: 0 -0.5em;
           font-size: 0.5em;
           font-weight: 400;
@@ -516,10 +507,10 @@
           color: var(--secondary);
           user-select: none;
         }
-        /* Until someone opens a line, the first bubble breathes and the hint shows. */
+        /* Nudge the first bubble in the conversation demo before a line is opened. */
         .line.lead .bubble { transform-origin: left center; }
         .line.trail .bubble { transform-origin: right center; }
-        .stage:not(.used) .line:first-of-type .bubble {
+        #stage:not(.used) .line:first-of-type .bubble {
           animation: nudge 1.8s cubic-bezier(0.37, 0, 0.63, 1) 1.4s 3;
         }
         .hint {
@@ -606,6 +597,7 @@
           touch-action: none;
           cursor: ew-resize;
         }
+        .sentence:has(rt) { line-height: 1.85; }
         .tok {
           position: relative;
           --stroke: 2.5px;
@@ -654,7 +646,7 @@
         }
         .entry { margin-top: 0; }
         .lex > :first-child .dict-kicker,
-        #kanji-block[hidden] + section .dict-kicker { margin-top: 0; }
+        .lex > section[hidden] + section .dict-kicker { margin-top: 0; }
         .entry-read, .entry-roma {
           margin: 0;
           font-size: var(--sub);
@@ -893,7 +885,7 @@
           .carousel { overflow-x: auto; }
           .carousel-track { animation: none; }
           .carousel img[aria-hidden] { display: none; }
-          .stage:not(.used) .line:first-of-type .bubble { animation: none; }
+          #stage:not(.used) .line:first-of-type .bubble { animation: none; }
           .stage.playing .line { opacity: 1; }
           .play:active { transform: none; }
         }

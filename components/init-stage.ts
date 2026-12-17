@@ -12,6 +12,10 @@ export function initStage({
   playLabelOn,
   playLabelOff,
   onPlay,
+  followPlayback,
+  onLineChange,
+  showTimestamps = false,
+  contained = false,
 }) {
   const {
     stage,
@@ -36,6 +40,11 @@ export function initStage({
     back,
   } = ui;
 
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+  const scrollBehavior = reduceMotion ? "instant" : "smooth";
+  let pendingPlay = null;
+  let liveLine = -1;
   let openLine = -1;
   let scrubbing = false;
   let anchorIndex = -1;
@@ -43,6 +52,7 @@ export function initStage({
   let raf = 0;
   let returnY = null;
   const mobileQuery = window.matchMedia("(max-width: 760px)");
+  const thread = chat.closest(".thread");
 
   function pieces(line) {
     const out = [];
@@ -80,9 +90,19 @@ export function initStage({
       row.className = "line " + line.side + (index === openLine ? " on" : "");
       row.dataset.line = String(index);
       row.setAttribute("aria-pressed", index === openLine ? "true" : "false");
-      const who = document.createElement("span");
-      who.className = "who";
-      who.textContent = line.speaker;
+      if (showTimestamps) {
+        const seconds = Math.max(0, Math.floor(line.start - (media.clipStart ?? 0)));
+        const time = document.createElement("time");
+        time.className = "timestamp";
+        time.dateTime = `PT${seconds}S`;
+        time.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+        row.append(time);
+      } else if (line.speaker) {
+        const who = document.createElement("span");
+        who.className = "who";
+        who.textContent = line.speaker;
+        row.append(who);
+      }
       const shell = document.createElement("span");
       shell.className = "shell";
       const glow = document.createElement("span");
@@ -104,16 +124,17 @@ export function initStage({
         appendFurigana(word, piece.text);
         text.append(word);
       });
+      text.lang = "ja";
       bubble.append(text);
       shell.append(glow, bubble);
       const en = document.createElement("span");
       en.className = "en";
       en.textContent = line.english;
-      row.append(who, shell, en);
+      row.append(shell, en);
       row.addEventListener("click", (event) => {
         const vocab = event.target.closest?.(".vocab");
-        openLineAt(index);
-        if (vocab) {
+        const opened = openLineAt(index);
+        if (opened && vocab) {
           const tokenIndex = Number(vocab.dataset.index);
           showSpan(scene[index], tokenIndex, tokenIndex);
         }
@@ -230,7 +251,10 @@ export function initStage({
   }
 
   function syncPush(scroll) {
-    if (!mobileQuery.matches || !stage.classList.contains("open")) {
+    if (contained) return;
+    const mobileReading = mobileQuery.matches && stage.classList.contains("open");
+    thread.inert = mobileReading;
+    if (!mobileReading) {
       stage.style.height = "";
       reading.style.minHeight = "";
       return;
@@ -239,23 +263,33 @@ export function initStage({
     stage.style.height = reading.offsetHeight + 8 + "px";
     if (!scroll) return;
     const top = stage.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.35) {
+    const headerOffset = Number.parseFloat(getComputedStyle(stage).scrollMarginTop) || 0;
+    if (top < headerOffset || top > window.innerHeight * 0.35) {
       window.scrollTo({
-        top: window.scrollY + top - 16,
+        top: window.scrollY + top - headerOffset,
         behavior: reduceMotion ? "auto" : "smooth",
       });
     }
   }
 
   function closeLine() {
+    if (openLine < 0) return;
+    const returnFocus = reading.contains(document.activeElement);
+    const previous = chat.children[openLine];
     openLine = -1;
     stage.classList.remove("open");
     reading.setAttribute("aria-hidden", "true");
+    reading.inert = true;
     chat.querySelectorAll(".line").forEach((row) => {
       row.classList.remove("on");
       row.setAttribute("aria-pressed", "false");
     });
     syncPush();
+    onLineChange?.(false);
+    if (returnFocus) {
+      previous?.focus({ preventScroll: true });
+      if (contained) previous?.scrollIntoView({ block: "nearest", behavior: scrollBehavior });
+    }
     if (returnY != null && mobileQuery.matches) {
       window.scrollTo({ top: returnY, behavior: reduceMotion ? "auto" : "smooth" });
     }
@@ -265,13 +299,14 @@ export function initStage({
   function openLineAt(index) {
     if (index === openLine) {
       closeLine();
-      return;
+      return false;
     }
-    if (openLine < 0) returnY = window.scrollY;
+    if (!contained && openLine < 0) returnY = window.scrollY;
     openLine = index;
     anchorIndex = -1;
     stage.classList.add("used");
     const line = scene[index];
+    if (contained) reading.scrollTop = 0;
     sentenceEl.replaceChildren();
     let clause = 0;
     pieces(line).forEach((piece) => {
@@ -283,7 +318,7 @@ export function initStage({
         token.className = "tok";
         token.dataset.index = String(piece.index);
         token.dataset.clause = String(clause);
-        token.textContent = piece.text;
+        appendFurigana(token, piece.text);
         sentenceEl.append(token);
       }
       if (/[？。]$/.test(piece.text)) sentenceEl.append(document.createElement("br"));
@@ -291,14 +326,18 @@ export function initStage({
     sentenceEn.textContent = line.english;
     tokenTip.hidden = false;
     wordPanel.hidden = true;
-    stage.classList.add("open");
+    if (!contained) stage.classList.add("open");
     reading.setAttribute("aria-hidden", "false");
+    reading.inert = false;
     chat.querySelectorAll(".line").forEach((row) => {
       const selected = Number(row.dataset.line) === openLine;
       row.classList.toggle("on", selected);
       row.setAttribute("aria-pressed", selected ? "true" : "false");
     });
     syncPush(true);
+    onLineChange?.(true);
+    if (contained || mobileQuery.matches) back.focus({ preventScroll: true });
+    return true;
   }
 
   function tokenFrom(event) {
@@ -321,6 +360,16 @@ export function initStage({
     return { lineIndex, tokenIndex };
   }
 
+  function revealLine(row) {
+    if (!row) return;
+    const viewport = chat.getBoundingClientRect();
+    const line = row.getBoundingClientRect();
+    const top = line.top < viewport.top
+      ? line.top - viewport.top
+      : Math.max(0, line.bottom - viewport.bottom);
+    if (top) chat.scrollBy({ top, behavior: scrollBehavior });
+  }
+
   function paintKaraoke(time) {
     const { lineIndex, tokenIndex } = atTime(time);
     chat.querySelectorAll(".line").forEach((row) => {
@@ -335,9 +384,13 @@ export function initStage({
         playing && index === lineIndex && Number(word.dataset.index) === tokenIndex,
       );
     });
-    if (openLine === lineIndex) {
+    if (playing && lineIndex !== liveLine && followPlayback?.() && !(mobileQuery.matches && openLine >= 0)) {
+      revealLine(chat.children[lineIndex]);
+    }
+    liveLine = playing ? lineIndex : -1;
+    if (openLine === lineIndex && playing) {
       sentenceEl.querySelectorAll(".tok").forEach((token) => {
-        token.classList.toggle("on", playing && Number(token.dataset.index) === tokenIndex);
+        token.classList.toggle("on", Number(token.dataset.index) === tokenIndex);
       });
       paintHighlight();
     }
@@ -353,14 +406,11 @@ export function initStage({
   }
 
   function stopPlayback() {
+    pendingPlay = null;
     playing = false;
     cancelAnimationFrame(raf);
     media.pause();
     setPlaying(false);
-    paintKaraoke(0);
-    chat.querySelectorAll(".w.sing, .line.live").forEach((node) => {
-      node.classList.remove("sing", "live");
-    });
   }
 
   function tick() {
@@ -374,26 +424,31 @@ export function initStage({
     raf = requestAnimationFrame(tick);
   }
 
-  playButton.addEventListener("click", () => {
-    if (playing) {
-      cancelAnimationFrame(raf);
-      media.pause();
-      setPlaying(false);
-      return;
-    }
+  async function startPlayback() {
+    if (playing || pendingPlay) return;
     onPlay?.();
     if (media.isEnded() || media.getTime() >= media.clipEnd - 0.05) {
-      media.setTime(0);
+      media.setTime(media.clipStart ?? 0);
     }
-    const start = media.play();
-    const go = () => {
+    const request = {};
+    pendingPlay = request;
+    try {
+      await media.play();
+      if (pendingPlay !== request) return;
+      pendingPlay = null;
       setPlaying(true);
       raf = requestAnimationFrame(tick);
-    };
-    if (start && typeof start.then === "function") start.then(go).catch(() => setPlaying(false));
-    else go();
-  });
-  media.onEnded?.(() => stopPlayback());
+    } catch {
+      if (pendingPlay !== request) return;
+      stopPlayback();
+    }
+  }
+
+  playButton.addEventListener("click", () => {
+    if (playing || pendingPlay) stopPlayback();
+    else startPlayback();
+  }, options);
+  media.onEnded?.(stopPlayback, options);
 
   sentenceEl.addEventListener("pointerdown", (event) => {
     const token = tokenFrom(event);
@@ -406,24 +461,43 @@ export function initStage({
       sentenceEl.setPointerCapture(event.pointerId);
     } catch {}
     showSpan(scene[openLine], anchorIndex, anchorIndex);
-  });
+  }, options);
   sentenceEl.addEventListener("pointermove", (event) => {
     if (!scrubbing || anchorIndex < 0) return;
     const token = tokenFrom(event);
     if (!token) return;
     showSpan(scene[openLine], anchorIndex, Number(token.dataset.index));
-  });
+  }, options);
   sentenceEl.addEventListener("pointerup", () => {
     scrubbing = false;
-  });
+  }, options);
   sentenceEl.addEventListener("pointercancel", () => {
     scrubbing = false;
-  });
+  }, options);
 
-  back.addEventListener("click", () => closeLine());
-  mobileQuery.addEventListener("change", () => syncPush(false));
+  back.addEventListener("click", closeLine, options);
+  if (contained) {
+    reading.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLine();
+    }, options);
+  }
+  mobileQuery.addEventListener("change", () => syncPush(false), options);
 
   renderChat();
 
-  return stopPlayback;
+  return {
+    startPlayback,
+    stopPlayback,
+    closeLine,
+    revealSelectedLine: () => revealLine(chat.children[openLine]),
+    destroy() {
+      listeners.abort();
+      stopPlayback();
+      returnY = null;
+      closeLine();
+      stage.classList.remove("used");
+      chat.replaceChildren();
+      chat.scrollTop = 0;
+    },
+  };
 }

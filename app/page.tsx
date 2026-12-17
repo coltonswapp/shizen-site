@@ -1,5 +1,6 @@
 import { HomeJsonLd } from "@/components/json-ld";
 import { HomePage } from "@/components/home-page";
+import { getFeedClips } from "@/lib/feed-clips";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -9,11 +10,13 @@ export const metadata = pageMetadata({
   absoluteTitle: HOME_TITLE,
 });
 
-export default function Page() {
+export default async function Page() {
+  const clips = await getFeedClips();
+
   return (
     <>
       <HomeJsonLd />
-      <HomePage />
+      <HomePage clips={clips} />
     </>
   );
 }
