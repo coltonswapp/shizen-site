@@ -22,6 +22,9 @@ body {
 }
 
 .top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding: 28px 32px 0;
 }
 .mark {
@@ -248,4 +251,95 @@ a.mark {
   }
   .device { order: -1; }
   .phone { width: min(260px, 70vw); }
+}
+
+/* Calls to action (components/cta.tsx) and the waitlist dialog
+   (components/waitlist.tsx). Shared by every page. */
+.store {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  padding: 0 22px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.store:hover { background: var(--yellow-press); }
+.store:active { transform: scale(0.98); }
+.top > .store { height: 38px; margin-left: auto; padding: 0 16px; font-size: 14px; }
+
+.cta-line { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cta-line a,
+.cta-line .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cta-block { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.cta-qr { display: none; margin: 0; }
+.cta-qr img { display: block; width: 160px; height: 160px; border-radius: 12px; border: 1px solid var(--line); }
+.cta-qr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
+/* A mouse means a computer: show the QR code to scan with an iPhone. */
+@media (hover: hover) and (pointer: fine) {
+  .cta-qr { display: block; }
+  .cta-block .cta-badge { display: none; }
+}
+
+.join {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  border: 0;
+  border-radius: 28px;
+  padding: 28px 24px 22px;
+  background: var(--fill);
+  color: var(--ink);
+}
+.join::backdrop { background: rgba(0, 0, 0, 0.35); }
+.join h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.join .sub { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.join .waitlist { max-width: none; flex-direction: column; }
+.join .waitlist input,
+.join .waitlist button { width: 100%; flex: none; }
+.join .waitlist input { background: var(--bg); }
+.join-close {
+  display: block;
+  margin: 14px auto 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.join-close:hover { color: var(--ink); }
+
+.app-shot {
+  display: block;
+  width: min(320px, 72vw);
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+}
+@media (max-width: 860px) {
+  .app-page .device { order: 0; }
+  .app-shot { width: min(260px, 70vw); }
 }

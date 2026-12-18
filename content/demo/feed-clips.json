@@ -1,0 +1,736 @@
+{
+  "clips": [
+    {
+      "clipId": "short-vws3dplpexo",
+      "level": "N5",
+      "media": {
+        "videoId": "vwS3DPLpExo",
+        "start": 0,
+        "end": 25.408,
+        "title": "【天才娘vsママ】こんなことある？😳 #shorts #おもしろ",
+        "channel": "Take & Mei Story たけめい ストーリー",
+        "thumbnail": "https://i.ytimg.com/vi/vwS3DPLpExo/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "ママ、どっちにする？",
+          "en": "Mama, which one should we get?",
+          "start": 0.055,
+          "end": 1.275,
+          "tokens": [
+            {
+              "surface": "ママ",
+              "start": 0.055,
+              "end": 0.295
+            },
+            {
+              "surface": "どっち",
+              "start": 0.495,
+              "end": 0.855
+            },
+            {
+              "surface": "に",
+              "start": 0.895,
+              "end": 0.955
+            },
+            {
+              "surface": "する",
+              "start": 1.015,
+              "end": 1.275
+            }
+          ]
+        },
+        {
+          "jp": "ケンタッキーとマック？",
+          "en": "Kentucky or McDonald's?",
+          "start": 1.816,
+          "end": 3.116,
+          "tokens": [
+            {
+              "surface": "ケンタッキー",
+              "start": 1.816,
+              "end": 2.536
+            },
+            {
+              "surface": "と",
+              "start": 2.576,
+              "end": 2.656
+            },
+            {
+              "surface": "マック",
+              "start": 2.716,
+              "end": 3.116
+            }
+          ]
+        },
+        {
+          "jp": "早く決めて",
+          "en": "Hurry up and decide.",
+          "start": 3.216,
+          "end": 4.636,
+          "tokens": [
+            {
+              "surface": "早く",
+              "start": 3.216,
+              "end": 4.256,
+              "reading": "はやく"
+            },
+            {
+              "surface": "決めて",
+              "start": 4.296,
+              "end": 4.636,
+              "reading": "きめて"
+            }
+          ]
+        },
+        {
+          "jp": "じゃあ、ケンタッキーで",
+          "en": "Well then, Kentucky it is.",
+          "start": 5.077,
+          "end": 6.577,
+          "tokens": [
+            {
+              "surface": "じゃあ",
+              "start": 5.077,
+              "end": 5.197
+            },
+            {
+              "surface": "ケンタッキー",
+              "start": 5.657,
+              "end": 6.397
+            },
+            {
+              "surface": "で",
+              "start": 6.457,
+              "end": 6.577
+            }
+          ]
+        },
+        {
+          "jp": "ああ、おいしそう",
+          "en": "Ah, it looks delicious.",
+          "start": 7.197,
+          "end": 8.498,
+          "tokens": [
+            {
+              "surface": "ああ",
+              "start": 7.197,
+              "end": 7.577
+            },
+            {
+              "surface": "おいしそう",
+              "start": 7.837,
+              "end": 8.498
+            }
+          ]
+        },
+        {
+          "jp": "いただきまーす",
+          "en": "Let's eat!",
+          "start": 11.279,
+          "end": 14.26,
+          "tokens": [
+            {
+              "surface": "いただきまーす",
+              "start": 11.279,
+              "end": 14.26
+            }
+          ]
+        },
+        {
+          "jp": "えっ？サラダ？",
+          "en": "Huh? A salad?",
+          "start": 14.64,
+          "end": 15.72,
+          "tokens": [
+            {
+              "surface": "えっ",
+              "start": 14.64,
+              "end": 15.4
+            },
+            {
+              "surface": "サラダ",
+              "start": 15.42,
+              "end": 15.72
+            }
+          ]
+        },
+        {
+          "jp": "残念でした",
+          "en": "Too bad.",
+          "start": 17.16,
+          "end": 18.561,
+          "tokens": [
+            {
+              "surface": "残念",
+              "start": 17.16,
+              "end": 17.881,
+              "reading": "ざんねん"
+            },
+            {
+              "surface": "でした",
+              "start": 18.001,
+              "end": 18.561
+            }
+          ]
+        },
+        {
+          "jp": "えー、それ私のケンタッキーじゃない？",
+          "en": "What, isn't that my Kentucky?",
+          "start": 19.261,
+          "end": 21.862,
+          "tokens": [
+            {
+              "surface": "えー",
+              "start": 19.261,
+              "end": 19.541
+            },
+            {
+              "surface": "それ",
+              "start": 19.961,
+              "end": 20.181
+            },
+            {
+              "surface": "私",
+              "start": 20.221,
+              "end": 20.541,
+              "reading": "わたし"
+            },
+            {
+              "surface": "の",
+              "start": 20.582,
+              "end": 20.642
+            },
+            {
+              "surface": "ケンタッキー",
+              "start": 20.722,
+              "end": 21.282
+            },
+            {
+              "surface": "じゃない",
+              "start": 21.302,
+              "end": 21.862
+            }
+          ]
+        },
+        {
+          "jp": "うま",
+          "en": "Delicious.",
+          "start": 23.522,
+          "end": 23.843,
+          "tokens": [
+            {
+              "surface": "うま",
+              "start": 23.522,
+              "end": 23.843
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clipId": "short-iazklgiynv8",
+      "displayTitle": "大阪・梅田を歩く",
+      "level": "N5",
+      "media": {
+        "videoId": "IazKlgIYnV8",
+        "start": 0,
+        "end": 29.303,
+        "title": "【N5】Japanese listening practice #japanese #n5 #n54 #japaneselesson",
+        "channel": "Japanese with Shun",
+        "thumbnail": "https://i.ytimg.com/vi/IazKlgIYnV8/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "私は今、大阪の梅田にいます。",
+          "en": "I am in Umeda, Osaka right now.",
+          "start": 0.315,
+          "end": 3.658,
+          "tokens": [
+            {
+              "surface": "私",
+              "start": 0.315,
+              "end": 0.636,
+              "reading": "わたし"
+            },
+            {
+              "surface": "は",
+              "start": 0.676,
+              "end": 0.756,
+              "reading": "わ"
+            },
+            {
+              "surface": "今",
+              "start": 1.176,
+              "end": 1.336,
+              "reading": "いま"
+            },
+            {
+              "surface": "大阪",
+              "start": 1.816,
+              "end": 2.297,
+              "reading": "おおさか"
+            },
+            {
+              "surface": "の",
+              "start": 2.377,
+              "end": 2.477,
+              "reading": "の"
+            },
+            {
+              "surface": "梅田",
+              "start": 2.817,
+              "end": 3.097,
+              "reading": "うめだ"
+            },
+            {
+              "surface": "に",
+              "start": 3.158,
+              "end": 3.238,
+              "reading": "に"
+            },
+            {
+              "surface": "います",
+              "start": 3.318,
+              "end": 3.658,
+              "reading": "います"
+            }
+          ]
+        },
+        {
+          "jp": "梅田は大阪の北にあります。",
+          "en": "Umeda is in the north of Osaka.",
+          "start": 4.539,
+          "end": 8.181,
+          "tokens": [
+            {
+              "surface": "梅田",
+              "start": 4.539,
+              "end": 4.859,
+              "reading": "うめだ"
+            },
+            {
+              "surface": "は",
+              "start": 4.919,
+              "end": 5.019,
+              "reading": "わ"
+            },
+            {
+              "surface": "大阪",
+              "start": 5.599,
+              "end": 6.1,
+              "reading": "おおさか"
+            },
+            {
+              "surface": "の",
+              "start": 6.18,
+              "end": 6.28,
+              "reading": "の"
+            },
+            {
+              "surface": "北",
+              "start": 6.84,
+              "end": 7.081,
+              "reading": "きた"
+            },
+            {
+              "surface": "に",
+              "start": 7.181,
+              "end": 7.281,
+              "reading": "に"
+            },
+            {
+              "surface": "あります",
+              "start": 7.681,
+              "end": 8.181,
+              "reading": "あります"
+            }
+          ]
+        },
+        {
+          "jp": "梅田にたくさんお店があります。",
+          "en": "There are many shops in Umeda.",
+          "start": 9.462,
+          "end": 13.165,
+          "tokens": [
+            {
+              "surface": "梅田",
+              "start": 9.462,
+              "end": 9.783,
+              "reading": "うめだ"
+            },
+            {
+              "surface": "に",
+              "start": 9.863,
+              "end": 9.963,
+              "reading": "に"
+            },
+            {
+              "surface": "たくさん",
+              "start": 10.263,
+              "end": 11.184,
+              "reading": "たくさん"
+            },
+            {
+              "surface": "お店",
+              "start": 11.824,
+              "end": 12.185,
+              "reading": "おみせ"
+            },
+            {
+              "surface": "が",
+              "start": 12.245,
+              "end": 12.325,
+              "reading": "が"
+            },
+            {
+              "surface": "あります",
+              "start": 12.605,
+              "end": 13.165,
+              "reading": "あります"
+            }
+          ]
+        },
+        {
+          "jp": "お店や居酒屋がたくさんあります。",
+          "en": "There are lots of shops and izakaya.",
+          "start": 14.566,
+          "end": 18.59,
+          "tokens": [
+            {
+              "surface": "お店",
+              "start": 14.566,
+              "end": 14.927,
+              "reading": "おみせ"
+            },
+            {
+              "surface": "や",
+              "start": 14.987,
+              "end": 15.087,
+              "reading": "や"
+            },
+            {
+              "surface": "居酒屋",
+              "start": 15.807,
+              "end": 16.228,
+              "reading": "いざかや"
+            },
+            {
+              "surface": "が",
+              "start": 16.288,
+              "end": 16.388,
+              "reading": "が"
+            },
+            {
+              "surface": "たくさん",
+              "start": 16.988,
+              "end": 17.449,
+              "reading": "たくさん"
+            },
+            {
+              "surface": "あります",
+              "start": 18.109,
+              "end": 18.59,
+              "reading": "あります"
+            }
+          ]
+        },
+        {
+          "jp": "今日はここで買い物をしたり、レストランで晩ご飯を食べたりします。",
+          "en": "Today I will do some shopping here and have dinner at a restaurant.",
+          "start": 19.971,
+          "end": 27.537,
+          "tokens": [
+            {
+              "surface": "今日",
+              "start": 19.971,
+              "end": 20.151,
+              "reading": "きょう"
+            },
+            {
+              "surface": "は",
+              "start": 20.211,
+              "end": 20.311,
+              "reading": "わ"
+            },
+            {
+              "surface": "ここで",
+              "start": 20.811,
+              "end": 21.172,
+              "reading": "ここで"
+            },
+            {
+              "surface": "買い物",
+              "start": 21.712,
+              "end": 22.233,
+              "reading": "かいもの"
+            },
+            {
+              "surface": "を",
+              "start": 22.373,
+              "end": 22.393,
+              "reading": "お"
+            },
+            {
+              "surface": "したり",
+              "start": 22.873,
+              "end": 23.273,
+              "reading": "したり"
+            },
+            {
+              "surface": "レストラン",
+              "start": 23.894,
+              "end": 24.374,
+              "reading": "レストラン"
+            },
+            {
+              "surface": "で",
+              "start": 24.434,
+              "end": 24.554,
+              "reading": "で"
+            },
+            {
+              "surface": "晩ご飯",
+              "start": 25.015,
+              "end": 25.555,
+              "reading": "ばんごはん"
+            },
+            {
+              "surface": "を",
+              "start": 25.675,
+              "end": 25.695,
+              "reading": "お"
+            },
+            {
+              "surface": "食べたりします",
+              "start": 26.176,
+              "end": 27.537,
+              "reading": "たべたりします"
+            }
+          ]
+        },
+        {
+          "jp": "またね。",
+          "en": "See you.",
+          "start": 28.457,
+          "end": 28.738,
+          "tokens": [
+            {
+              "surface": "また",
+              "start": 28.457,
+              "end": 28.638,
+              "reading": "また"
+            },
+            {
+              "surface": "ね",
+              "start": 28.678,
+              "end": 28.738,
+              "reading": "ね"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clipId": "short-bsyqarofqea",
+      "displayTitle": "部屋が海みたいになるライト",
+      "level": "N3",
+      "media": {
+        "videoId": "bSYQarOfQeA",
+        "start": 0,
+        "end": 31.463,
+        "title": "世界で1番綺麗なライトを買ってみたらヤバすぎた #shorts",
+        "channel": "あーずかい",
+        "thumbnail": "https://i.ytimg.com/vi/bSYQarOfQeA/hqdefault.jpg"
+      },
+      "lines": [
+        {
+          "jp": "めちゃくちゃ可愛いライトを買ったんで、",
+          "en": "I bought an insanely cute light, so",
+          "start": 0,
+          "end": 1.656,
+          "tokens": [
+            {
+              "surface": "めちゃくちゃ",
+              "start": 0,
+              "end": 0.555,
+              "reading": "めちゃくちゃ"
+            },
+            {
+              "surface": "可愛い",
+              "start": 0.615,
+              "end": 0.936,
+              "reading": "かわいい"
+            },
+            {
+              "surface": "ライト",
+              "start": 0.956,
+              "end": 1.196,
+              "reading": "ライト"
+            },
+            {
+              "surface": "を",
+              "start": 1.236,
+              "end": 1.276,
+              "reading": "お"
+            },
+            {
+              "surface": "買った",
+              "start": 1.296,
+              "end": 1.556,
+              "reading": "かった"
+            },
+            {
+              "surface": "んで",
+              "start": 1.556,
+              "end": 1.656,
+              "reading": "んで"
+            }
+          ]
+        },
+        {
+          "jp": "ちょっと自慢させてください。",
+          "en": "let me show it off a bit.",
+          "start": 1.696,
+          "end": 2.757,
+          "tokens": [
+            {
+              "surface": "ちょっと",
+              "start": 1.696,
+              "end": 1.836,
+              "reading": "ちょっと"
+            },
+            {
+              "surface": "自慢させてください",
+              "start": 1.876,
+              "end": 2.757,
+              "reading": "じまんさせてください"
+            }
+          ]
+        },
+        {
+          "jp": "やばない、これ。",
+          "en": "Isn't this amazing?",
+          "start": 6.7,
+          "end": 7.981,
+          "tokens": [
+            {
+              "surface": "やばない",
+              "start": 6.7,
+              "end": 7.621,
+              "reading": "やばない"
+            },
+            {
+              "surface": "これ",
+              "start": 7.701,
+              "end": 7.981,
+              "reading": "これ"
+            }
+          ]
+        },
+        {
+          "jp": "めちゃくちゃ綺麗になった。",
+          "en": "It looks so gorgeous.",
+          "start": 8.641,
+          "end": 10.503,
+          "tokens": [
+            {
+              "surface": "めちゃくちゃ",
+              "start": 8.641,
+              "end": 9.502,
+              "reading": "めちゃくちゃ"
+            },
+            {
+              "surface": "綺麗",
+              "start": 9.602,
+              "end": 9.962,
+              "reading": "きれい"
+            },
+            {
+              "surface": "に",
+              "start": 10.022,
+              "end": 10.082,
+              "reading": "に"
+            },
+            {
+              "surface": "なった",
+              "start": 10.142,
+              "end": 10.503,
+              "reading": "なった"
+            }
+          ]
+        },
+        {
+          "jp": "まるで海の中のような。",
+          "en": "It's just like being under the sea.",
+          "start": 13.585,
+          "end": 15.266,
+          "tokens": [
+            {
+              "surface": "まるで",
+              "start": 13.585,
+              "end": 13.965,
+              "reading": "まるで"
+            },
+            {
+              "surface": "海",
+              "start": 14.085,
+              "end": 14.245,
+              "reading": "うみ"
+            },
+            {
+              "surface": "の",
+              "start": 14.326,
+              "end": 14.406,
+              "reading": "の"
+            },
+            {
+              "surface": "中",
+              "start": 14.466,
+              "end": 14.706,
+              "reading": "なか"
+            },
+            {
+              "surface": "の",
+              "start": 14.786,
+              "end": 14.866,
+              "reading": "の"
+            },
+            {
+              "surface": "ような",
+              "start": 14.926,
+              "end": 15.266,
+              "reading": "ような"
+            }
+          ]
+        },
+        {
+          "jp": "美しいですね、これ。",
+          "en": "It's so beautiful, isn't it?",
+          "start": 16.107,
+          "end": 17.268,
+          "tokens": [
+            {
+              "surface": "美しい",
+              "start": 16.107,
+              "end": 16.627,
+              "reading": "うつくしい"
+            },
+            {
+              "surface": "ですね",
+              "start": 16.667,
+              "end": 16.967,
+              "reading": "ですね"
+            },
+            {
+              "surface": "これ",
+              "start": 17.048,
+              "end": 17.268,
+              "reading": "これ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

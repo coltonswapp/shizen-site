@@ -1,0 +1,577 @@
+{
+  "slug": "takoyaki-booth",
+  "title": "Takoyaki booth",
+  "place": "festival",
+  "level": "N4",
+  "situation": "At a summer festival, Kaito and Mika follow the smell of takoyaki to a stall.",
+  "art": "https://cdn.shizenapp.com/dialogue/festival-day/takoyaki-booth/thumbnail-185f2fdb6da1-512.webp",
+  "audio": "https://cdn.shizenapp.com/dialogue/festival-day/takoyaki-booth/f440b6ccc54208ffe9e2fbf7adeb469af1af805717b15eb072345a9a79ae995c-bea1579d-9760-4a7d-873c-fe8bdca7a5e2.m4a",
+  "grammar": [
+    "tai",
+    "te-kuru",
+    "te-te",
+    "noni",
+    "deshou"
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "speaker": "Kaito",
+      "start": 0,
+      "end": 2.223,
+      "ja": "あ、たこ焼きの匂いする。",
+      "en": "Oh, I smell takoyaki.",
+      "tokens": [
+        {
+          "surface": "あ",
+          "reading": "あ",
+          "pos": "interjection",
+          "meaning": "oh",
+          "start": 0,
+          "end": 0.757
+        },
+        {
+          "surface": "たこ焼き",
+          "reading": "たこやき",
+          "pos": "noun",
+          "meaning": "takoyaki, grilled octopus balls",
+          "start": 0.757,
+          "end": 1.193
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "pos": "particle",
+          "meaning": "of, ’s",
+          "start": 1.193,
+          "end": 1.418
+        },
+        {
+          "surface": "匂い",
+          "reading": "におい",
+          "pos": "noun",
+          "meaning": "smell",
+          "start": 1.418,
+          "end": 1.706
+        },
+        {
+          "surface": "する",
+          "reading": "する",
+          "pos": "verb",
+          "meaning": "to give off (a smell)",
+          "start": 1.706,
+          "end": 2.223
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "speaker": "Mika",
+      "start": 2.223,
+      "end": 5.028,
+      "ja": "ほんとだ。あそこの屋台だ。",
+      "en": "You’re right. It’s that stall over there.",
+      "tokens": [
+        {
+          "surface": "ほんと",
+          "reading": "ほんと",
+          "base": "本当",
+          "pos": "noun",
+          "meaning": "true, really (casual)",
+          "start": 2.223,
+          "end": 2.785
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "pos": "copula",
+          "meaning": "it is",
+          "start": 2.785,
+          "end": 3.669
+        },
+        {
+          "surface": "あそこ",
+          "reading": "あそこ",
+          "pos": "pronoun",
+          "meaning": "over there",
+          "start": 3.669,
+          "end": 3.986
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "pos": "particle",
+          "meaning": "of, at",
+          "start": 3.986,
+          "end": 4.194
+        },
+        {
+          "surface": "屋台",
+          "reading": "やたい",
+          "pos": "noun",
+          "meaning": "food stall",
+          "start": 4.194,
+          "end": 4.508
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "pos": "copula",
+          "meaning": "it is",
+          "start": 4.508,
+          "end": 5.028
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "speaker": "Kaito",
+      "start": 5.028,
+      "end": 6.253,
+      "ja": "食べたくない？",
+      "en": "Don’t you want some?",
+      "tokens": [
+        {
+          "surface": "食べたくない",
+          "reading": "たべたくない",
+          "base": "食べる",
+          "pos": "verb",
+          "meaning": "don’t want to eat",
+          "start": 5.028,
+          "end": 6.253
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "speaker": "Mika",
+      "start": 6.253,
+      "end": 7.719,
+      "ja": "めっちゃ食べたい。",
+      "en": "I really want some.",
+      "tokens": [
+        {
+          "surface": "めっちゃ",
+          "reading": "めっちゃ",
+          "pos": "adverb",
+          "meaning": "really, super (casual)",
+          "start": 6.253,
+          "end": 6.956
+        },
+        {
+          "surface": "食べたい",
+          "reading": "たべたい",
+          "base": "食べる",
+          "pos": "verb",
+          "meaning": "want to eat",
+          "start": 6.956,
+          "end": 7.719
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "speaker": "Kaito",
+      "start": 7.719,
+      "end": 11.46,
+      "ja": "じゃあ、僕が買ってくるよ。ここで待ってて。",
+      "en": "Okay, I’ll go get some. Wait here.",
+      "tokens": [
+        {
+          "surface": "じゃあ",
+          "reading": "じゃあ",
+          "pos": "conjunction",
+          "meaning": "well then, okay",
+          "start": 7.719,
+          "end": 8.499
+        },
+        {
+          "surface": "僕",
+          "reading": "ぼく",
+          "pos": "pronoun",
+          "meaning": "I (casual, mostly male)",
+          "start": 8.499,
+          "end": 8.786
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "pos": "particle",
+          "meaning": "subject marker",
+          "start": 8.786,
+          "end": 8.997
+        },
+        {
+          "surface": "買ってくる",
+          "reading": "かってくる",
+          "base": "買う",
+          "pos": "verb",
+          "meaning": "go and buy (and come back)",
+          "start": 8.997,
+          "end": 9.248
+        },
+        {
+          "surface": "よ",
+          "reading": "よ",
+          "pos": "particle",
+          "meaning": "adds emphasis, “I’ll tell you”",
+          "start": 9.248,
+          "end": 9.763
+        },
+        {
+          "surface": "ここで",
+          "reading": "ここで",
+          "pos": "phrase",
+          "meaning": "here, at this spot",
+          "start": 9.763,
+          "end": 10.078
+        },
+        {
+          "surface": "待ってて",
+          "reading": "まってて",
+          "base": "待つ",
+          "pos": "verb",
+          "meaning": "wait (and stay waiting)",
+          "start": 10.078,
+          "end": 11.46
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "speaker": "Kaito",
+      "start": 11.46,
+      "end": 12.732,
+      "ja": "はい、どうぞ。",
+      "en": "Here you go.",
+      "tokens": [
+        {
+          "surface": "はい",
+          "reading": "はい",
+          "pos": "interjection",
+          "meaning": "here (handing something over)",
+          "start": 11.46,
+          "end": 12.04
+        },
+        {
+          "surface": "どうぞ",
+          "reading": "どうぞ",
+          "pos": "adverb",
+          "meaning": "please, go ahead",
+          "start": 12.04,
+          "end": 12.732
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "speaker": "Mika",
+      "start": 12.732,
+      "end": 15.258,
+      "ja": "ありがとう。すごい湯気。",
+      "en": "Thanks. Look at all that steam.",
+      "tokens": [
+        {
+          "surface": "ありがとう",
+          "reading": "ありがとう",
+          "pos": "expression",
+          "meaning": "thank you",
+          "start": 12.732,
+          "end": 14.23
+        },
+        {
+          "surface": "すごい",
+          "reading": "すごい",
+          "pos": "adjective",
+          "meaning": "amazing, so much",
+          "start": 14.23,
+          "end": 14.68
+        },
+        {
+          "surface": "湯気",
+          "reading": "ゆげ",
+          "pos": "noun",
+          "meaning": "steam",
+          "start": 14.68,
+          "end": 15.258
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "speaker": "Kaito",
+      "start": 15.258,
+      "end": 17.859,
+      "ja": "気をつけて、中めっちゃ熱いから。",
+      "en": "Careful, the inside is really hot.",
+      "tokens": [
+        {
+          "surface": "気をつけて",
+          "reading": "きをつけて",
+          "base": "気をつける",
+          "pos": "verb",
+          "meaning": "be careful",
+          "start": 15.258,
+          "end": 16.39
+        },
+        {
+          "surface": "中",
+          "reading": "なか",
+          "pos": "noun",
+          "meaning": "inside",
+          "start": 16.39,
+          "end": 16.72
+        },
+        {
+          "surface": "めっちゃ",
+          "reading": "めっちゃ",
+          "pos": "adverb",
+          "meaning": "really, super (casual)",
+          "start": 16.72,
+          "end": 17.306
+        },
+        {
+          "surface": "熱い",
+          "reading": "あつい",
+          "pos": "adjective",
+          "meaning": "hot",
+          "start": 17.306,
+          "end": 17.577
+        },
+        {
+          "surface": "から",
+          "reading": "から",
+          "pos": "particle",
+          "meaning": "because, so",
+          "start": 17.577,
+          "end": 17.859
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "speaker": "Mika",
+      "start": 17.859,
+      "end": 20.873,
+      "ja": "あっつ！言った通りだった。",
+      "en": "Ow, hot! It’s just like you said.",
+      "tokens": [
+        {
+          "surface": "あっつ",
+          "reading": "あっつ",
+          "base": "熱い",
+          "pos": "adjective",
+          "meaning": "hot! (blurted out)",
+          "start": 17.859,
+          "end": 19.439
+        },
+        {
+          "surface": "言った",
+          "reading": "いった",
+          "base": "言う",
+          "pos": "verb",
+          "meaning": "said",
+          "start": 19.439,
+          "end": 19.708
+        },
+        {
+          "surface": "通り",
+          "reading": "とおり",
+          "pos": "noun",
+          "meaning": "just as, the way",
+          "start": 19.708,
+          "end": 19.93
+        },
+        {
+          "surface": "だった",
+          "reading": "だった",
+          "base": "だ",
+          "pos": "copula",
+          "meaning": "was",
+          "start": 19.93,
+          "end": 20.873
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "speaker": "Kaito",
+      "start": 20.873,
+      "end": 22.708,
+      "ja": "だから言ったのに。",
+      "en": "See, I told you.",
+      "tokens": [
+        {
+          "surface": "だから",
+          "reading": "だから",
+          "pos": "conjunction",
+          "meaning": "that’s why",
+          "start": 20.873,
+          "end": 21.72
+        },
+        {
+          "surface": "言った",
+          "reading": "いった",
+          "base": "言う",
+          "pos": "verb",
+          "meaning": "said",
+          "start": 21.72,
+          "end": 21.939
+        },
+        {
+          "surface": "のに",
+          "reading": "のに",
+          "pos": "particle",
+          "meaning": "even though (I …)",
+          "start": 21.939,
+          "end": 22.708
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "speaker": "Mika",
+      "start": 22.708,
+      "end": 24.69,
+      "ja": "でも、めちゃくちゃ美味しい。",
+      "en": "But it’s ridiculously good.",
+      "tokens": [
+        {
+          "surface": "でも",
+          "reading": "でも",
+          "pos": "conjunction",
+          "meaning": "but",
+          "start": 22.708,
+          "end": 23.431
+        },
+        {
+          "surface": "めちゃくちゃ",
+          "reading": "めちゃくちゃ",
+          "pos": "adverb",
+          "meaning": "ridiculously, incredibly",
+          "start": 23.431,
+          "end": 23.919
+        },
+        {
+          "surface": "美味しい",
+          "reading": "おいしい",
+          "pos": "adjective",
+          "meaning": "delicious",
+          "start": 23.919,
+          "end": 24.69
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "speaker": "Kaito",
+      "start": 24.69,
+      "end": 27.155,
+      "ja": "でしょ？ここの、当たりじゃない？",
+      "en": "Right? Isn’t this place a winner?",
+      "tokens": [
+        {
+          "surface": "でしょ",
+          "reading": "でしょ",
+          "base": "でしょう",
+          "pos": "expression",
+          "meaning": "right?",
+          "start": 24.69,
+          "end": 25.659
+        },
+        {
+          "surface": "ここ",
+          "reading": "ここ",
+          "pos": "pronoun",
+          "meaning": "here, this place",
+          "start": 25.659,
+          "end": 25.93
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "pos": "particle",
+          "meaning": "’s, the one from",
+          "start": 25.93,
+          "end": 26.381
+        },
+        {
+          "surface": "当たり",
+          "reading": "あたり",
+          "pos": "noun",
+          "meaning": "a hit, a winner",
+          "start": 26.381,
+          "end": 26.701
+        },
+        {
+          "surface": "じゃない",
+          "reading": "じゃない",
+          "base": "ではない",
+          "pos": "expression",
+          "meaning": "isn’t it?",
+          "start": 26.701,
+          "end": 27.155
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "speaker": "Mika",
+      "start": 27.155,
+      "end": 29.84,
+      "ja": "当たりだね。もう一個食べよ。",
+      "en": "It’s a winner. Let’s have one more.",
+      "tokens": [
+        {
+          "surface": "当たり",
+          "reading": "あたり",
+          "pos": "noun",
+          "meaning": "a hit, a winner",
+          "start": 27.155,
+          "end": 28.03
+        },
+        {
+          "surface": "だ",
+          "reading": "だ",
+          "pos": "copula",
+          "meaning": "it is",
+          "start": 28.03,
+          "end": 28.05
+        },
+        {
+          "surface": "ね",
+          "reading": "ね",
+          "pos": "particle",
+          "meaning": "right?, isn’t it",
+          "start": 28.05,
+          "end": 28.764
+        },
+        {
+          "surface": "もう",
+          "reading": "もう",
+          "pos": "adverb",
+          "meaning": "another, one more",
+          "start": 28.764,
+          "end": 29.048
+        },
+        {
+          "surface": "一個",
+          "reading": "いっこ",
+          "pos": "noun",
+          "meaning": "one (piece)",
+          "start": 29.048,
+          "end": 29.274
+        },
+        {
+          "surface": "食べよ",
+          "reading": "たべよ",
+          "base": "食べる",
+          "pos": "verb",
+          "meaning": "let’s eat",
+          "start": 29.274,
+          "end": 29.84
+        }
+      ]
+    }
+  ]
+}

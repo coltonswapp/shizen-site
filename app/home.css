@@ -65,56 +65,6 @@
         }
         .nav a:hover { color: var(--ink); }
         .nav a[aria-current] { color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
-        .store {
-          display: inline-flex;
-          align-items: center;
-          height: 48px;
-          border: 0;
-          border-radius: 999px;
-          background: var(--yellow);
-          color: var(--ink);
-          font: inherit;
-          font-size: 15px;
-          font-weight: 600;
-          letter-spacing: -0.022em;
-          padding: 0 22px;
-          text-decoration: none;
-        }
-        .store { cursor: pointer; }
-        .store:hover { background: var(--yellow-press); }
-        .store:active { transform: scale(0.98); }
-        .join {
-          width: min(440px, calc(100% - 32px));
-          margin: auto;
-          border: 0;
-          border-radius: 28px;
-          padding: 28px 24px 22px;
-          background: var(--page);
-          color: var(--ink);
-        }
-        .join::backdrop { background: rgba(0, 0, 0, 0.35); }
-        .join h2 {
-          margin: 0 0 8px;
-          font-size: 28px;
-          font-weight: 700;
-          letter-spacing: -0.04em;
-          line-height: 1.1;
-        }
-        .join .sub { margin: 0 0 20px; color: var(--secondary); font-size: 15px; line-height: 1.4; }
-        .join .waitlist { max-width: none; flex-direction: column; }
-        .join .waitlist input,
-        .join .waitlist button { width: 100%; flex: none; }
-        .join-close {
-          display: block;
-          margin: 14px auto 0;
-          border: 0;
-          background: transparent;
-          color: var(--secondary);
-          font: inherit;
-          font-size: 14px;
-          cursor: pointer;
-        }
-        .join-close:hover { color: var(--ink); }
 
         .pitch, .section, .close {
           max-width: 1080px;
@@ -222,20 +172,40 @@
           line-height: 1.4;
           color: var(--secondary);
         }
-        .stats { text-align: center; padding-bottom: 12px; }
-        .stats .sub { margin-left: auto; margin-right: auto; }
+        .stats {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 48px;
+          padding-bottom: 12px;
+        }
         .stat-row {
-          display: flex;
-          justify-content: center;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          row-gap: 32px;
           margin-top: 8px;
         }
         .stat {
-          flex: 1;
-          max-width: 240px;
           margin: 0;
           padding: 8px 16px 0;
         }
-        .stat + .stat { border-left: 1px solid rgba(60, 60, 67, 0.16); }
+        .stat:nth-child(odd) { padding-left: 0; }
+        .stat:nth-child(even) { border-left: 1px solid rgba(60, 60, 67, 0.16); }
+        /* Real app screens, staggered so the pair reads as path, then lesson. */
+        .phones {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          align-items: start;
+        }
+        .phones img {
+          display: block;
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+          -webkit-user-drag: none;
+        }
+        .phones img:last-child { margin-top: 48px; }
         .stat b {
           display: block;
           font-size: clamp(40px, 4.5vw, 56px);
@@ -253,6 +223,17 @@
           color: var(--secondary);
         }
         .place-card { overflow: hidden; }
+        a.place-card { display: block; color: inherit; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        a.place-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+        .place-go { display: block; padding: 0 14px 16px; font-size: 14px; font-weight: 600; }
+        a.place-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        .pitch .cta-line { margin-top: 14px; }
+        .demo-link {
+          display: inline-block;
+          margin-top: 6px;
+          font-size: var(--sub);
+          color: var(--ink);
+        }
         .place-card img {
           display: block;
           width: 100%;
@@ -288,6 +269,7 @@
         .foot-links { display: flex; gap: 16px; }
 
         .sheet {
+          position: relative;
           letter-spacing: 0;
           --glow-h: 6%;
           --glow-bottom: 10px;
@@ -450,8 +432,8 @@
           -webkit-box-decoration-break: clone;
         }
         @media (hover: hover) {
-          .w.vocab:hover::after,
-          .w.vocab:focus-visible::after {
+          #stage .w.vocab:hover::after,
+          #stage .w.vocab:focus-visible::after {
             content: attr(data-tip);
             pointer-events: none;
             position: absolute;
@@ -497,8 +479,8 @@
         /* Room above the first line's furigana, and long readings overhang
            their neighbors instead of spreading the kanji apart. */
         .bubble:has(rt) { padding-top: 12px; }
-        .bubble ruby { ruby-align: center; }
-        .bubble rt {
+        .bubble ruby, .sentence ruby { ruby-align: center; }
+        .bubble rt, .sentence rt {
           margin: 0 -0.5em;
           font-size: 0.5em;
           font-weight: 400;
@@ -506,10 +488,10 @@
           color: var(--secondary);
           user-select: none;
         }
-        /* Until someone opens a line, the first bubble breathes and the hint shows. */
+        /* Nudge the first bubble in the conversation demo before a line is opened. */
         .line.lead .bubble { transform-origin: left center; }
         .line.trail .bubble { transform-origin: right center; }
-        .stage:not(.used) .line:first-of-type .bubble {
+        #stage:not(.used) .line:first-of-type .bubble {
           animation: nudge 1.8s cubic-bezier(0.37, 0, 0.63, 1) 1.4s 3;
         }
         .hint {
@@ -596,6 +578,7 @@
           touch-action: none;
           cursor: ew-resize;
         }
+        .sentence:has(rt) { line-height: 1.85; }
         .tok {
           position: relative;
           --stroke: 2.5px;
@@ -644,7 +627,7 @@
         }
         .entry { margin-top: 0; }
         .lex > :first-child .dict-kicker,
-        #kanji-block[hidden] + section .dict-kicker { margin-top: 0; }
+        .lex > section[hidden] + section .dict-kicker { margin-top: 0; }
         .entry-read, .entry-roma {
           margin: 0;
           font-size: var(--sub);
@@ -762,14 +745,13 @@
         @media (max-width: 860px) {
           .squares { grid-template-columns: 1fr; }
           .places { grid-template-columns: 1fr 1fr; }
-          .stat-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            row-gap: 28px;
-          }
-          .stat { max-width: none; padding: 8px 6px 0; }
-          .stat:nth-child(odd) { border-left: 0; }
+          .stats { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+          .stats .sub { margin-left: auto; margin-right: auto; }
+          .stat-row { row-gap: 28px; }
+          .stat, .stat:nth-child(odd) { padding: 8px 6px 0; }
           .stat span { font-size: 11px; letter-spacing: 0.04em; }
+          .phones { max-width: 480px; width: 100%; margin: 0 auto; gap: 12px; }
+          .phones img:last-child { margin-top: 32px; }
           .pitch { padding-top: 36px; }
           .section { padding-top: 72px; }
           .head-row .sticker { width: 168px; }
@@ -883,7 +865,7 @@
           .carousel { overflow-x: auto; }
           .carousel-track { animation: none; }
           .carousel img[aria-hidden] { display: none; }
-          .stage:not(.used) .line:first-of-type .bubble { animation: none; }
+          #stage:not(.used) .line:first-of-type .bubble { animation: none; }
           .stage.playing .line { opacity: 1; }
           .play:active { transform: none; }
         }

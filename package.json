@@ -4,12 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/fetch-scenes.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scenes": "node scripts/fetch-scenes.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
+    "posthog-js": "^1.466.2",
+    "qrcode-generator": "^2.0.4",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
