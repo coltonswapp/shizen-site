@@ -307,7 +307,41 @@
 }
 .sticky-cta .store { height: 40px; padding: 0 16px; font-size: 14px; }
 .has-details .sticky-cta,
-.end-in-view .sticky-cta { display: none; }
+.end-in-view .sticky-cta,
+.ask-later-open .sticky-cta { display: none; }
+
+/* ---- Ask-later prompt (once, after the third finished scene) ---- */
+
+.ask-later {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  max-height: 80svh;
+  overflow-y: auto;
+  padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hair);
+  border-radius: 18px 18px 0 0;
+  background: var(--page);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+}
+.ask-later h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; letter-spacing: -0.03em; outline: none; }
+.ask-later ul { margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.45; }
+.ask-later li { margin: 2px 0; }
+.ask-later .waitlist { max-width: none; }
+.ask-later-close {
+  display: block;
+  margin: 14px auto 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.ask-later-close:hover { color: var(--ink); }
+.has-details .ask-later { display: none; }
 
 /* ---- Settings and shortcuts ---- */
 
@@ -394,6 +428,16 @@
   .scene-art { max-width: none; }
   .transcript-pane { overflow-y: auto; overscroll-behavior: contain; padding: 8px 24px 120px; }
   .sticky-cta { display: none; }
+  .ask-later {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 380px;
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+  }
+  .ask-later-close { margin: 14px 0 0; padding: 0; }
   .word-details {
     width: 320px;
     max-height: min(480px, 70svh);

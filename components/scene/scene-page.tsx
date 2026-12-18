@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Cta } from "@/components/cta";
+import { AskLater, recordCompletion } from "@/components/scene/ask-later";
 import { Transcript, formatTime } from "@/components/scene/transcript";
 import { WordDetails, type WordSelection } from "@/components/scene/word-details";
 import { track } from "@/lib/analytics";
@@ -142,6 +143,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [askLater, setAskLater] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [loopLine, setLoopLine] = useState(-1);
   const [autoPause, setAutoPause] = useState(false);
@@ -425,6 +427,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
       onPause();
       setEnded(true);
       track("scene_complete", { slug, seconds: Math.round(e.listened) });
+      if (recordCompletion(slug)) setAskLater(true);
       if (e.follow) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
     const onSeeked = () => {
@@ -490,6 +493,8 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
       }
       // Other dialogs (the waitlist) keep their own keys.
       if ((event.target as HTMLElement).closest?.("dialog")) return;
+      // Inside the ask-later card, only Esc is ours; Space and Enter press its buttons.
+      if ((event.target as HTMLElement).closest?.(".ask-later") && event.key !== "Escape") return;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       const actions: Record<string, () => void> = {
         " ": togglePlay,
@@ -504,7 +509,8 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
         "]": () => changeSpeed(1),
         "?": openShortcuts,
         Escape: () => {
-          if (selection) closeWord(true);
+          if (askLater) setAskLater(false);
+          else if (selection) closeWord(true);
           else setSettingsOpen(false);
         },
       };
@@ -630,6 +636,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     started && "started",
     selection && "has-details",
     endInView && "end-in-view",
+    askLater && "ask-later-open",
   ]
     .filter(Boolean)
     .join(" ");
@@ -791,8 +798,13 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
               </>
             )}
             <p className="all-scenes"><Link href="/scenes">Browse all free scenes</Link></p>
-            <h3>The full library is in the app</h3>
-            <Cta placement="scene_end" variant="block" />
+            {/* The ask-later card stands in for this while it's open: one prompt at a time. */}
+            {!askLater && (
+              <>
+                <h3>The full library is in the app</h3>
+                <Cta placement="scene_end" variant="block" />
+              </>
+            )}
           </section>
         </div>
 
@@ -807,6 +819,8 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
         <p className="details-hint">Tap any word to see its reading and meaning.</p>
         {details}
       </aside>
+
+      {askLater && <AskLater onClose={() => setAskLater(false)} />}
 
       <div className="sticky-cta">
         <span>170+ more scenes in the app</span>

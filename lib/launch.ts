@@ -31,6 +31,7 @@ export const CTA_PLACEMENTS = [
   "word_save",
   "scene_end",
   "sticky_bar",
+  "ask_later",
 ] as const;
 export type CtaPlacement = (typeof CTA_PLACEMENTS)[number];
 
