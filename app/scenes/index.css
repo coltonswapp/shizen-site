@@ -3,14 +3,15 @@
   margin: 0 auto;
   padding: 48px 32px 80px;
 }
-.scene-index-head { max-width: 640px; margin-bottom: 32px; }
+.scene-index-head { max-width: 850px; margin-bottom: 32px; }
 .scene-index-head h1 {
   font-weight: 700;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(32px, 4vw, 44px);
   line-height: 1.08;
   letter-spacing: -0.045em;
   margin: 12px 0 16px;
 }
+.scene-index-head .lede { max-width: 58ch; margin-bottom: 0; line-height: 1.5; }
 
 .place-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .place-filter button {
@@ -39,42 +40,8 @@
 }
 .level-group h2 span { color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
 
-.scene-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.scene-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.15s;
-}
-.scene-card:hover { border-color: var(--muted); }
-.scene-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.scene-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--fill); }
-.scene-card-body { padding: 16px 18px 20px; }
-.scene-card-meta { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
-.scene-card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.025em; }
-.scene-card-situation { margin: 0 0 12px; font-size: 15px; line-height: 1.4; }
-.scene-card-line {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.scene-index-empty { color: var(--muted); line-height: 1.5; }
 
 @media (max-width: 640px) {
   .scene-index { padding: 32px 20px 64px; }
-  .scene-cards { grid-template-columns: 1fr; }
 }

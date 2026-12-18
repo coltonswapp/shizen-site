@@ -10,7 +10,7 @@ export function formatTime(seconds: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-function Ruby({ parts }: { parts: RubyPart[] }) {
+export function Ruby({ parts }: { parts: RubyPart[] }) {
   return parts.map((part, i) =>
     part.rt ? (
       <ruby key={i}>
@@ -27,7 +27,7 @@ function Ruby({ parts }: { parts: RubyPart[] }) {
 // onto a line of their own. Keep each word together with the punctuation after it.
 const CLOSING = /^[、。，．！？!?」』）)…ー〜\s]+$/;
 
-function groupSegments(segments: Segment[]) {
+export function groupSegments(segments: Segment[]) {
   const groups: Segment[][] = [];
   for (const seg of segments) {
     const last = groups.at(-1);
@@ -37,7 +37,7 @@ function groupSegments(segments: Segment[]) {
   return groups;
 }
 
-function Line({ line, index }: { line: PreparedLine; index: number }) {
+function Line({ line, index, showDetails }: { line: PreparedLine; index: number; showDetails: boolean }) {
   return (
     <li className="line" data-line={index} data-speaker={line.speakerIndex % 4} id={`line-${line.id}`}>
       <button
@@ -75,6 +75,11 @@ function Line({ line, index }: { line: PreparedLine; index: number }) {
         <p className="romaji" lang="ja-Latn">{line.romaji}</p>
         <p className="en" lang="en">{line.en}</p>
       </div>
+      {showDetails && (
+        <button type="button" className="line-detail" data-detail={index} aria-label={`Break down line ${line.id}`}>
+          <span aria-hidden="true" />
+        </button>
+      )}
       <div className="line-actions" role="group" aria-label={`Line ${line.id}`}>
         <button type="button" data-action="replay" data-for={index}>Replay</button>
         <button type="button" data-action="loop" data-for={index}>Loop</button>
@@ -84,11 +89,11 @@ function Line({ line, index }: { line: PreparedLine; index: number }) {
   );
 }
 
-export const Transcript = memo(function Transcript({ scene }: { scene: PreparedScene }) {
+export const Transcript = memo(function Transcript({ scene, showDetails = false }: { scene: PreparedScene; showDetails?: boolean }) {
   return (
     <ol className="lines" aria-label="Transcript">
       {scene.lines.map((line, i) => (
-        <Line key={line.id} line={line} index={i} />
+        <Line key={line.id} line={line} index={i} showDetails={showDetails} />
       ))}
     </ol>
   );

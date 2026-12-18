@@ -15,8 +15,7 @@ function otherUses(scene: PreparedScene, sel: WordSelection) {
     .filter(({ line, index }) => index !== sel.line && line.tokens.some((t) => (t.base ?? t.surface) === key));
 }
 
-// The same element is a column (≥1440px), a popover anchored to the word
-// (900–1439px) or a bottom sheet (<900px); scene.css picks which.
+// Compact dictionary for the selected transcript token.
 export const WordDetails = forwardRef<
   HTMLDivElement,
   {
@@ -40,54 +39,56 @@ export const WordDetails = forwardRef<
       aria-labelledby="wd-word"
       tabIndex={-1}
     >
-      <div className="wd-head">
-        <div>
-          <p id="wd-word" className="wd-word" lang="ja">{token.surface}</p>
-          <p className="wd-reading" lang="ja">{token.reading} · {token.romaji}</p>
+      <div className="wd-content">
+        <div className="wd-head">
+          <div>
+            <p id="wd-word" className="wd-word" lang="ja">{token.surface}</p>
+            <p className="wd-reading" lang="ja">{token.reading} · {token.romaji}</p>
+          </div>
+          <button type="button" className="wd-close" onClick={onClose} aria-label="Close word details">×</button>
         </div>
-        <button type="button" className="wd-close" onClick={onClose} aria-label="Close word details">×</button>
-      </div>
 
-      <dl className="wd-facts">
-        {token.base && token.base !== token.surface && (
-          <>
-            <dt>Dictionary form</dt>
-            <dd lang="ja">{token.base}</dd>
-          </>
+        <p className="wd-meaning">{token.meaning}</p>
+        <dl className="wd-facts">
+          {token.base && token.base !== token.surface && (
+            <>
+              <dt>Dictionary form</dt>
+              <dd lang="ja">{token.base}</dd>
+            </>
+          )}
+          <dt>Part of speech</dt>
+          <dd>{token.pos}</dd>
+        </dl>
+
+        <div className="wd-actions">
+          <button type="button" className="ctl" onClick={onPlayWord}>Play word</button>
+          <button type="button" className="ctl" onClick={() => setSaveOpen(true)} aria-expanded={saveOpen}>
+            Save word
+          </button>
+        </div>
+
+        {saveOpen && (
+          <div className="wd-save-note">
+            <p>Saved words and review live in the app.</p>
+            <Cta placement="word_save" variant="block" />
+          </div>
         )}
-        <dt>Part of speech</dt>
-        <dd>{token.pos}</dd>
-      </dl>
-      <p className="wd-meaning">{token.meaning}</p>
 
-      <div className="wd-actions">
-        <button type="button" className="ctl" onClick={onPlayWord}>Play word</button>
-        <button type="button" className="ctl" onClick={() => setSaveOpen(true)} aria-expanded={saveOpen}>
-          Save word
-        </button>
+        {uses.length > 0 && (
+          <details className="wd-others">
+            <summary>Also in this scene</summary>
+            <ul>
+              {uses.map(({ line, index }) => (
+                <li key={line.id}>
+                  <button type="button" onClick={() => onPlayLine(index)} lang="ja">
+                    {line.ja}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
-
-      {saveOpen && (
-        <div className="wd-save-note">
-          <p>Saved words and review live in the app.</p>
-          <Cta placement="word_save" variant="block" />
-        </div>
-      )}
-
-      {uses.length > 0 && (
-        <div className="wd-others">
-          <h3>Also in this scene</h3>
-          <ul>
-            {uses.map(({ line, index }) => (
-              <li key={line.id}>
-                <button type="button" onClick={() => onPlayLine(index)} lang="ja">
-                  {line.ja}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 });
