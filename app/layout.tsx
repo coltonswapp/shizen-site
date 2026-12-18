@@ -6,6 +6,8 @@ import {
   SITE_URL,
   pageMetadata,
 } from "@/lib/site";
+import { WaitlistDialog } from "@/components/waitlist";
+import { APP_STORE_ID, LAUNCH_STAGE } from "@/lib/launch";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,12 +22,17 @@ export const metadata: Metadata = {
     default: HOME_TITLE,
     template: `%s — ${SITE_NAME}`,
   },
+  // Smart App Banner on iPhone Safari, once the App Store listing exists.
+  ...(APP_STORE_ID ? { itunes: { appId: APP_STORE_ID } } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {LAUNCH_STAGE === "waitlist" && <WaitlistDialog />}
+      </body>
     </html>
   );
 }

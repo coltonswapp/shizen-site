@@ -68,11 +68,15 @@ export function initAnalytics() {
   }
 }
 
-export function track(event: AnalyticsEvent, props?: AnalyticsProps) {
+/**
+ * `beacon` sends right away with navigator.sendBeacon, for clicks that leave the
+ * page (App Store, TestFlight), where a batched event would be lost.
+ */
+export function track(event: AnalyticsEvent, props?: AnalyticsProps, { beacon = false } = {}) {
   if (isDebug()) console.debug("[analytics]", event, props ?? {});
   if (!enabled) return;
   try {
-    posthog.capture(event, props);
+    posthog.capture(event, props, beacon ? { transport: "sendBeacon", send_instantly: true } : undefined);
   } catch {
     // Ignore: a lost event is better than a broken click.
   }

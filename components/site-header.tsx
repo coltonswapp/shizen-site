@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Cta } from "@/components/cta";
 
 export function SiteHeader() {
   return (
@@ -6,6 +7,7 @@ export function SiteHeader() {
       <Link className="mark" href="/">
         Shizen
       </Link>
+      <Cta placement="header" />
     </header>
   );
 }

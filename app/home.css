@@ -65,56 +65,6 @@
         }
         .nav a:hover { color: var(--ink); }
         .nav a[aria-current] { color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
-        .store {
-          display: inline-flex;
-          align-items: center;
-          height: 48px;
-          border: 0;
-          border-radius: 999px;
-          background: var(--yellow);
-          color: var(--ink);
-          font: inherit;
-          font-size: 15px;
-          font-weight: 600;
-          letter-spacing: -0.022em;
-          padding: 0 22px;
-          text-decoration: none;
-        }
-        .store { cursor: pointer; }
-        .store:hover { background: var(--yellow-press); }
-        .store:active { transform: scale(0.98); }
-        .join {
-          width: min(440px, calc(100% - 32px));
-          margin: auto;
-          border: 0;
-          border-radius: 28px;
-          padding: 28px 24px 22px;
-          background: var(--page);
-          color: var(--ink);
-        }
-        .join::backdrop { background: rgba(0, 0, 0, 0.35); }
-        .join h2 {
-          margin: 0 0 8px;
-          font-size: 28px;
-          font-weight: 700;
-          letter-spacing: -0.04em;
-          line-height: 1.1;
-        }
-        .join .sub { margin: 0 0 20px; color: var(--secondary); font-size: 15px; line-height: 1.4; }
-        .join .waitlist { max-width: none; flex-direction: column; }
-        .join .waitlist input,
-        .join .waitlist button { width: 100%; flex: none; }
-        .join-close {
-          display: block;
-          margin: 14px auto 0;
-          border: 0;
-          background: transparent;
-          color: var(--secondary);
-          font: inherit;
-          font-size: 14px;
-          cursor: pointer;
-        }
-        .join-close:hover { color: var(--ink); }
 
         .pitch, .section, .close {
           max-width: 1080px;

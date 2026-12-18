@@ -663,19 +663,8 @@ export function initHome(clips) {
 
   const feed = initFeed({ clips, reduceMotion, options, onPlay: () => booth.stopPlayback() });
 
-  const waitlistDialog = document.getElementById("waitlist-dialog");
-  document.querySelectorAll("[data-open-waitlist]").forEach((button) => {
-    button.addEventListener("click", () => {
-      waitlistDialog.showModal();
-      waitlistDialog.querySelector("input").focus();
-    }, options);
-  });
-  waitlistDialog.querySelector("[data-close-waitlist]").addEventListener("click", () => {
-    waitlistDialog.close();
-  }, options);
-
   // Toolbar: tighten once scrolled, mark the section in view, and show the
-  // bar's waitlist button only after the hero's button has scrolled away.
+  // bar's CTA only after the hero's CTA has scrolled away.
   const bar = document.querySelector(".top");
   const navLinks = [...document.querySelectorAll(".nav a")];
   const targets = navLinks.map((link) => document.querySelector(link.hash));
@@ -709,49 +698,6 @@ export function initHome(clips) {
   window.addEventListener("scroll", syncBar, { ...options, passive: true });
   window.addEventListener("resize", syncBar, options);
   syncBar();
-
-  const form = document.getElementById("waitlist");
-  const statusEl = form.querySelector(".form-status");
-  const button = form.querySelector("button");
-
-  function setStatus(message, kind) {
-    statusEl.textContent = message;
-    statusEl.className = "form-status" + (kind ? " " + kind : "");
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const email = String(new FormData(form).get("email") || "").trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus("Need a real email.", "error");
-      return;
-    }
-
-    button.disabled = true;
-    setStatus("Joining…");
-    try {
-      const res = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (res.status === 409) {
-        setStatus("You’re already on the list.", "ok");
-        return;
-      }
-      if (!res.ok) {
-        setStatus(body.error || "Couldn’t join just now. Try again.", "error");
-        return;
-      }
-      form.reset();
-      setStatus("You’re on the list. We’ll write when it’s ready.", "ok");
-    } catch {
-      setStatus("Couldn’t reach the waitlist. Try again.", "error");
-    } finally {
-      button.disabled = false;
-    }
-  }, options);
 
   return () => {
     listeners.abort();

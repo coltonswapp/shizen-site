@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { Cta } from "@/components/cta";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
 import type { FeedClip } from "@/lib/feed-clips";
@@ -42,13 +43,13 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
         <a href="#in-the-app">Stats</a>
         <a href="#places-title">Conversations</a>
       </nav>
-      <button type="button" className="store" data-open-waitlist>Join the waitlist</button>
+      <Cta placement="header" trackView={false} />
     </header>
     <section className="pitch" id="pitch">
       <p className="kicker">Coming to iPhone</p>
       <h1>Understand Japanese the way it’s actually spoken.</h1>
       <p className="lede">Everyday conversations at full speed, with every squashed sound and dropped syllable explained in the line it’s in.</p>
-      <button type="button" className="store" data-open-waitlist>Join the waitlist</button>
+      <Cta placement="hero" />
     </section>
     <div className="carousel" aria-hidden="true">
       <div className="carousel-track">
@@ -324,29 +325,10 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
       <img className="sticker" src="/assets/stickers/shopping.webp" width="900" height="895" alt="" loading="lazy"  />
       <h2>Catch every word.</h2>
       <p className="sub">170+ conversations, N5 to N3.</p>
-      <button type="button" className="store" data-open-waitlist>Join the waitlist</button>
+      <Cta placement="close" />
     </section>
     <SiteFooter credit={<>© 2026 Shizen · <Link href="/">shizenapp.com</Link></>} />
 
-    <dialog id="waitlist-dialog" className="join">
-      <form id="waitlist" className="waitlist" noValidate>
-        <h2>Join the waitlist</h2>
-        <p className="sub">We’ll write when it’s ready for iPhone.</p>
-        <label className="sr-only" htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="you@email.com"
-          required
-         />
-        <button type="submit">Join the waitlist</button>
-        <p className="form-status" role="status" aria-live="polite"></p>
-      </form>
-      <button type="button" className="join-close" data-close-waitlist>Close</button>
-    </dialog>
 
     </div>
   );
