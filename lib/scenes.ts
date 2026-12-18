@@ -144,3 +144,16 @@ export function otherScenes(slug: string, count = 2) {
     .sort((a, b) => Number(b.level === current?.level) - Number(a.level === current?.level))
     .slice(0, count);
 }
+
+/** The homepage demo plays this scene; its hero and demo link here when it's on the site. */
+export const DEMO_SCENE_SLUG = "takoyaki-booth";
+
+/** The scene "Try a free scene" opens: the demo scene, else the first one. */
+export function featuredScene() {
+  return getScene(DEMO_SCENE_SLUG) ?? SCENES[0];
+}
+
+/** First scene for each place tag, for linking place cards. */
+export function sceneForPlace(place: string) {
+  return SCENES.find((s) => s.place === place);
+}

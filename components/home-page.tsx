@@ -9,6 +9,26 @@ import type { FeedClip } from "@/lib/feed-clips";
 import "@/app/home.css";
 import feedStyles from "./feed-showcase.module.css";
 
+export type HomeScenes = {
+  /** "Try a free scene": the demo scene, the first scene, or the index. */
+  featured: string;
+  /** The demo's own scene page, when it's on the site. */
+  demo: string | null;
+  /** place tag → slug, for the place cards (see HOME_PLACES in app/page.tsx) */
+  places: Record<string, string>;
+};
+
+function PlaceCard({ slug, children }: { slug?: string; children: React.ReactNode }) {
+  return slug ? (
+    <Link className="place-card" href={`/scenes/${slug}`}>
+      {children}
+      <span className="place-go">Play this scene →</span>
+    </Link>
+  ) : (
+    <article className="place-card">{children}</article>
+  );
+}
+
 const feedViews = [
   ["gallery", "Gallery"],
   ["spotlight", "Spotlight"],
@@ -28,7 +48,7 @@ function TokenTip({ id }: { id: string }) {
   );
 }
 
-export function HomePage({ clips }: { clips: FeedClip[] }) {
+export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeScenes }) {
   const firstClip = clips[0];
   useEffect(() => initHome(clips), [clips]);
 
@@ -49,7 +69,8 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
       <p className="kicker">Coming to iPhone</p>
       <h1>Understand Japanese the way it’s actually spoken.</h1>
       <p className="lede">Everyday conversations at full speed, with every squashed sound and dropped syllable explained in the line it’s in.</p>
-      <Cta placement="hero" />
+      <Link className="store" href={scenes.featured}>Try a free scene</Link>
+      <Cta placement="hero" variant="line">Want the app?</Cta>
     </section>
     <div className="carousel" aria-hidden="true">
       <div className="carousel-track">
@@ -76,6 +97,7 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
             <div>
               <p className="setting">Festival Day · N4</p>
               <h2>Learn through guided scenes.</h2>
+              {scenes.demo && <Link className="demo-link" href={scenes.demo}>Open the full scene</Link>}
             </div>
             <button type="button" className="play" id="play-demo" aria-label="Play Takoyaki booth dialogue" aria-pressed="false">
               <svg className="play-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -290,34 +312,34 @@ export function HomePage({ clips }: { clips: FeedClip[] }) {
         <img className="sticker tilt-left" src="/assets/stickers/walking.webp" width="877" height="900" alt="" loading="lazy"  />
       </div>
       <div className="places">
-        <article className="place-card">
+        <PlaceCard slug={scenes.places.station}>
           <img src="/assets/places/station.jpg" alt="A traveler at a ticket window, talking with the station attendant"  />
           <div>
             <h3>At the station</h3>
             <p>A traveler and the attendant at the ticket window. Each talk builds on the last.</p>
           </div>
-        </article>
-        <article className="place-card">
+        </PlaceCard>
+        <PlaceCard slug={scenes.places.directions}>
           <img src="/assets/places/directions.jpg" alt="Someone stopping a passerby to ask the way"  />
           <div>
             <h3>Asking directions</h3>
             <p>Stop someone on the street and get pointed the right way.</p>
           </div>
-        </article>
-        <article className="place-card">
+        </PlaceCard>
+        <PlaceCard slug={scenes.places.store}>
           <img src="/assets/places/store.jpg" alt="A traveler with a bottled tea, standing outside a convenience store"  />
           <div>
             <h3>The convenience store</h3>
             <p>A quick exchange out front, before you head in.</p>
           </div>
-        </article>
-        <article className="place-card">
+        </PlaceCard>
+        <PlaceCard slug={scenes.places.library}>
           <img src="/assets/places/library.jpg" alt="Two people at a library table, looking at an open book together"  />
           <div>
             <h3>The library</h3>
             <p>Two people, one open book.</p>
           </div>
-        </article>
+        </PlaceCard>
       </div>
     </section>
 
