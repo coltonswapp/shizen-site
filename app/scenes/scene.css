@@ -119,6 +119,7 @@
   padding: 10px 12px 10px 0;
   border-radius: 14px;
   transition: background-color 0.2s ease, opacity 0.2s ease;
+  -webkit-touch-callout: none;
 }
 .line.past { opacity: 0.62; }
 .line.active { background: var(--tint); opacity: 1; }
@@ -168,8 +169,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .tok:hover { background: rgba(0, 0, 0, 0.05); }
-.line.active .tok { box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18); }
-.line.active .tok.speaking { box-shadow: inset 0 -3px 0 var(--ink); }
+.line.active .tok.speaking { box-shadow: inset 0 -3px 0 var(--ink); border-radius: 0; }
 .tok.selected { background: var(--tint-strong); }
 
 .romaji { display: none; margin: 2px 0 0; color: var(--muted); font-size: 14px; }
