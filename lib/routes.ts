@@ -22,8 +22,10 @@ export const STATIC_ROUTES: SiteRoute[] = [
   { path: "/app", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-17T00:00:00.000Z") },
 ];
 
-/** Route patterns under app/ that are deliberately left out of the sitemap. */
-export const UNLISTED_ROUTES: string[] = [];
+/** Route patterns under app/ that the sitemap lists from their own data, or leaves out. */
+export const UNLISTED_ROUTES: string[] = [
+  "/scenes/[slug]", // one entry per scene, from lib/scenes.ts
+];
 
 export function routeLastModified(route: SiteRoute) {
   return route.lastModified ?? CONTENT_LAST_MODIFIED;

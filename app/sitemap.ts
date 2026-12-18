@@ -2,7 +2,8 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { STATIC_ROUTES, UNLISTED_ROUTES, routeLastModified } from "@/lib/routes";
-import { SITE_URL } from "@/lib/site";
+import { listScenes } from "@/lib/scenes";
+import { CONTENT_LAST_MODIFIED, SITE_URL } from "@/lib/site";
 
 /** Turns app/privacy/page.tsx into /privacy, dropping (groups). */
 function pageFileToRoute(file: string) {
@@ -32,10 +33,17 @@ function assertEveryPageIsListed() {
 export default function sitemap(): MetadataRoute.Sitemap {
   assertEveryPageIsListed();
 
-  return STATIC_ROUTES.map((route) => ({
+  const pages = STATIC_ROUTES.map((route) => ({
     url: route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`,
     lastModified: routeLastModified(route),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+  const scenes = listScenes().map((scene) => ({
+    url: `${SITE_URL}/scenes/${scene.slug}`,
+    lastModified: CONTENT_LAST_MODIFIED,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+  return [...pages, ...scenes];
 }
