@@ -20,6 +20,7 @@ export const STATIC_ROUTES: SiteRoute[] = [
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3, lastModified: new Date("2026-12-17T00:00:00.000Z") },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/app", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-17T00:00:00.000Z") },
+  { path: "/scenes", changeFrequency: "weekly", priority: 0.9, lastModified: new Date("2026-12-17T00:00:00.000Z") },
 ];
 
 /** Route patterns under app/ that the sitemap lists from their own data, or leaves out. */

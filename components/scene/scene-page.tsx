@@ -650,6 +650,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     <div className={shellClass}>
       <header className="scene-top">
         <Link className="mark" href="/">Shizen</Link>
+        <Link className="back" href="/scenes">All scenes</Link>
       </header>
 
       <aside className="player" aria-label="Player" ref={playerRef}>
@@ -789,6 +790,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                 </ul>
               </>
             )}
+            <p className="all-scenes"><Link href="/scenes">Browse all free scenes</Link></p>
             <h3>The full library is in the app</h3>
             <Cta placement="scene_end" variant="block" />
           </section>

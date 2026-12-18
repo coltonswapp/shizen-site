@@ -9,7 +9,8 @@ export function SiteFooter({
   return (
     <footer className="foot">
       <span>{credit}</span>
-      <nav className="foot-links" aria-label="Legal">
+      <nav className="foot-links" aria-label="Site">
+        <Link href="/scenes">Free scenes</Link>
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
       </nav>

@@ -253,6 +253,8 @@
 .looked-up li { padding: 4px 10px; border-radius: 999px; background: var(--page); font-size: 15px; }
 .other-scenes li { margin: 4px 0; }
 .other-scenes a { color: var(--ink); font-weight: 600; }
+.all-scenes { margin: 12px 0 0; font-size: 15px; }
+.all-scenes a { color: var(--ink); }
 .end-card .cta-block { margin-top: 16px; }
 
 /* ---- Word details: column ≥1440, popover 900–1439, bottom sheet <900 ---- */
