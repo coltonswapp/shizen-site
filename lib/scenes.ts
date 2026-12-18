@@ -145,12 +145,20 @@ export function otherScenes(slug: string, count = 2) {
     .slice(0, count);
 }
 
-/** The homepage demo plays this scene; its hero and demo link here when it's on the site. */
-export const DEMO_SCENE_SLUG = "takoyaki-booth";
+/** The homepage demo plays this scene: its slug from the Studio export, then the fixture's. */
+const DEMO_SCENE_SLUGS = ["festival-day-takoyaki-booth", "takoyaki-booth"];
+
+/** The demo scene's page, when it's on the site. */
+export function demoScene() {
+  for (const slug of DEMO_SCENE_SLUGS) {
+    const scene = getScene(slug);
+    if (scene) return scene;
+  }
+}
 
 /** The scene "Try a free scene" opens: the demo scene, else the first one. */
 export function featuredScene() {
-  return getScene(DEMO_SCENE_SLUG) ?? SCENES[0];
+  return demoScene() ?? SCENES[0];
 }
 
 /** First scene for each place tag, for linking place cards. */

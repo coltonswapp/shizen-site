@@ -1,7 +1,7 @@
 import { HomeJsonLd } from "@/components/json-ld";
 import { HomePage } from "@/components/home-page";
 import { getFeedClips } from "@/lib/feed-clips";
-import { DEMO_SCENE_SLUG, featuredScene, getScene, sceneForPlace } from "@/lib/scenes";
+import { demoScene, featuredScene, sceneForPlace } from "@/lib/scenes";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -17,9 +17,10 @@ const HOME_PLACES = ["station", "directions", "store", "library"];
 export default async function Page() {
   const clips = await getFeedClips();
   const featured = featuredScene();
+  const demo = demoScene();
   const scenes = {
     featured: featured ? `/scenes/${featured.slug}` : "/scenes",
-    demo: getScene(DEMO_SCENE_SLUG) ? `/scenes/${DEMO_SCENE_SLUG}` : null,
+    demo: demo ? `/scenes/${demo.slug}` : null,
     places: Object.fromEntries(
       HOME_PLACES.map((place) => [place, sceneForPlace(place)?.slug]).filter(([, slug]) => slug)
     ) as Record<string, string>,
