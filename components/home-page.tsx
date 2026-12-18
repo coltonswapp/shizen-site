@@ -5,13 +5,15 @@ import Link from "next/link";
 import { Cta } from "@/components/cta";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
+import { SceneCards } from "@/components/scenes-index/scene-cards";
+import type { SceneCard } from "@/lib/scene-cards";
 import type { FeedClip } from "@/lib/feed-clips";
 import "@/app/home.css";
 import feedStyles from "./feed-showcase.module.css";
 
 export type HomeScenes = {
-  /** "Try a free scene": the demo scene, the first scene, or the index. */
-  featured: string;
+  /** Free scene previews from the published site catalog. */
+  previews: SceneCard[];
   /** The demo's own scene page, when it's on the site. */
   demo: string | null;
   /** place tag → slug, for the place cards (see HOME_PLACES in app/page.tsx) */
@@ -58,6 +60,7 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
       <Link className="mark" href="/">Shizen</Link>
       <nav className="nav" aria-label="Sections">
         <a href="#stage">Demo</a>
+        {scenes.previews.length > 0 && <a href="#free-scenes-title">Free scenes</a>}
         <a href="#feed">Feed</a>
         <a href="#moves">Method</a>
         <a href="#in-the-app">Stats</a>
@@ -69,7 +72,7 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
       <p className="kicker">Coming to iPhone</p>
       <h1>Understand Japanese the way it’s actually spoken.</h1>
       <p className="lede">Everyday conversations at full speed, with every squashed sound and dropped syllable explained in the line it’s in.</p>
-      <Link className="store" href={scenes.featured}>Try a free scene</Link>
+      <Link className="store" href="/scenes">Explore free scenes</Link>
       <Cta placement="hero" variant="line">Want the app?</Cta>
     </section>
     <div className="carousel" aria-hidden="true">
@@ -147,6 +150,19 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
         </section>
       </div>
     </main>
+
+    {scenes.previews.length > 0 && (
+      <section className="section free-scene-preview" aria-labelledby="free-scenes-title">
+        <div className="free-scene-head">
+          <div>
+            <h2 id="free-scenes-title">Choose a free scene.</h2>
+            <p className="sub">Listen to a conversation at your level, with every word explained.</p>
+          </div>
+          <Link className="scene-browse" href="/scenes">View all free scenes <span aria-hidden="true">→</span></Link>
+        </div>
+        <SceneCards cards={scenes.previews} />
+      </section>
+    )}
 
     <section className={feedStyles.feed} id="feed" aria-labelledby="feed-title" data-feed-view="gallery">
       <div className={`sheet ${feedStyles.inner}`}>

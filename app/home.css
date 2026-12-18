@@ -142,6 +142,23 @@
           line-height: 1.4;
           color: var(--secondary);
         }
+        .free-scene-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          flex-wrap: wrap;
+          gap: 12px 24px;
+          margin-bottom: 18px;
+        }
+        .free-scene-head .sub { margin-bottom: 0; }
+        .scene-browse {
+          color: var(--ink);
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          padding-block: 4px;
+        }
+        .scene-browse:hover { text-decoration: underline; }
         .squares, .places {
           display: grid;
           gap: 12px;

@@ -1,27 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-
-export type SceneCard = {
-  slug: string;
-  title: string;
-  place: string;
-  level: string;
-  situation: string;
-  art: string;
-  firstLine: string;
-  lines: number;
-  seconds: number;
-};
-
-function placeLabel(place: string) {
-  return place.charAt(0).toUpperCase() + place.slice(1);
-}
-
-function duration(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-}
+import type { SceneCard } from "@/lib/scene-cards";
+import { placeLabel, SceneCards } from "./scene-cards";
 
 /** Cards arrive sorted by level. Every card is in the server HTML; the place filter only hides. */
 export function SceneIndex({ cards }: { cards: SceneCard[] }) {
@@ -44,7 +25,8 @@ export function SceneIndex({ cards }: { cards: SceneCard[] }) {
           ))}
         </div>
       )}
-      {levels.map((level) => {
+      {shown.length === 0 && <p className="scene-index-empty">More free scenes are coming soon. Check back for new conversations.</p>}
+      {levels.map((level, index) => {
         const group = shown.filter((c) => c.level === level);
         if (!group.length) return null;
         return (
@@ -55,25 +37,7 @@ export function SceneIndex({ cards }: { cards: SceneCard[] }) {
                 {group.length} {group.length === 1 ? "scene" : "scenes"}
               </span>
             </h2>
-            <ul className="scene-cards">
-              {group.map((card) => (
-                <li key={card.slug}>
-                  <Link className="scene-card" href={`/scenes/${card.slug}`}>
-                    <img src={card.art} alt="" width="512" height="512" loading="lazy" />
-                    <div className="scene-card-body">
-                      <p className="scene-card-meta">
-                        {placeLabel(card.place)} · {card.level} · {duration(card.seconds)}
-                      </p>
-                      <h3>{card.title}</h3>
-                      <p className="scene-card-situation">{card.situation}</p>
-                      <p className="scene-card-line" lang="ja">
-                        {card.firstLine}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <SceneCards cards={group} eager={index === 0} />
           </section>
         );
       })}

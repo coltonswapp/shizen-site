@@ -26,5 +26,5 @@ export default async function Page({ params }: PageProps<"/scenes/[slug]">) {
   if (!scene) notFound();
 
   const others = otherScenes(slug).map(({ slug, title, level, place }) => ({ slug, title, level, place }));
-  return <ScenePage scene={prepareScene(scene)} others={others} />;
+  return <ScenePage key={scene.slug} scene={prepareScene(scene)} others={others} />;
 }
