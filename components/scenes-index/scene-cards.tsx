@@ -6,7 +6,7 @@ export function placeLabel(place: string) {
   return place.charAt(0).toUpperCase() + place.slice(1).replace(/[-_]/g, " ");
 }
 
-function duration(seconds: number) {
+export function duration(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 

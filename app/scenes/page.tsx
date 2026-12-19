@@ -18,7 +18,7 @@ export default function ScenesPage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="/scenes" />
       <main className="scene-index">
         <header className="scene-index-head">
           <p className="kicker">Free scenes</p>

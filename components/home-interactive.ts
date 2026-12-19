@@ -586,7 +586,7 @@ export function initHome(clips) {
   // Toolbar: tighten once scrolled, mark the section in view, and show the
   // bar's CTA only after the hero's CTA has scrolled away.
   const bar = document.querySelector(".top");
-  const navLinks = [...document.querySelectorAll(".nav a")];
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
   const targets = navLinks.map((link) => document.querySelector(link.hash));
   const heroStore = document.querySelector(".pitch .store");
 

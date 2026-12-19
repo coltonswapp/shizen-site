@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
-import { SceneCards } from "@/components/scenes-index/scene-cards";
+import { duration } from "@/components/scenes-index/scene-cards";
+import { SiteNav } from "@/components/site-nav";
 import type { SceneCard } from "@/lib/scene-cards";
 import type { FeedClip } from "@/lib/feed-clips";
 import "@/app/home.css";
@@ -52,20 +53,24 @@ function TokenTip({ id }: { id: string }) {
 
 export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeScenes }) {
   const firstClip = clips[0];
-  useEffect(() => initHome(clips), [clips]);
+  // A layout effect, so the demo is built (and the page at full height) before
+  // Next scrolls to a section linked from another page, e.g. /#feed.
+  useLayoutEffect(() => {
+    const cleanup = initHome(clips);
+    // Opened directly at /#feed, the browser scrolled before the demo was built:
+    // line it up again. Reload and Back keep the position the browser restored.
+    const [load] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (location.hash && load?.type === "navigate") {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
+    return cleanup;
+  }, [clips]);
 
   return (
     <div className="home">
     <header className="top">
       <Link className="mark" href="/">Shizen</Link>
-      <nav className="nav" aria-label="Sections">
-        <a href="#stage">Demo</a>
-        {scenes.previews.length > 0 && <a href="#free-scenes-title">Free scenes</a>}
-        <a href="#feed">Feed</a>
-        <a href="#moves">Method</a>
-        <a href="#in-the-app">Stats</a>
-        <a href="#places-title">Conversations</a>
-      </nav>
+      <SiteNav home />
       <Cta placement="header" trackView={false} />
     </header>
     <section className="pitch" id="pitch">
@@ -150,19 +155,6 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
         </section>
       </div>
     </main>
-
-    {scenes.previews.length > 0 && (
-      <section className="section free-scene-preview" aria-labelledby="free-scenes-title">
-        <div className="free-scene-head">
-          <div>
-            <h2 id="free-scenes-title">Choose a free scene.</h2>
-            <p className="sub">Listen to a conversation at your level, with every word explained.</p>
-          </div>
-          <Link className="scene-browse" href="/scenes">View all free scenes <span aria-hidden="true">→</span></Link>
-        </div>
-        <SceneCards cards={scenes.previews} />
-      </section>
-    )}
 
     <section className={feedStyles.feed} id="feed" aria-labelledby="feed-title" data-feed-view="gallery">
       <div className={`sheet ${feedStyles.inner}`}>
@@ -358,6 +350,28 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
         </PlaceCard>
       </div>
     </section>
+
+    {scenes.previews.length > 0 && (
+      <section className="section free-scenes" aria-labelledby="free-scenes-title">
+        <div className="free-scenes-head">
+          <h2 id="free-scenes-title">Free scenes</h2>
+          <Link href="/scenes">View all <span aria-hidden="true">→</span></Link>
+        </div>
+        <ul>
+          {scenes.previews.map((scene) => (
+            <li key={scene.slug}>
+              <Link href={`/scenes/${scene.slug}`}>
+                <img src={scene.art} width="512" height="512" alt="" loading="lazy" />
+                <span>
+                  <strong>{scene.title}</strong>
+                  <small>{scene.level} · {duration(scene.seconds)}</small>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section className="close">
       <img className="sticker" src="/assets/stickers/shopping.webp" width="900" height="895" alt="" loading="lazy"  />
