@@ -254,10 +254,9 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     e.lastT = audio.paused ? null : t;
 
     if (e.stopAt !== null) {
-      if (t >= e.stopAt) {
-        audio.pause();
-        e.stopAt = null;
-      }
+      // Keep the range until the next playback command. If it ends at the
+      // end of the audio, onEnded still needs to know this was a line replay.
+      if (!audio.paused && t >= e.stopAt) audio.pause();
     } else if (e.loopLine >= 0 && !audio.paused) {
       const line = lines[e.loopLine];
       if (t >= line.end - 0.05 || t < line.start - 0.25) {
@@ -695,7 +694,11 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     const action = target.closest<HTMLElement>("[data-action]");
     if (action) {
       const index = Number(action.dataset.for);
-      if (action.dataset.action === "replay") repeatLine(index);
+      if (action.dataset.action === "replay") {
+        setFollow(true);
+        track("line_replay", { slug, line: lines[index].id });
+        playRange(lines[index].start, lines[index].end);
+      }
       if (action.dataset.action === "loop") toggleLoop(index);
       if (action.dataset.action === "english") toggleLineEnglish(index);
       return;
@@ -754,16 +757,19 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
   return (
     <main className="scene-experience">
       <div className="scene-backdrop" style={{ backgroundImage: `url("${scene.art}")` }} aria-hidden="true" />
-      <header className="scene-top">
+      <nav className="scene-top" aria-label="Breadcrumb">
         <Link className="mark" href="/">Shizen</Link>
-        <Link className="back" href="/scenes">All scenes</Link>
-      </header>
+        <Link className="back" href="/scenes">Free scenes</Link>
+      </nav>
       <article className={shellClass} ref={shellRef} aria-label="Japanese listening scene">
         <div className="scene-content" ref={contentRef} inert={detailLine !== null}>
           <Link className="scene-close" href="/scenes" aria-label="Back to all scenes">×</Link>
           <header className="scene-info">
-            <img className="scene-art" src={scene.art} width="512" height="512" alt="" />
+            <img className="scene-art" src={scene.art} width="512" height="512" alt="" fetchPriority="high" />
             <div className="scene-meta">
+              <nav className="scene-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/">Shizen</Link><span aria-hidden="true"> / </span><Link href="/scenes">Free scenes</Link>
+              </nav>
               <p className="scene-tags"><span>{scene.level}</span><span aria-hidden="true"> · </span><span>{scene.place}</span></p>
               <h1 className="scene-title">{scene.title}</h1>
               <p className="situation">{scene.situation}</p>
@@ -771,7 +777,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
           </header>
 
           <footer className="scene-playback" aria-label="Playback controls">
-            <audio ref={audioRef} src={scene.audio} preload="metadata" onLoadedMetadata={tick} />
+            <audio ref={audioRef} src={scene.audio} preload="none" onLoadedMetadata={tick} />
             <div className="progress">
               <span className="time" ref={timeRef}>0:00</span>
               <input
@@ -842,17 +848,15 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                 {scene.grammar.length > 0 && (
                   <section className="below" aria-labelledby="grammar-title">
                     <h2 id="grammar-title">Grammar in this scene</h2>
-                    <ul className="chips">
-                      {scene.grammar.map((id) => {
-                        const g = grammarLabel(id);
-                        return (
-                          <li key={id} className="chip">
-                            <span lang="ja">{g.pattern}</span>
-                            {g.meaning && <span className="chip-meaning">{g.meaning}</span>}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <table className="grammar-table" aria-labelledby="grammar-title">
+                      <thead><tr><th scope="col">Pattern</th><th scope="col">Meaning</th></tr></thead>
+                      <tbody>
+                        {scene.grammar.map((id) => {
+                          const g = grammarLabel(id);
+                          return <tr key={id}><th scope="row" lang="ja">{g.pattern}</th><td>{g.meaning}</td></tr>;
+                        })}
+                      </tbody>
+                    </table>
                   </section>
                 )}
 
@@ -869,6 +873,13 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                     ))}
                   </dl>
                 </section>
+
+                {scene.culturalNote && (
+                  <section className="below cultural-note" aria-labelledby="culture-title">
+                    <h2 id="culture-title">Cultural note</h2>
+                    <p>{scene.culturalNote}</p>
+                  </section>
+                )}
 
                 <section className={"below end-card" + (ended ? " done" : "")} aria-labelledby="end-title" ref={endRef}>
                   <h2 id="end-title">That’s the scene.</h2>

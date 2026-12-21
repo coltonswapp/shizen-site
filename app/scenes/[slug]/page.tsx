@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SceneJsonLd } from "@/components/json-ld";
 import { ScenePage } from "@/components/scene/scene-page";
 import { SiteFooter } from "@/components/site-footer";
 import { getScene, listScenes, otherScenes, prepareScene } from "@/lib/scenes";
@@ -15,9 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/scenes/[slug]">):
   const scene = getScene(slug);
   if (!scene) return {};
   return pageMetadata({
-    title: `${scene.title}: a ${scene.level} Japanese conversation`,
-    description: `${scene.situation} Listen at full speed with a synced, tap-to-inspect transcript.`,
+    title: `${scene.title} | ${scene.level} Japanese listening practice`,
+    description: `${scene.situation} Practice Japanese listening with natural-speed audio, furigana, English translations and vocabulary.`,
     path: `/scenes/${scene.slug}`,
+    image: { url: scene.art, alt: scene.title },
+    openGraphType: "article",
   });
 }
 
@@ -29,6 +32,7 @@ export default async function Page({ params }: PageProps<"/scenes/[slug]">) {
   const others = otherScenes(slug).map(({ slug, title, level, place }) => ({ slug, title, level, place }));
   return (
     <>
+      <SceneJsonLd scene={scene} />
       <ScenePage key={scene.slug} scene={prepareScene(scene)} others={others} />
       <SiteFooter />
     </>
