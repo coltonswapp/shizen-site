@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SceneIndex } from "@/components/scenes-index/scene-index";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { GRAMMAR_PATH } from "@/lib/grammar";
 import { listSceneCards } from "@/lib/scene-cards";
 import { pageMetadata } from "@/lib/site";
 import "./index.css";
@@ -26,6 +28,7 @@ export default function ScenesPage() {
           <p className="lede">
             Choose a scene for your level. Listen at natural speed, follow the transcript, and tap any word for its meaning.
           </p>
+          <Link className="scene-index-grammar" href={GRAMMAR_PATH}>Explore Japanese grammar</Link>
         </header>
         <SceneIndex cards={cards} />
       </main>

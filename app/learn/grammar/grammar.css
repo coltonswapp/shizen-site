@@ -1,0 +1,55 @@
+.grammar-page { max-width: 780px; padding: 40px 28px 84px; margin: 0 auto; }
+.grammar-breadcrumb { display: flex; gap: 8px; align-items: center; margin: 0 0 32px; color: #69696f; font-size: 14px; }
+.grammar-breadcrumb a { color: inherit; text-underline-offset: 3px; }
+.grammar-head { margin-bottom: 40px; }
+.grammar-head h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 16px; }
+.grammar-head .lede { margin: 0; max-width: 58ch; line-height: 1.5; }
+.grammar-section { margin-top: 38px; }
+.grammar-section h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -.035em; }
+.grammar-section > p { font-size: 17px; line-height: 1.6; margin: 12px 0; color: #343438; }
+.grammar-section a, .grammar-all-scenes { color: var(--ink); text-underline-offset: 3px; }
+.lesson-forms { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.lesson-forms th, .lesson-forms td { padding: 12px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lesson-forms thead th { background: var(--fill); font-weight: 600; }
+.lesson-forms th:first-child { width: 22%; }
+.lesson-forms th:nth-child(2) { width: 39%; }
+.lesson-forms tbody th { font-weight: 600; }
+.lesson-forms tbody td:last-child { color: #55555c; }
+
+.grammar-examples { list-style: none; display: grid; gap: 12px; padding: 0; margin: 0; }
+.grammar-example { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px; border: 1px solid var(--line); border-radius: 18px; }
+.grammar-play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--yellow); cursor: pointer; color: var(--ink); }
+.grammar-play:hover { background: var(--yellow-press); }
+.grammar-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.grammar-play svg { width: 22px; height: 22px; }
+.grammar-example-ja { font-size: 24px; font-weight: 600; line-height: 1.6; margin: 0 0 5px; letter-spacing: 0; }
+.grammar-example-ja rt { font-size: .46em; color: #69696f; font-weight: 400; }
+.grammar-example-en { margin: 0 0 12px; color: #4e4e53; line-height: 1.5; font-size: 16px; }
+.grammar-example-note { font-size: 14px; line-height: 1.5; color: #69696f; margin: 0 0 12px; }
+.grammar-source { font-size: 14px; font-weight: 600; }
+.grammar-source span { margin-left: 5px; font-size: 12px; font-weight: 500; color: #69696f; }
+.grammar-audio-error { color: #994030; font-size: 14px; margin: 10px 0 0; }
+.grammar-section > .grammar-note { font-size: 14px; color: #69696f; }
+.grammar-related ul { padding: 0 0 0 20px; margin: 0 0 16px; line-height: 1.8; }
+.grammar-all-scenes { font-size: 14px; font-weight: 600; }
+.grammar-cta { margin-top: 40px; padding: 20px 24px; background: var(--fill); border-radius: 18px; }
+.grammar-cta .cta-line { font-size: 16px; color: #4e4e53; }
+
+.grammar-index-list { list-style: none; padding: 0; margin: 0 0 24px; border-top: 1px solid var(--line); }
+.grammar-index-list a { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.grammar-index-list a:hover { background: var(--fill); }
+.grammar-index-pattern { font-size: 20px; font-weight: 700; }
+.grammar-index-list strong { display: block; font-size: 17px; margin-bottom: 5px; }
+.grammar-index-description { display: block; color: #69696f; font-size: 14px; line-height: 1.45; }
+.grammar-index-arrow { font-size: 24px; color: #69696f; }
+
+@media (max-width: 640px) {
+  .grammar-page { padding: 26px 20px 60px; }
+  .grammar-breadcrumb { margin-bottom: 24px; }
+  .grammar-example { gap: 12px; padding: 14px; }
+  .grammar-example-ja { font-size: 21px; }
+  .lesson-forms { font-size: 13px; }
+  .lesson-forms th, .lesson-forms td { padding: 9px 7px; }
+  .grammar-index-list a { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; padding: 16px 4px; }
+  .grammar-index-pattern { font-size: 18px; }
+}

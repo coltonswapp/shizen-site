@@ -10,7 +10,7 @@ import { WordDetails, type WordSelection } from "@/components/scene/word-details
 import LineDetail from "@/components/scene/line-detail";
 import { animateBreakdown } from "@/components/scene/breakdown-transition";
 import { track } from "@/lib/analytics";
-import { grammarLabel } from "@/lib/grammar";
+import { grammarLabel, grammarPagePath } from "@/lib/grammar";
 import type { PreparedScene, PreparedToken } from "@/lib/scenes";
 
 export type OtherScene = { slug: string; title: string; level: string; place: string };
@@ -853,7 +853,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                       <tbody>
                         {scene.grammar.map((id) => {
                           const g = grammarLabel(id);
-                          return <tr key={id}><th scope="row" lang="ja">{g.pattern}</th><td>{g.meaning}</td></tr>;
+                          return <tr key={id}><th scope="row" lang="ja">{g.lessonSlug ? <Link href={grammarPagePath(g.lessonSlug)}>{g.pattern}</Link> : g.pattern}</th><td>{g.meaning}</td></tr>;
                         })}
                       </tbody>
                     </table>

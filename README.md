@@ -59,11 +59,13 @@ Do **not** change DNS or Vercel domains from this repo. When Colton cuts over:
 - Custom `not-found` page returns a real 404
 - Organization + SoftwareApplication JSON-LD on the home page
 - Article + BreadcrumbList JSON-LD, scene artwork metadata, and crawlable transcripts on `/scenes/[slug]`
+- Grammar guides at `/learn/grammar/[slug]` resolve curated examples from the free Studio scene export (`lib/grammar-pages.ts`). A guide becomes indexable and enters the sitemap once `reviewedAt` records the article's approval date and at least three distinct lines have audio and translations. The grammar index follows the same eligibility rule.
 
 ## Analytics
 
 The site uses cookieless PostHog. Filter events by `source = web` and exclude `is_debug = true`.
 
 - `scene_view`, `scene_play`, `line_replay`, `word_inspect`, `scene_complete` measure scene engagement.
+- `grammar_example_play` identifies the grammar guide, source scene and line. Analytics on grammar pages also carries `grammar_slug`.
 - `cta_view`, `cta_click`, `app_store_click` carry `page_path` and, on scene pages, `scene_slug`. Filter `app_store_click` by `destination = app_store` for store visits.
 - `web_vital` reports LCP and INP in milliseconds and CLS as a score. Use the 75th percentile of `value` grouped by `metric` and `page_path` (or `scene_slug`) to check the Core Web Vitals targets.

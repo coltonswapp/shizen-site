@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SceneJsonLd } from "@/components/json-ld";
 import { ScenePage } from "@/components/scene/scene-page";
 import { SiteFooter } from "@/components/site-footer";
+import { grammarIdsForScene } from "@/lib/grammar-pages";
 import { getScene, listScenes, otherScenes, prepareScene } from "@/lib/scenes";
 import { pageMetadata } from "@/lib/site";
 import "../scene.css";
@@ -30,10 +31,11 @@ export default async function Page({ params }: PageProps<"/scenes/[slug]">) {
   if (!scene) notFound();
 
   const others = otherScenes(slug).map(({ slug, title, level, place }) => ({ slug, title, level, place }));
+  const grammar = [...new Set([...scene.grammar, ...grammarIdsForScene(scene)])];
   return (
     <>
       <SceneJsonLd scene={scene} />
-      <ScenePage key={scene.slug} scene={prepareScene(scene)} others={others} />
+      <ScenePage key={scene.slug} scene={prepareScene({ ...scene, grammar })} others={others} />
       <SiteFooter />
     </>
   );
