@@ -1,3 +1,5 @@
+.preview + :global(.foot) { padding-top: 28px; }
+
 .preview {
   height: 100dvh;
   background: #38271e center / cover;

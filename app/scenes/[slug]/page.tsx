@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ScenePage } from "@/components/scene/scene-page";
+import { SiteFooter } from "@/components/site-footer";
 import { getScene, listScenes, otherScenes, prepareScene } from "@/lib/scenes";
 import { pageMetadata } from "@/lib/site";
 import "../scene.css";
@@ -26,5 +27,10 @@ export default async function Page({ params }: PageProps<"/scenes/[slug]">) {
   if (!scene) notFound();
 
   const others = otherScenes(slug).map(({ slug, title, level, place }) => ({ slug, title, level, place }));
-  return <ScenePage key={scene.slug} scene={prepareScene(scene)} others={others} />;
+  return (
+    <>
+      <ScenePage key={scene.slug} scene={prepareScene(scene)} others={others} />
+      <SiteFooter />
+    </>
+  );
 }

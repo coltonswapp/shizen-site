@@ -28,6 +28,7 @@
   inset: 0;
   background: #25262c80;
 }
+.scene-experience + .foot { padding-top: 28px; }
 .scene-experience .scene-top {
   display: flex;
   align-items: center;
