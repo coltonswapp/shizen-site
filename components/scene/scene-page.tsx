@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Cta } from "@/components/cta";
+import { SiteFooter } from "@/components/site-footer";
 import { AskLater, recordCompletion } from "@/components/scene/ask-later";
 import { Transcript, formatTime } from "@/components/scene/transcript";
 import { WordDetails, type WordSelection } from "@/components/scene/word-details";
@@ -895,7 +896,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                       </ul>
                     </>
                   )}
-                  <p className="all-scenes"><Link href="/scenes">Browse all free scenes</Link></p>
                   {/* The ask-later card stands in for this while it's open: one prompt at a time. */}
                   {!askLater && (
                     <>
@@ -904,6 +904,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                     </>
                   )}
                 </section>
+                <SiteFooter />
               </div>
 
               {started && !follow && (
