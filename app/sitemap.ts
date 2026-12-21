@@ -1,6 +1,8 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
+import { GRAMMAR_PATH, grammarPagePath } from "@/lib/grammar";
+import { isGrammarIndexable, listGrammarPages } from "@/lib/grammar-pages";
 import { STATIC_ROUTES, UNLISTED_ROUTES, routeLastModified } from "@/lib/routes";
 import { listScenes } from "@/lib/scenes";
 import { CONTENT_LAST_MODIFIED, SITE_URL } from "@/lib/site";
@@ -45,5 +47,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...pages, ...scenes];
+  const grammar = listGrammarPages().filter(isGrammarIndexable);
+  const grammarEntries = grammar.length ? [
+    {
+      url: `${SITE_URL}${GRAMMAR_PATH}`,
+      lastModified: new Date(Math.max(...grammar.map((lesson) => Date.parse(lesson.reviewedAt)))),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    ...grammar.map((lesson) => ({
+      url: `${SITE_URL}${grammarPagePath(lesson.slug)}`,
+      lastModified: lesson.reviewedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ] : [];
+  return [...pages, ...scenes, ...grammarEntries];
 }
