@@ -25,7 +25,8 @@ export type AnalyticsEvent =
   | "scene_play"
   | "line_replay"
   | "word_inspect"
-  | "scene_complete";
+  | "scene_complete"
+  | "web_vital";
 
 export type AnalyticsProps = Record<string, string | number | boolean | null | undefined>;
 
@@ -73,10 +74,18 @@ export function initAnalytics() {
  * page (App Store, TestFlight), where a batched event would be lost.
  */
 export function track(event: AnalyticsEvent, props?: AnalyticsProps, { beacon = false } = {}) {
-  if (isDebug()) console.debug("[analytics]", event, props ?? {});
+  if (typeof window === "undefined") return;
+  const pagePath = typeof props?.page_path === "string" ? props.page_path : window.location.pathname;
+  const sceneSlug = /^\/scenes\/([^/]+)$/.exec(pagePath)?.[1];
+  const properties = {
+    ...props,
+    page_path: pagePath,
+    ...(sceneSlug ? { scene_slug: sceneSlug } : {}),
+  };
+  if (isDebug()) console.debug("[analytics]", event, properties);
   if (!enabled) return;
   try {
-    posthog.capture(event, props, beacon ? { transport: "sendBeacon", send_instantly: true } : undefined);
+    posthog.capture(event, properties, beacon ? { transport: "sendBeacon", send_instantly: true } : undefined);
   } catch {
     // Ignore: a lost event is better than a broken click.
   }

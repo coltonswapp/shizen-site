@@ -1,4 +1,5 @@
 import { SCENE_FILES } from "@/content/scenes";
+import takoyakiBooth from "@/content/scenes/takoyaki-booth.json";
 import { tokenRomaji } from "@/lib/romaji";
 import { rubyParts } from "@/lib/ruby";
 
@@ -31,6 +32,7 @@ export type Scene = {
   place: string;
   level: string;
   situation: string;
+  culturalNote?: string | null;
   art: string;
   audio: string;
   grammar: string[];
@@ -98,6 +100,15 @@ export function prepareScene(scene: Scene): PreparedScene {
 
 const SCENES: Scene[] = SCENE_FILES.map((file) => {
   if (!isScene(file)) throw new Error("A file in content/scenes isn’t a scene (needs slug and lines).");
+  if (file.slug === "takoyaki-booth" || file.slug === "festival-day-takoyaki-booth") {
+    // The Studio's published takoyaki scene shares the fixture's dialogue.
+    // Keep the editorial notes if the export has no grammar or cultural note yet.
+    return {
+      ...file,
+      grammar: file.grammar.length ? file.grammar : takoyakiBooth.grammar,
+      culturalNote: file.culturalNote || takoyakiBooth.culturalNote,
+    };
+  }
   return file;
 });
 

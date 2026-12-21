@@ -7,6 +7,7 @@ import {
   pageMetadata,
 } from "@/lib/site";
 import { WaitlistDialog } from "@/components/waitlist";
+import { WebVitals } from "@/components/web-vitals";
 import { APP_STORE_ID, LAUNCH_STAGE } from "@/lib/launch";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         {children}
+        <WebVitals />
         {LAUNCH_STAGE === "waitlist" && <WaitlistDialog />}
       </body>
     </html>

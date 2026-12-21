@@ -25,11 +25,15 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle,
+  image = OG_IMAGE,
+  openGraphType = "website",
 }: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: string;
+  image?: { url: string; alt: string; width?: number; height?: number };
+  openGraphType?: "website" | "article";
 }): Metadata {
   const canonical = path;
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
@@ -40,19 +44,19 @@ export function pageMetadata({
     description,
     alternates: { canonical },
     openGraph: {
-      type: "website",
+      type: openGraphType,
       siteName: SITE_NAME,
       title: resolvedTitle,
       description,
       url,
       locale: "en_US",
-      images: [OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,
       description,
-      images: [OG_IMAGE.url],
+      images: [image.url],
     },
   };
 }

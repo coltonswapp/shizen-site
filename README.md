@@ -58,3 +58,12 @@ Do **not** change DNS or Vercel domains from this repo. When Colton cuts over:
 - Self-referencing canonical, Open Graph, and Twitter tags on every page (`metadataBase` is `https://shizenapp.com`)
 - Custom `not-found` page returns a real 404
 - Organization + SoftwareApplication JSON-LD on the home page
+- Article + BreadcrumbList JSON-LD, scene artwork metadata, and crawlable transcripts on `/scenes/[slug]`
+
+## Analytics
+
+The site uses cookieless PostHog. Filter events by `source = web` and exclude `is_debug = true`.
+
+- `scene_view`, `scene_play`, `line_replay`, `word_inspect`, `scene_complete` measure scene engagement.
+- `cta_view`, `cta_click`, `app_store_click` carry `page_path` and, on scene pages, `scene_slug`. Filter `app_store_click` by `destination = app_store` for store visits.
+- `web_vital` reports LCP and INP in milliseconds and CLS as a score. Use the 75th percentile of `value` grouped by `metric` and `page_path` (or `scene_slug`) to check the Core Web Vitals targets.

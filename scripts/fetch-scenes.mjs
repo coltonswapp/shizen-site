@@ -25,6 +25,7 @@ function problem(scene) {
   if (!scene || typeof scene !== "object") return "not an object";
   if (!isText(scene.slug) || !/^[a-z0-9-]+$/.test(scene.slug)) return `bad slug ${JSON.stringify(scene.slug)}`;
   for (const key of ["title", "place", "level", "situation"]) if (!isText(scene[key])) return `missing ${key}`;
+  if (scene.culturalNote != null && typeof scene.culturalNote !== "string") return "bad cultural note";
   if (!isUrl(scene.art)) return "art is not an https URL";
   if (!isUrl(scene.audio)) return "audio is not an https URL";
   if (!Array.isArray(scene.grammar) || !scene.grammar.every(isText)) return "bad grammar list";
