@@ -1,33 +1,41 @@
 import type { NextConfig } from "next";
+import { SITE_URL } from "./lib/site";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Run the www redirects before normalizing trailing slashes.
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       // Absolute destination so www/index.html is also a single hop.
       {
-        source: "/index.html",
-        destination: "https://shizenapp.com/",
-        permanent: true,
+        source: "/index.html{/}?",
+        destination: `${SITE_URL}/`,
+        statusCode: 301,
       },
       {
         source: "/",
         has: [{ type: "host", value: "www.shizenapp.com" }],
-        destination: "https://shizenapp.com/",
-        permanent: true,
+        destination: `${SITE_URL}/`,
+        statusCode: 301,
       },
       // Drop a trailing slash in the same hop, so www + slash is one redirect, not two.
       {
         source: "/:path+/",
         has: [{ type: "host", value: "www.shizenapp.com" }],
-        destination: "https://shizenapp.com/:path+",
-        permanent: true,
+        destination: `${SITE_URL}/:path+`,
+        statusCode: 301,
       },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.shizenapp.com" }],
-        destination: "https://shizenapp.com/:path*",
+        destination: `${SITE_URL}/:path*`,
+        statusCode: 301,
+      },
+      {
+        source: "/:path+/",
+        destination: "/:path+",
         permanent: true,
       },
     ];

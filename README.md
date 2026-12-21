@@ -49,12 +49,12 @@ Do **not** change DNS or Vercel domains from this repo. When Colton cuts over:
 3. Leave the existing **TXT** records for Google Search Console and Bing verification untouched.
 4. After cutover, submit `https://shizenapp.com/sitemap.xml` in Search Console.
 
-`next.config.ts` also 308-redirects `www.shizenapp.com` → `https://shizenapp.com` (Next.js permanent redirects are 308, the method-preserving equivalent of 301). Prefer the Vercel domain setting as the source of truth for www.
+`next.config.ts` also redirects `www.shizenapp.com` to the HTTPS apex with status 301. If Vercel redirects the domain before requests reach Next.js, its domain setting controls the response.
 
 ## SEO
 
 - `app/robots.ts` — allow all, disallow `/api`, sitemap `https://shizenapp.com/sitemap.xml`
-- `app/sitemap.ts` — `/`, `/privacy`, `/terms` with `lastModified`
+- `app/sitemap.ts` — public pages from `lib/routes.ts` and published scenes, with `lastModified`
 - Self-referencing canonical, Open Graph, and Twitter tags on every page (`metadataBase` is `https://shizenapp.com`)
 - Custom `not-found` page returns a real 404
 - Organization + SoftwareApplication JSON-LD on the home page
