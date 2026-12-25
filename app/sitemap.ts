@@ -30,8 +30,9 @@ function assertEveryPageIsListed() {
   }
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  assertEveryPageIsListed();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Only while building: app/ isn't on the server when the sitemap refreshes.
+  if (process.env.NEXT_PHASE === "phase-production-build") assertEveryPageIsListed();
 
   const pages = STATIC_ROUTES.map((route) => ({
     url: route.path === "/" ? SITE_URL : `${SITE_URL}${route.path}`,
@@ -39,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
-  const scenes = listScenes().map((scene) => ({
+  const scenes = (await listScenes()).map((scene) => ({
     url: `${SITE_URL}/scenes/${scene.slug}`,
     lastModified: CONTENT_LAST_MODIFIED,
     changeFrequency: "monthly" as const,

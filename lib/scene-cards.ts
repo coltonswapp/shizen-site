@@ -1,4 +1,4 @@
-import { listScenes } from "@/lib/scenes";
+import type { Scene } from "@/lib/scenes";
 
 export type SceneCard = {
   slug: string;
@@ -20,8 +20,8 @@ function levelRank(level: string) {
 }
 
 /** The same published free scenes supply the library and homepage previews. */
-export function listSceneCards(): SceneCard[] {
-  return listScenes().map(scene => ({
+export function sceneCards(scenes: Scene[]): SceneCard[] {
+  return scenes.map(scene => ({
     slug: scene.slug,
     title: scene.title,
     place: scene.place,

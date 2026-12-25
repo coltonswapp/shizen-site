@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SceneIndex } from "@/components/scenes-index/scene-index";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { listSceneCards } from "@/lib/scene-cards";
+import { sceneCards } from "@/lib/scene-cards";
+import { listScenes } from "@/lib/scenes";
 import { pageMetadata } from "@/lib/site";
 import "./index.css";
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/scenes",
 });
 
-export default function ScenesPage() {
-  const cards = listSceneCards();
+export default async function ScenesPage() {
+  const cards = sceneCards(await listScenes());
 
   return (
     <>

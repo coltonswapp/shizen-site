@@ -30,9 +30,14 @@ Set these in Vercel (Project → Settings → Environment Variables) for Product
 | `CLOUDFLARE_KV_NAMESPACE_ID` | Yes | Existing `WAITLIST` namespace: `866652b0b0ff4c278c94f84d939c7f10` (from the old `wrangler.toml`). |
 | `CLOUDFLARE_API_TOKEN` | Yes | API token with **Account → Workers KV Storage → Edit**. Create at [API tokens](https://dash.cloudflare.com/profile/api-tokens). Treat as a secret. |
 | `WAITLIST_WEBHOOK_URL` | For new-signup pings | Public webhook the old Pages Function called. Default value is in `.env.example`. |
+| `SITE_EXPORT_TOKEN` | For free scenes | Same value as the Studio project's `SITE_EXPORT_TOKEN`. Needed at build and at runtime. Treat as a secret. |
 | `WAITLIST_WEBHOOK_KEY` | For new-signup pings | Same secret as the Cloudflare Pages `WAITLIST_WEBHOOK_KEY`. Treat as a secret. |
 
 The route handler is `POST /api/waitlist`. Keys are the normalized (trim + lowercase) email. Values are `{"at":"<ISO timestamp>"}`, matching the old Pages Function. Duplicate emails return 409; the page treats that as already on the list. The webhook is fire-and-forget and only runs on brand-new signups.
+
+## Free scenes
+
+Scenes marked free in the Content Studio appear without a deploy. The server requests `/api/site/scenes` (`lib/studio-scenes.ts`) and checks again in the background when a page is visited and is more than five minutes old, so the visit after that shows the change. If the Studio is down, the last good pages stay up. A build fails if it can't reach the Studio, which leaves the live site as it was.
 
 ## Deploy on Vercel
 
