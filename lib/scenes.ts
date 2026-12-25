@@ -1,9 +1,9 @@
-import { SCENE_FILES } from "@/content/scenes";
 import takoyakiBooth from "@/content/scenes/takoyaki-booth.json";
 import { tokenRomaji } from "@/lib/romaji";
 import { rubyParts } from "@/lib/ruby";
+import { fetchStudioScenes } from "@/lib/studio-scenes";
 
-// ---- The data contract (one JSON file per scene, from the build brief) ----
+// ---- The data contract (the Studio export's shape, from the build brief) ----
 
 export type SceneToken = {
   surface: string;
@@ -39,7 +39,7 @@ export type Scene = {
   lines: SceneLine[];
 };
 
-// ---- What the page renders, computed once at build time ----
+// ---- What the page renders, computed on the server ----
 
 /** A piece of a line's text: plain (punctuation) or a token, with ruby split off its kana. */
 export type Segment =
@@ -78,11 +78,6 @@ function segmentLine(line: SceneLine): Segment[] {
   return segments;
 }
 
-function isScene(value: unknown): value is Scene {
-  const s = value as Scene;
-  return Boolean(s && typeof s.slug === "string" && Array.isArray(s.lines) && s.lines.length > 0);
-}
-
 export function prepareScene(scene: Scene): PreparedScene {
   const speakers = [...new Set(scene.lines.map((l) => l.speaker))];
   const lines = scene.lines.map((line) => {
@@ -98,32 +93,30 @@ export function prepareScene(scene: Scene): PreparedScene {
   return { ...scene, lines, speakers, duration: lines.at(-1)!.end };
 }
 
-const SCENES: Scene[] = SCENE_FILES.map((file) => {
-  if (!isScene(file)) throw new Error("A file in content/scenes isn’t a scene (needs slug and lines).");
-  if (file.slug === "takoyaki-booth" || file.slug === "festival-day-takoyaki-booth") {
+/** Every free scene, from the Studio. See lib/studio-scenes.ts for how often it's checked. */
+export async function listScenes(): Promise<Scene[]> {
+  const scenes = await fetchStudioScenes();
+  return scenes.map((scene) => {
+    if (scene.slug !== "takoyaki-booth" && scene.slug !== "festival-day-takoyaki-booth") return scene;
     // The Studio's published takoyaki scene shares the fixture's dialogue.
     // Keep the editorial notes if the export has no grammar or cultural note yet.
     return {
-      ...file,
-      grammar: file.grammar.length ? file.grammar : takoyakiBooth.grammar,
-      culturalNote: file.culturalNote || takoyakiBooth.culturalNote,
+      ...scene,
+      grammar: scene.grammar.length ? scene.grammar : takoyakiBooth.grammar,
+      culturalNote: scene.culturalNote || takoyakiBooth.culturalNote,
     };
-  }
-  return file;
-});
-
-export function listScenes() {
-  return SCENES;
+  });
 }
 
-export function getScene(slug: string) {
-  return SCENES.find((s) => s.slug === slug);
+export function findScene(scenes: Scene[], slug: string) {
+  return scenes.find((s) => s.slug === slug);
 }
 
 /** A few other scenes to suggest at the end, same level first. */
-export function otherScenes(slug: string, count = 2) {
-  const current = getScene(slug);
-  return SCENES.filter((s) => s.slug !== slug)
+export function otherScenes(scenes: Scene[], slug: string, count = 2) {
+  const current = findScene(scenes, slug);
+  return scenes
+    .filter((s) => s.slug !== slug)
     .sort((a, b) => Number(b.level === current?.level) - Number(a.level === current?.level))
     .slice(0, count);
 }
@@ -132,19 +125,19 @@ export function otherScenes(slug: string, count = 2) {
 const DEMO_SCENE_SLUGS = ["festival-day-takoyaki-booth", "takoyaki-booth"];
 
 /** The demo scene's page, when it's on the site. */
-export function demoScene() {
+export function demoScene(scenes: Scene[]) {
   for (const slug of DEMO_SCENE_SLUGS) {
-    const scene = getScene(slug);
+    const scene = findScene(scenes, slug);
     if (scene) return scene;
   }
 }
 
 /** The scene "Try a free scene" opens: the demo scene, else the first one. */
-export function featuredScene() {
-  return demoScene() ?? SCENES[0];
+export function featuredScene(scenes: Scene[]): Scene | undefined {
+  return demoScene(scenes) ?? scenes[0];
 }
 
 /** First scene for each place tag, for linking place cards. */
-export function sceneForPlace(place: string) {
-  return SCENES.find((s) => s.place === place);
+export function sceneForPlace(scenes: Scene[], place: string) {
+  return scenes.find((s) => s.place === place);
 }
