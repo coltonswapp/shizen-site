@@ -7,7 +7,51 @@
   --yellow: #ffcc00;
   --yellow-press: #f0c000;
   --phone: #1c1c1e;
+  --glass-surface: linear-gradient(155deg, #ffffffcf, #ffffffa3 55%, #ffffffb8);
+  --glass-clear: linear-gradient(155deg, #ffffff94, #ffffff57 65%, #ffffff80);
+  --glass-dense: linear-gradient(145deg, #fffffff0, #ffffffcf);
+  --glass-rim: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 6px 18px #24242b14, 0 1px 3px #24242b0c,
+    inset 0 1px 1px #fffffff5, inset 0 -1px 2px #ffffffad, inset 1px 0 2px #ffffffa0, inset -1px 0 2px #ffffffa0;
+  --glass-filter: blur(16px) saturate(160%);
+  --glass-refraction: var(--glass-filter);
+  --glass-yellow: linear-gradient(155deg, #ffe66a 0%, #ffd21b 40%, #ffcc00 75%, #ffd948 100%);
+  --glass-control-surface: radial-gradient(ellipse at 26% 8%, #ffffff9c, #ffffff00 55%), linear-gradient(155deg, #ffffffba, #ffffff9c 55%, #ffffffb5);
+  --glass-control-active: linear-gradient(145deg, #ffed92ed, #ffcc00df 58%, #ffe66be6);
+  --glass-control-shadow: 0 4px 12px #13192326, inset 0 1px 2px #fff, inset 0 -1px 2px #ffffffb8, inset 0 -3px 5px #18202a1c;
+  --glass-control-filter: blur(12px) saturate(160%);
+  --glass-control-refraction: var(--glass-control-filter);
 }
+
+/* Chromium can bend the live backdrop through an SVG displacement map. */
+:root:where([data-glass-refraction]) {
+  --glass-refraction: blur(5px) saturate(160%) url("#shizen-glass");
+  --glass-control-refraction: blur(3px) saturate(160%) url("#shizen-glass-round");
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-surface: #f8f8f8; --glass-clear: #f8f8f8; --glass-dense: #fff; --glass-control-surface: #f8f8f8; --glass-control-active: var(--yellow); }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass-surface: #f8f8f8;
+    --glass-clear: #f8f8f8;
+    --glass-dense: #fff;
+    --glass-rim: #b8b8bd;
+    --glass-shadow: 0 1px 4px #0002;
+    --glass-filter: none;
+    --glass-refraction: none;
+    --glass-yellow: var(--yellow);
+    --glass-control-surface: #f8f8f8;
+    --glass-control-active: var(--yellow);
+    --glass-control-shadow: 0 1px 4px #0002;
+    --glass-control-filter: none;
+    --glass-control-refraction: none;
+  }
+}
+
+.glass-definitions { position: absolute; pointer-events: none; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -24,21 +68,29 @@ body {
 /* The title bar, shared by every page but the scene player. */
 .top {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 20;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "brand links action";
   align-items: center;
   gap: 16px;
-  padding: 22px max(28px, calc((100% - 1080px) / 2 + 28px)) 14px;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 10px 14px 10px 20px;
+  border: 1px solid var(--glass-rim);
+  border-radius: 32px;
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-refraction);
+  box-shadow: var(--glass-shadow);
 }
-.nav { display: flex; gap: 4px; margin-right: auto; margin-left: 24px; }
+.top > .mark { grid-area: brand; justify-self: start; }
+.nav { grid-area: links; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
 .nav a {
   padding: 7px 12px;
   border-radius: 999px;
-  color: rgba(60, 60, 67, 0.6);
+  color: #303036;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
@@ -46,23 +98,38 @@ body {
   white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-.nav a:hover { color: var(--ink); }
-.nav a[aria-current] { color: var(--ink); background: var(--fill); }
+.nav a:hover { color: var(--ink); background: #ffffff65; }
+.nav a[aria-current] {
+  color: var(--ink);
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px #ffffffb0, 0 2px 5px #00000014;
+}
+.nav .nav-destination { font-weight: 600; }
+.top :is(a, button):focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }
+@media (761px <= width <= 860px) {
+  .top { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); gap: 12px; padding-inline: 14px; }
+  .nav { gap: 2px; }
+  .nav a { padding-inline: 8px; }
+}
 @media (max-width: 760px) {
-  .top { flex-wrap: wrap; row-gap: 8px; padding: 12px 16px 8px; }
+  .top {
+    top: 8px;
+    width: calc(100% - 20px);
+    border-radius: 26px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand action" "links links";
+    row-gap: 6px;
+    padding: 8px 12px;
+  }
   .nav {
-    order: 3;
-    flex-basis: calc(100% + 32px);
-    min-width: 0;
-    margin: 0 -16px;
-    padding: 0 12px 2px;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 3px 3px 5px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .nav::-webkit-scrollbar { display: none; }
-  .nav a { padding: 6px 11px; font-size: 13px; }
-  /* The row scrolls sideways: keep the page you are on in view. */
-  .nav a[aria-current="page"] { order: -1; }
+  .nav a { padding: 7px clamp(4px, 2vw, 12px); font-size: 13px; }
 }
 .mark {
   font-size: 22px;
@@ -298,7 +365,8 @@ a.mark {
   height: 48px;
   border: 0;
   border-radius: 999px;
-  background: var(--yellow);
+  background: var(--glass-yellow);
+  box-shadow: 0 3px 9px #91700020, inset 0 1px 1px #fff8, inset 0 -1px 2px #b58c0030;
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -310,7 +378,11 @@ a.mark {
 }
 .store:hover { background: var(--yellow-press); }
 .store:active { transform: scale(0.98); }
-.top > .store { height: 38px; margin-left: auto; padding: 0 16px; font-size: 14px; }
+.top > .store { grid-area: action; justify-self: end; height: 38px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+@media (max-width: 360px) {
+  .top > .store { padding: 0 10px; font-size: 12px; }
+  .nav a { padding-inline: 4px; }
+}
 
 .cta-line { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .cta-line a,
@@ -339,10 +411,13 @@ a.mark {
 .join {
   width: min(440px, calc(100% - 32px));
   margin: auto;
-  border: 0;
+  border: 1px solid var(--glass-rim);
   border-radius: 28px;
   padding: 28px 24px 22px;
-  background: var(--fill);
+  background: var(--glass-dense);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow), 0 20px 70px #0003;
   color: var(--ink);
 }
 .join::backdrop { background: rgba(0, 0, 0, 0.35); }
@@ -369,6 +444,11 @@ a.mark {
   cursor: pointer;
 }
 .join-close:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .top .store { transition: none; }
+  .store:active { transform: none; }
+}
 
 .app-shot {
   display: block;
