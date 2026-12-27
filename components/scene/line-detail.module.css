@@ -7,7 +7,7 @@
   overflow: auto;
   color: #111113;
   scrollbar-width: thin;
-  --detail-yellow: #f5bd00;
+  --detail-yellow: #846100;
   & rt { color: #909097; font-size: .43em; font-weight: 400; }
   &[data-furigana=false] rt { display: none; }
 }
@@ -26,19 +26,33 @@
   height: 44px;
   border-radius: 50%;
   color: #101012;
-  background: linear-gradient(135deg, #fdfdfd, #f7f7f8);
-  border: 1px solid #dcdce0;
-  box-shadow: 0 4px 8px #00000004;
+  background: var(--glass-control-surface);
+  border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
+  box-shadow: var(--glass-control-shadow);
   cursor: pointer;
   padding: 0;
   justify-self: end;
+  transition: transform .18s ease;
   & svg { width: 23px; height: 23px; }
 }
+.linePanel .detailCircle:hover { background: var(--glass-surface); }
+.linePanel .detailCircle:active { transform: scale(.94); }
 .linePanel .yellowControl {
   color: var(--detail-yellow);
   width: 56px;
   height: 56px;
   & svg { width: 28px; height: 28px; }
+}
+.linePanel .detailCircle:is([data-playing=true], [aria-pressed=true], [aria-expanded=true]),
+.detailMenu[open] .detailCircle {
+  background: var(--glass-control-active);
+  color: #302400;
+}
+@media (prefers-reduced-motion: reduce) {
+  .linePanel .detailCircle { transition: none; }
+  .linePanel .detailCircle:active { transform: none; }
 }
 .detailMenu {
   position: relative;

@@ -2,6 +2,7 @@
 
 import { forwardRef, useState } from "react";
 import { Cta } from "@/components/cta";
+import { MediaIcon } from "@/components/media-icon";
 import type { PreparedScene } from "@/lib/scenes";
 
 export type WordSelection = { line: number; tok: number };
@@ -45,7 +46,7 @@ export const WordDetails = forwardRef<
             <p id="wd-word" className="wd-word" lang="ja">{token.surface}</p>
             <p className="wd-reading" lang="ja">{token.reading} · {token.romaji}</p>
           </div>
-          <button type="button" className="wd-close" onClick={onClose} aria-label="Close word details">×</button>
+          <button type="button" className="wd-close" onClick={onClose} aria-label="Close word details"><MediaIcon name="close" size={16} /></button>
         </div>
 
         <p className="wd-meaning">{token.meaning}</p>

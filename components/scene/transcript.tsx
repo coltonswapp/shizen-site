@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { MediaIcon } from "@/components/media-icon";
 import type { PreparedLine, PreparedScene, RubyPart, Segment } from "@/lib/scenes";
 
 // The transcript markup. Pure and memoized: playback, settings and selection
@@ -77,7 +78,7 @@ function Line({ line, index, showDetails }: { line: PreparedLine; index: number;
       </div>
       {showDetails && (
         <button type="button" className="line-detail" data-detail={index} aria-label={`Break down line ${line.id}`}>
-          <span aria-hidden="true" />
+          <MediaIcon name="breakdown" size={18} />
         </button>
       )}
       <div className="line-actions" role="group" aria-label={`Line ${line.id}`}>
