@@ -1,4 +1,4 @@
-.preview {
+.landing {
   --paper: #faf9f6;
   --text: #23221e;
   --subtle: #6d6a62;
@@ -12,17 +12,17 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   letter-spacing: -.025em;
 }
-.preview > :global(.top) > :global(.mark) { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.landing > :global(.top) > :global(.mark) { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
 .appIcon { display: block; flex: none; border-radius: 8px; box-shadow: 0 2px 5px #253b5030; }
 .mobileMenuButton, .mobileMenu { display: none; }
 @media (max-width: 760px) {
-  .preview { padding-top: 8px; }
-  .preview > :global(.top) {
+  .landing { padding-top: 8px; }
+  .landing > :global(.top) {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "brand links action";
     column-gap: 8px;
   }
-  .preview > :global(.top) > .desktopNavigation { display: none; }
+  .landing > :global(.top) > .desktopNavigation { display: none; }
   .mobileMenuButton {
     grid-area: links;
     justify-self: end;
@@ -122,6 +122,8 @@
 .mikaReply { top: 63%; right: 10%; text-align: right; }
 .kaitoReply { top: 82%; left: 10%; }
 .method, .lessons, .feed, .breakdown { max-width: 1128px; margin: 0 auto; padding: 82px 0; border-top: 1px solid var(--edge); scroll-margin-top: 86px; }
+.method, .lessons, .feed, .breakdown { position: relative; }
+.sectionAnchor { position: absolute; top: 0; left: 0; scroll-margin-top: 86px; }
 .method, .feed, .breakdown { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); gap: 76px; align-items: center; }
 .breakdown { grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); }
 .featureCopy { padding: 0 8px; }
@@ -225,7 +227,7 @@
 .closing .appIcon { margin: 0 auto 16px; border-radius: 15px; }
 .closing h2 { margin-bottom: 8px; }
 .closing p { margin: 0 auto 23px; }
-.preview :global(.foot) { max-width: 1192px; margin: auto; }
+.landing :global(.foot) { max-width: 1192px; margin: auto; }
 @media (max-width: 1192px) {
   .method, .lessons, .feed, .breakdown { margin-left: 32px; margin-right: 32px; }
   .method, .feed, .breakdown { gap: 48px; }

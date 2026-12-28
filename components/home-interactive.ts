@@ -1,61 +1,9 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-// Ported from the static homepage script plus app.js. Kept close to the original.
+// The standalone feed uses the original clip playback and transcript interactions.
 // @ts-nocheck
 
-import demo from "@/content/demo/takoyaki-booth.json";
 import { clipGlosses, dict as clipDict } from "@/content/demo/feed-dict";
 import { initStage } from "@/components/init-stage";
-import { dict, phrases } from "@/content/demo/takoyaki-glosses";
-
-const MATTETE_HIGHLIGHT_START = 9.95;
-const CLIP_END = demo.audio.clipEnd ?? 10.4;
-
-function buildDemo() {
-  const highlights = demo.highlights;
-  const furigana = {};
-
-  const scene = demo.lines.map((line) => {
-    const words = line.tokens.map((token, tokenIndex) => {
-      const highlight = highlights.find(
-        (item) => item.line === line.index && item.tokenStart === tokenIndex,
-      );
-      const entry = dict[token.surface];
-      const start =
-        token.surface === "待ってて" ? MATTETE_HIGHLIGHT_START : token.start;
-      return {
-        surface: token.surface,
-        gloss: highlight?.gloss || entry?.gloss || "",
-        note: entry?.note || "",
-        reading: token.reading || token.surface,
-        start,
-        end: token.end,
-        charStart: token.charStart,
-        charEnd: token.charEnd,
-        highlight: Boolean(highlight),
-        tip: highlight ? `${highlight.reading} — ${highlight.gloss}` : "",
-      };
-    });
-
-    words.forEach((word) => {
-      if (word.reading && word.reading !== word.surface && !furigana[word.surface]) {
-        furigana[word.surface] = [[word.surface, word.reading]];
-      }
-    });
-
-    return {
-      speaker: line.speaker,
-      side: line.speaker === "Mika" ? "trail" : "lead",
-      japanese: line.japanese,
-      english: line.english,
-      start: line.start,
-      end: line.end,
-      words: words.map((word) => [word.surface, word.gloss, word.note]),
-      tokens: words,
-    };
-  });
-
-  return { scene, dict, furigana, phrases };
-}
 
 const clipPhrases = {
   どっちにする: {
@@ -181,24 +129,6 @@ function stageUi(ids) {
     defsEl: get("defs"),
     playButton: get("play"),
     back: get("back"),
-  };
-}
-
-function audioMedia(audio, clipEnd) {
-  return {
-    clipEnd,
-    play: () => audio.play(),
-    pause: () => audio.pause(),
-    getTime: () => audio.currentTime,
-    setTime: (time) => {
-      audio.currentTime = time;
-    },
-    isEnded: () => audio.ended,
-    onEnded: (fn, options) => audio.addEventListener("ended", fn, options),
-    destroy: () => {
-      audio.pause();
-      audio.src = "";
-    },
   };
 }
 
@@ -549,91 +479,5 @@ export function initStandaloneFeed(clips) {
   return () => {
     listeners.abort();
     feed.destroy();
-  };
-}
-
-export function initHome(clips) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const demoBuilt = buildDemo();
-  const listeners = new AbortController();
-  const options = { signal: listeners.signal };
-
-  const audio = new Audio("/demo/takoyaki-booth.m4a");
-  audio.preload = "auto";
-  const boothMedia = audioMedia(audio, CLIP_END);
-  const booth = initStage({
-    ui: stageUi({
-      stage: "stage",
-      chat: "chat",
-      reading: "reading",
-      sentence: "sentence",
-      sentenceEn: "sentence-en",
-      glossMeaning: "gloss-meaning",
-      glossNote: "gloss-note",
-      word: "word",
-      tokenTip: "token-tip",
-      entryRead: "entry-read",
-      entryLemma: "entry-lemma",
-      entryRoma: "entry-roma",
-      kanjiBlock: "kanji-block",
-      kanji: "kanji",
-      lex: "lex",
-      lexRule: "lex-rule",
-      defsBlock: "defs-block",
-      defs: "defs",
-      play: "play-demo",
-      back: "back",
-    }),
-    scene: demoBuilt.scene,
-    dict: demoBuilt.dict,
-    phrases: demoBuilt.phrases,
-    furigana: demoBuilt.furigana,
-    media: boothMedia,
-    reduceMotion,
-    playLabelOn: "Pause Takoyaki booth dialogue",
-    playLabelOff: "Play Takoyaki booth dialogue",
-    onPlay: () => feed?.stopPlayback(),
-  });
-
-  const feed = initFeed({ clips, reduceMotion, options, onPlay: () => booth.stopPlayback() });
-
-  // Mark the section in view in the toolbar.
-  const bar = document.querySelector(".top");
-  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const targets = navLinks.map((link) => document.querySelector(link.hash));
-
-  function syncBar() {
-    const barBottom = bar.getBoundingClientRect().bottom;
-    const line = barBottom + window.innerHeight * 0.25;
-    let current = -1;
-    targets.forEach((target, i) => {
-      if (target.getBoundingClientRect().top <= line) current = i;
-    });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      current = targets.length - 1;
-    }
-    navLinks.forEach((link, i) => {
-      if (i === current) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-    // On phones the links scroll sideways; keep the current one in view.
-    const active = navLinks[current];
-    const nav = active && active.parentElement;
-    if (active && nav.scrollWidth > nav.clientWidth) {
-      const left = active.offsetLeft - nav.offsetLeft;
-      if (left < nav.scrollLeft || left + active.offsetWidth > nav.scrollLeft + nav.clientWidth) {
-        nav.scrollTo({ left: left - 12, behavior: reduceMotion ? "instant" : "smooth" });
-      }
-    }
-  }
-  window.addEventListener("scroll", syncBar, { ...options, passive: true });
-  window.addEventListener("resize", syncBar, options);
-  syncBar();
-
-  return () => {
-    listeners.abort();
-    booth.destroy();
-    feed.destroy();
-    boothMedia.destroy();
   };
 }

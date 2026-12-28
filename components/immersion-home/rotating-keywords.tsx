@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./preview.module.css";
+import styles from "./immersion-home.module.css";
 
 const keywords = [
   { word: "Japanese" },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import styles from "./preview.module.css";
+import styles from "./immersion-home.module.css";
 
 const sections = [
   ["#method", "How it works"],
@@ -22,7 +22,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export function PreviewNavigation() {
+export function HomeNavigation() {
   const menu = useRef<HTMLElement>(null);
 
   return (
@@ -31,10 +31,10 @@ export function PreviewNavigation() {
         <NavigationLinks />
       </nav>
       <button className={styles.mobileMenuButton} type="button" aria-label="Navigation menu"
-        popoverTarget="preview-navigation">
+        popoverTarget="home-navigation">
         <span aria-hidden="true" />
       </button>
-      <nav id="preview-navigation" ref={menu} className={styles.mobileMenu} popover="auto" aria-label="Main">
+      <nav id="home-navigation" ref={menu} className={styles.mobileMenu} popover="auto" aria-label="Main">
         <NavigationLinks onNavigate={() => menu.current?.hidePopover()} />
       </nav>
     </>

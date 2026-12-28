@@ -8,7 +8,7 @@ export const SUPPORT_EMAIL = "support@shizenapp.com";
 export const HOME_TITLE =
   "Shizen — Understand Japanese the way it’s actually spoken";
 export const HOME_DESCRIPTION =
-  "Shizen is an iPhone app for understanding spoken Japanese. Hear a line at full speed, take it apart, then hear it again. Join the waitlist.";
+  "Immerse yourself in everyday Japanese with guided conversations, short videos, and word-by-word explanations in context. Shizen is coming to iPhone.";
 
 export const OG_IMAGE = {
   url: "/assets/app-home.jpg",

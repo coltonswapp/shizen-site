@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { Cta } from "@/components/cta";
 import { SiteNav } from "@/components/site-nav";
 
-export function SiteHeader({ home = false, current, brandHref = "/", brandIcon, navigation, trackView = true }: {
-  home?: boolean;
+export function SiteHeader({ current, brandHref = "/", brandIcon, navigation, trackView = true }: {
   current?: "/scenes" | "/feed";
   brandHref?: string;
   brandIcon?: ReactNode;
@@ -17,7 +16,7 @@ export function SiteHeader({ home = false, current, brandHref = "/", brandIcon, 
         {brandIcon}
         Shizen
       </Link>
-      {navigation ?? <SiteNav home={home} current={current} />}
+      {navigation ?? <SiteNav current={current} />}
       <Cta placement="header" trackView={trackView} />
     </header>
   );
