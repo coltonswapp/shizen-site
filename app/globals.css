@@ -18,7 +18,7 @@
   --glass-yellow: linear-gradient(155deg, #ffe66a 0%, #ffd21b 40%, #ffcc00 75%, #ffd948 100%);
   --glass-control-surface: radial-gradient(ellipse at 26% 8%, #ffffff9c, #ffffff00 55%), linear-gradient(155deg, #ffffffba, #ffffff9c 55%, #ffffffb5);
   --glass-control-active: linear-gradient(145deg, #ffed92ed, #ffcc00df 58%, #ffe66be6);
-  --glass-control-shadow: 0 4px 12px #13192326, inset 0 1px 2px #fff, inset 0 -1px 2px #ffffffb8, inset 0 -3px 5px #18202a1c;
+  --glass-control-shadow: 0 2px 7px #13192316, inset 0 1px 2px #fff, inset 0 -1px 2px #ffffffb8, inset 0 -1px 2px #18202a0a;
   --glass-control-filter: blur(12px) saturate(160%);
   --glass-control-refraction: var(--glass-control-filter);
 }
