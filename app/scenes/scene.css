@@ -28,7 +28,13 @@
   inset: 0;
   background: #25262c80;
 }
+.scene-dismiss {
+  position: absolute;
+  inset: 0;
+}
 .scene-experience .scene-top {
+  position: relative;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,6 +42,7 @@
   color: #fff;
   padding: 0 6px;
 }
+.scene-top a { pointer-events: auto; }
 .scene-top .mark { color: inherit; text-decoration: none; font-size: 23px; }
 .scene-top .back {
   padding: 8px 14px;
@@ -406,7 +413,7 @@
 
 @media (max-width: 799px) {
   .scene-experience { padding: 0; gap: 0; display: block; }
-  .scene-experience .scene-top { display: none; }
+  .scene-experience .scene-top, .scene-dismiss { display: none; }
   .scene-shell { width: 100%; height: 100%; max-height: none; border-radius: 0; --ja-size: 20px; box-shadow: none; }
   .scene-shell.size-1 { --ja-size: 18px; }
   .scene-shell.size-3 { --ja-size: 25px; }

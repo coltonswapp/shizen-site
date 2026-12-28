@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import { Cta } from "@/components/cta";
 import { MediaIcon } from "@/components/media-icon";
 import { AskLater, recordCompletion } from "@/components/scene/ask-later";
@@ -674,190 +674,193 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
   return (
     <main className="scene-experience">
       <div className="scene-backdrop" style={{ backgroundImage: `url("${scene.art}")` }} aria-hidden="true" />
+      <Link className="scene-dismiss" href="/scenes" aria-label="Dismiss dialogue" tabIndex={-1} />
       <nav className="scene-top" aria-label="Breadcrumb">
         <Link className="mark" href="/">Shizen</Link>
         <Link className="back" href="/scenes">Free scenes</Link>
       </nav>
-      <article className={shellClass} ref={shellRef} aria-label="Japanese listening scene">
-        <div className="scene-content" ref={contentRef} inert={detailLine !== null}>
-          <Link className="scene-close" href="/scenes" aria-label="Back to all scenes"><MediaIcon name="close" size={18} /></Link>
-          <header className="scene-info">
-            <img className="scene-art" src={scene.art} width="512" height="512" alt="" fetchPriority="high" />
-            <div className="scene-meta">
-              <nav className="scene-breadcrumb" aria-label="Breadcrumb">
-                <Link href="/">Shizen</Link><span aria-hidden="true"> / </span><Link href="/scenes">Free scenes</Link>
-              </nav>
-              <p className="scene-tags"><span>{scene.level}</span><span aria-hidden="true"> · </span><span>{scene.place}</span></p>
-              <h1 className="scene-title">{scene.title}</h1>
-              <p className="situation">{scene.situation}</p>
-            </div>
-          </header>
+      <ViewTransition name={`scene-${slug}`} share="scene-zoom" default="none">
+        <article className={shellClass} ref={shellRef} aria-label="Japanese listening scene">
+          <div className="scene-content" ref={contentRef} inert={detailLine !== null}>
+            <Link className="scene-close" href="/scenes" aria-label="Back to all scenes"><MediaIcon name="close" size={18} /></Link>
+            <header className="scene-info">
+              <img className="scene-art" src={scene.art} width="512" height="512" alt="" fetchPriority="high" />
+              <div className="scene-meta">
+                <nav className="scene-breadcrumb" aria-label="Breadcrumb">
+                  <Link href="/">Shizen</Link><span aria-hidden="true"> / </span><Link href="/scenes">Free scenes</Link>
+                </nav>
+                <p className="scene-tags"><span>{scene.level}</span><span aria-hidden="true"> · </span><span>{scene.place}</span></p>
+                <h1 className="scene-title">{scene.title}</h1>
+                <p className="situation">{scene.situation}</p>
+              </div>
+            </header>
 
-          <footer className="scene-playback" aria-label="Playback controls">
-            <audio ref={audioRef} src={scene.audio} preload="none" onLoadedMetadata={tick} />
-            <div className="progress">
-              <span className="time" ref={timeRef}>0:00</span>
-              <input
-                ref={rangeRef}
-                type="range"
-                min={0}
-                max={scene.duration}
-                step={0.01}
-                defaultValue={0}
-                aria-label="Position in the scene"
-                onInput={(e) => seekTo(Number(e.currentTarget.value), false)}
-              />
-              <span className="time">{formatTime(scene.duration)}</span>
-            </div>
-            <div className="play-row">
-              <button type="button" className="ctl circle-ctl" onClick={() => setSpeed(next(SPEEDS, speed))} aria-label={`Speed ${speed}×, change with [ and ]`} title="Speed ([ and ])">{speed}×</button>
-              <button type="button" className="ctl" onClick={prevLine} aria-label="Previous line (A)" title="Previous line (A)"><MediaIcon name="previous" /></button>
-              <button type="button" className="play-btn" data-playing={playing} onClick={togglePlay} aria-label={playing ? "Pause (Space)" : "Play (Space)"}>
-                <MediaIcon name={playing ? "pause" : "play"} size={30} />
-              </button>
-              <button type="button" className="ctl" onClick={nextLine} aria-label="Next line (D)" title="Next line (D)"><MediaIcon name="next" /></button>
-              <button type="button" className="ctl circle-ctl" onClick={() => updateSettings({ english: settings.english === "off" ? "all" : "off" })} aria-pressed={settings.english !== "off"} aria-label="English translations">EN</button>
-            </div>
-            <div className="controls" role="toolbar" aria-label="More playback and reading controls">
-              <button type="button" className="ctl" onClick={() => repeatLine()} aria-label="Repeat line (S)" title="Repeat line (S)"><MediaIcon name="replay" /></button>
-              <button type="button" className="ctl" onClick={() => toggleLoop()} aria-pressed={loopLine >= 0} aria-label="Loop line (R)" title="Loop line (R)"><MediaIcon name="loop" /></button>
-              <button type="button" className="ctl" onClick={() => setSettingsOpen((v) => !v)} aria-expanded={settingsOpen} aria-controls="reading-settings" aria-label="Reading settings" title="Reading settings"><MediaIcon name="reading" /></button>
-              <button type="button" className="ctl" onClick={openShortcuts} aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)"><MediaIcon name="shortcuts" /></button>
-            </div>
-
-            {settingsOpen && (
-              <form id="reading-settings" className="settings" onSubmit={(e) => e.preventDefault()}>
-                <Choice legend="Furigana" name="furigana" value={settings.furigana}
-                  options={[["all", "All"], ["hover", "Hover only"], ["off", "Off"]]}
-                  onChange={(v) => updateSettings({ furigana: v as Furigana })} />
-                <Choice legend="English" name="english" value={settings.english}
-                  options={[["off", "Off"], ["active", "Active line"], ["all", "Every line"]]}
-                  onChange={(v) => updateSettings({ english: v as English })} />
-                <Choice legend="Romaji" name="romaji" value={settings.romaji ? "on" : "off"}
-                  options={[["off", "Off"], ["on", "On"]]}
-                  onChange={(v) => updateSettings({ romaji: v === "on" })} />
-                <Choice legend="Text size" name="size" value={String(settings.size)}
-                  options={[["1", "Small"], ["2", "Medium"], ["3", "Large"]]}
-                  onChange={(v) => updateSettings({ size: Number(v) as 1 | 2 | 3 })} />
-              </form>
-            )}
-
-            <Cta placement="player_line" variant="line" className="desktop-cta">170+ more conversations in the app.</Cta>
-            {!askLater && !endInView && <Cta placement="sticky_bar" variant="line" className="mobile-cta">170+ more scenes in the app.</Cta>}
-          </footer>
-
-          <div className="transcript-frame">
-            <section
-              className="transcript-pane"
-              aria-label="Transcript and notes"
-              ref={paneRef}
-              onClick={onTranscriptClick}
-            >
-              <div className="transcript-inner">
-                <p className="mobile-situation">{scene.situation}</p>
-                <Transcript scene={scene} showDetails />
-
-                {scene.grammar.length > 0 && (
-                  <section className="below" aria-labelledby="grammar-title">
-                    <h2 id="grammar-title">Grammar in this scene</h2>
-                    <table className="grammar-table" aria-labelledby="grammar-title">
-                      <thead><tr><th scope="col">Pattern</th><th scope="col">Meaning</th></tr></thead>
-                      <tbody>
-                        {scene.grammar.map((id) => {
-                          const g = grammarLabel(id);
-                          return <tr key={id}><th scope="row" lang="ja">{g.lessonSlug ? <Link href={grammarPagePath(g.lessonSlug)}>{g.pattern}</Link> : g.pattern}</th><td>{g.meaning}</td></tr>;
-                        })}
-                      </tbody>
-                    </table>
-                  </section>
-                )}
-
-                <section className="below" aria-labelledby="words-title">
-                  <h2 id="words-title">Key words</h2>
-                  <dl className="key-words">
-                    {words.map((w) => (
-                      <div key={wordKey(w)}>
-                        <dt lang="ja">
-                          {wordKey(w)} <span className="kw-reading">{w.reading}</span>
-                        </dt>
-                        <dd>{w.meaning}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-
-                {scene.culturalNote && (
-                  <section className="below cultural-note" aria-labelledby="culture-title">
-                    <h2 id="culture-title">Cultural note</h2>
-                    <p>{scene.culturalNote}</p>
-                  </section>
-                )}
-
-                <section className={"below end-card" + (ended ? " done" : "")} aria-labelledby="end-title" ref={endRef}>
-                  <h2 id="end-title">That’s the scene.</h2>
-                  {lookedUp.length > 0 && (
-                    <>
-                      <h3>Words you looked up</h3>
-                      <ul className="looked-up">
-                        {lookedUp.map((t) => (
-                          <li key={wordKey(t)} lang="ja">
-                            {wordKey(t)} <span className="kw-reading">{t.meaning}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {others.length > 0 && (
-                    <>
-                      <h3>Try another free scene</h3>
-                      <ul className="other-scenes">
-                        {others.map((o) => (
-                          <li key={o.slug}>
-                            <Link href={`/scenes/${o.slug}`}>{o.title}</Link> <span className="badge">{o.level}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {/* The ask-later card stands in for this while it's open: one prompt at a time. */}
-                  {!askLater && (
-                    <>
-                      <h3>The full library is in the app</h3>
-                      <Cta placement="scene_end" variant="block" />
-                    </>
-                  )}
-                </section>
+            <footer className="scene-playback" aria-label="Playback controls">
+              <audio ref={audioRef} src={scene.audio} preload="none" onLoadedMetadata={tick} />
+              <div className="progress">
+                <span className="time" ref={timeRef}>0:00</span>
+                <input
+                  ref={rangeRef}
+                  type="range"
+                  min={0}
+                  max={scene.duration}
+                  step={0.01}
+                  defaultValue={0}
+                  aria-label="Position in the scene"
+                  onInput={(e) => seekTo(Number(e.currentTarget.value), false)}
+                />
+                <span className="time">{formatTime(scene.duration)}</span>
+              </div>
+              <div className="play-row">
+                <button type="button" className="ctl circle-ctl" onClick={() => setSpeed(next(SPEEDS, speed))} aria-label={`Speed ${speed}×, change with [ and ]`} title="Speed ([ and ])">{speed}×</button>
+                <button type="button" className="ctl" onClick={prevLine} aria-label="Previous line (A)" title="Previous line (A)"><MediaIcon name="previous" /></button>
+                <button type="button" className="play-btn" data-playing={playing} onClick={togglePlay} aria-label={playing ? "Pause (Space)" : "Play (Space)"}>
+                  <MediaIcon name={playing ? "pause" : "play"} size={30} />
+                </button>
+                <button type="button" className="ctl" onClick={nextLine} aria-label="Next line (D)" title="Next line (D)"><MediaIcon name="next" /></button>
+                <button type="button" className="ctl circle-ctl" onClick={() => updateSettings({ english: settings.english === "off" ? "all" : "off" })} aria-pressed={settings.english !== "off"} aria-label="English translations">EN</button>
+              </div>
+              <div className="controls" role="toolbar" aria-label="More playback and reading controls">
+                <button type="button" className="ctl" onClick={() => repeatLine()} aria-label="Repeat line (S)" title="Repeat line (S)"><MediaIcon name="replay" /></button>
+                <button type="button" className="ctl" onClick={() => toggleLoop()} aria-pressed={loopLine >= 0} aria-label="Loop line (R)" title="Loop line (R)"><MediaIcon name="loop" /></button>
+                <button type="button" className="ctl" onClick={() => setSettingsOpen((v) => !v)} aria-expanded={settingsOpen} aria-controls="reading-settings" aria-label="Reading settings" title="Reading settings"><MediaIcon name="reading" /></button>
+                <button type="button" className="ctl" onClick={openShortcuts} aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)"><MediaIcon name="shortcuts" /></button>
               </div>
 
-              {started && !follow && (
-                <button type="button" className="back-pill" onClick={() => setFollow(true)}>
-                  Back to current line
-                </button>
+              {settingsOpen && (
+                <form id="reading-settings" className="settings" onSubmit={(e) => e.preventDefault()}>
+                  <Choice legend="Furigana" name="furigana" value={settings.furigana}
+                    options={[["all", "All"], ["hover", "Hover only"], ["off", "Off"]]}
+                    onChange={(v) => updateSettings({ furigana: v as Furigana })} />
+                  <Choice legend="English" name="english" value={settings.english}
+                    options={[["off", "Off"], ["active", "Active line"], ["all", "Every line"]]}
+                    onChange={(v) => updateSettings({ english: v as English })} />
+                  <Choice legend="Romaji" name="romaji" value={settings.romaji ? "on" : "off"}
+                    options={[["off", "Off"], ["on", "On"]]}
+                    onChange={(v) => updateSettings({ romaji: v === "on" })} />
+                  <Choice legend="Text size" name="size" value={String(settings.size)}
+                    options={[["1", "Small"], ["2", "Medium"], ["3", "Large"]]}
+                    onChange={(v) => updateSettings({ size: Number(v) as 1 | 2 | 3 })} />
+                </form>
               )}
-            </section>
+
+              <Cta placement="player_line" variant="line" className="desktop-cta">170+ more conversations in the app.</Cta>
+              {!askLater && !endInView && <Cta placement="sticky_bar" variant="line" className="mobile-cta">170+ more scenes in the app.</Cta>}
+            </footer>
+
+            <div className="transcript-frame">
+              <section
+                className="transcript-pane"
+                aria-label="Transcript and notes"
+                ref={paneRef}
+                onClick={onTranscriptClick}
+              >
+                <div className="transcript-inner">
+                  <p className="mobile-situation">{scene.situation}</p>
+                  <Transcript scene={scene} showDetails />
+
+                  {scene.grammar.length > 0 && (
+                    <section className="below" aria-labelledby="grammar-title">
+                      <h2 id="grammar-title">Grammar in this scene</h2>
+                      <table className="grammar-table" aria-labelledby="grammar-title">
+                        <thead><tr><th scope="col">Pattern</th><th scope="col">Meaning</th></tr></thead>
+                        <tbody>
+                          {scene.grammar.map((id) => {
+                            const g = grammarLabel(id);
+                            return <tr key={id}><th scope="row" lang="ja">{g.lessonSlug ? <Link href={grammarPagePath(g.lessonSlug)}>{g.pattern}</Link> : g.pattern}</th><td>{g.meaning}</td></tr>;
+                          })}
+                        </tbody>
+                      </table>
+                    </section>
+                  )}
+
+                  <section className="below" aria-labelledby="words-title">
+                    <h2 id="words-title">Key words</h2>
+                    <dl className="key-words">
+                      {words.map((w) => (
+                        <div key={wordKey(w)}>
+                          <dt lang="ja">
+                            {wordKey(w)} <span className="kw-reading">{w.reading}</span>
+                          </dt>
+                          <dd>{w.meaning}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+
+                  {scene.culturalNote && (
+                    <section className="below cultural-note" aria-labelledby="culture-title">
+                      <h2 id="culture-title">Cultural note</h2>
+                      <p>{scene.culturalNote}</p>
+                    </section>
+                  )}
+
+                  <section className={"below end-card" + (ended ? " done" : "")} aria-labelledby="end-title" ref={endRef}>
+                    <h2 id="end-title">That’s the scene.</h2>
+                    {lookedUp.length > 0 && (
+                      <>
+                        <h3>Words you looked up</h3>
+                        <ul className="looked-up">
+                          {lookedUp.map((t) => (
+                            <li key={wordKey(t)} lang="ja">
+                              {wordKey(t)} <span className="kw-reading">{t.meaning}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {others.length > 0 && (
+                      <>
+                        <h3>Try another free scene</h3>
+                        <ul className="other-scenes">
+                          {others.map((o) => (
+                            <li key={o.slug}>
+                              <Link href={`/scenes/${o.slug}`}>{o.title}</Link> <span className="badge">{o.level}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {/* The ask-later card stands in for this while it's open: one prompt at a time. */}
+                    {!askLater && (
+                      <>
+                        <h3>The full library is in the app</h3>
+                        <Cta placement="scene_end" variant="block" />
+                      </>
+                    )}
+                  </section>
+                </div>
+
+                {started && !follow && (
+                  <button type="button" className="back-pill" onClick={() => setFollow(true)}>
+                    Back to current line
+                  </button>
+                )}
+              </section>
+            </div>
           </div>
-        </div>
-        {details}
-        {detailLine !== null && (
-          <LineDetail key={detailLine} line={lines[detailLine]} sceneLines={lines}
-            useDemoGlosses={slug === "takoyaki-booth" || slug === "festival-day-takoyaki-booth"}
-            panelRef={detailPanel} onClose={closeLine}
-            playing={playing && detailPlayback.line === detailLine}
-            spokenToken={playing && detailPlayback.line === detailLine ? detailPlayback.token : -1}
-            onInspect={index => inspectWord(detailLine, index)}
-            onPlaySelection={(start, end) => playRange(lines[detailLine].tokens[start].start, lines[detailLine].tokens[end].end)}
-            onReplay={() => {
-              if (playing && detailPlayback.line === detailLine) {
-                audioRef.current?.pause();
-                engine.current.stopAt = null;
-              } else {
-                track("line_replay", { slug, line: lines[detailLine].id });
-                playRange(lines[detailLine].start, lines[detailLine].end);
-              }
-            }} />
-        )}
-        {askLater && detailLine === null && <AskLater onClose={() => setAskLater(false)} />}
-      </article>
+          {details}
+          {detailLine !== null && (
+            <LineDetail key={detailLine} line={lines[detailLine]} sceneLines={lines}
+              useDemoGlosses={slug === "takoyaki-booth" || slug === "festival-day-takoyaki-booth"}
+              panelRef={detailPanel} onClose={closeLine}
+              playing={playing && detailPlayback.line === detailLine}
+              spokenToken={playing && detailPlayback.line === detailLine ? detailPlayback.token : -1}
+              onInspect={index => inspectWord(detailLine, index)}
+              onPlaySelection={(start, end) => playRange(lines[detailLine].tokens[start].start, lines[detailLine].tokens[end].end)}
+              onReplay={() => {
+                if (playing && detailPlayback.line === detailLine) {
+                  audioRef.current?.pause();
+                  engine.current.stopAt = null;
+                } else {
+                  track("line_replay", { slug, line: lines[detailLine].id });
+                  playRange(lines[detailLine].start, lines[detailLine].end);
+                }
+              }} />
+          )}
+          {askLater && detailLine === null && <AskLater onClose={() => setAskLater(false)} />}
+        </article>
+      </ViewTransition>
 
       <dialog ref={shortcutsRef} className="shortcuts" aria-labelledby="shortcuts-title">
         <h2 id="shortcuts-title">Keyboard shortcuts</h2>
