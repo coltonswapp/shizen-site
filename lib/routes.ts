@@ -27,6 +27,8 @@ export const STATIC_ROUTES: SiteRoute[] = [
 /** Route patterns under app/ that the sitemap lists from their own data, or leaves out. */
 export const UNLISTED_ROUTES: string[] = [
   "/scenes/[slug]", // one entry per scene, from lib/scenes.ts
+  "/learn/grammar", // listed once when at least one grammar page is indexable
+  "/learn/grammar/[slug]", // only reviewed lessons with enough free audio examples
   "/homepage-preview", // local-only homepage mockup
   "/scene-preview", // local-only design comparison
 ];

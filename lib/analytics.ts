@@ -26,6 +26,7 @@ export type AnalyticsEvent =
   | "line_replay"
   | "word_inspect"
   | "scene_complete"
+  | "grammar_example_play"
   | "web_vital";
 
 export type AnalyticsProps = Record<string, string | number | boolean | null | undefined>;
@@ -77,10 +78,12 @@ export function track(event: AnalyticsEvent, props?: AnalyticsProps, { beacon = 
   if (typeof window === "undefined") return;
   const pagePath = typeof props?.page_path === "string" ? props.page_path : window.location.pathname;
   const sceneSlug = /^\/scenes\/([^/]+)$/.exec(pagePath)?.[1];
+  const grammarSlug = /^\/learn\/grammar\/([^/]+)$/.exec(pagePath)?.[1];
   const properties = {
     ...props,
     page_path: pagePath,
     ...(sceneSlug ? { scene_slug: sceneSlug } : {}),
+    ...(grammarSlug ? { grammar_slug: grammarSlug } : {}),
   };
   if (isDebug()) console.debug("[analytics]", event, properties);
   if (!enabled) return;

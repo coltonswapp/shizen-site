@@ -45,14 +45,25 @@ export function HomeJsonLd() {
 
 export function SceneJsonLd({ scene }: { scene: Scene }) {
   const url = `${SITE_URL}/scenes/${scene.slug}`;
+  return <LearningArticleJsonLd headline={scene.title} description={scene.situation} image={scene.art} url={url}
+    breadcrumbs={[{ name: "Free scenes", item: `${SITE_URL}/scenes` }]} />;
+}
+
+export function LearningArticleJsonLd({ headline, description, image, url, breadcrumbs }: {
+  headline: string;
+  description: string;
+  image?: string;
+  url: string;
+  breadcrumbs: { name: string; item: string }[];
+}) {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
-        headline: scene.title,
-        description: scene.situation,
-        image: scene.art,
+        headline,
+        description,
+        ...(image ? { image } : {}),
         inLanguage: ["en", "ja"],
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -61,10 +72,10 @@ export function SceneJsonLd({ scene }: { scene: Scene }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Free scenes", item: `${SITE_URL}/scenes` },
-          { "@type": "ListItem", position: 3, name: scene.title, item: url },
-        ],
+          { name: SITE_NAME, item: SITE_URL },
+          ...breadcrumbs,
+          { name: headline, item: url },
+        ].map((breadcrumb, index) => ({ "@type": "ListItem", position: index + 1, ...breadcrumb })),
       },
     ],
   };

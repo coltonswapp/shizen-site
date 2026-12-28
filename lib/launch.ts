@@ -30,6 +30,7 @@ export const CTA_PLACEMENTS = [
   "player_line",
   "word_save",
   "scene_end",
+  "grammar_end",
   "sticky_bar",
   "ask_later",
 ] as const;
