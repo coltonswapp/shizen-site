@@ -463,3 +463,54 @@ a.mark {
   .app-page .device { order: 0; }
   .app-shot { width: min(260px, 70vw); }
 }
+
+/* Keep the card and player in a single moving snapshot group. */
+::view-transition-group(.scene-zoom) {
+  z-index: 1;
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(.24, .72, .3, 1);
+}
+
+::view-transition-image-pair(.scene-zoom) {
+  overflow: clip;
+  border-radius: 20px;
+}
+
+::view-transition-old(.scene-zoom),
+::view-transition-new(.scene-zoom) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: normal;
+  animation-duration: inherit;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+::view-transition-old(.scene-zoom) { animation-name: scene-zoom-outgoing; }
+::view-transition-new(.scene-zoom) { animation-name: scene-zoom-incoming; }
+
+@keyframes scene-zoom-outgoing {
+  0%, 27% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+
+@keyframes scene-zoom-incoming {
+  0%, 12% { opacity: 0; }
+  38%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  ::view-transition-group(.scene-zoom),
+  ::view-transition-old(.scene-zoom),
+  ::view-transition-new(.scene-zoom) {
+    animation: none;
+  }
+}
