@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Ruby } from "@/components/scene/transcript";
+import { MediaIcon } from "@/components/media-icon";
 import { track } from "@/lib/analytics";
 import type { GrammarExample } from "@/lib/grammar-pages";
 
@@ -97,11 +98,7 @@ export function GrammarExamples({ examples, grammarSlug }: { examples: GrammarEx
           <li key={`${example.sceneSlug}/${example.line.id}`} className="grammar-example">
             <button type="button" className="grammar-play" onClick={() => play(index)}
               aria-label={active === index ? `Stop example ${index + 1}` : `Play example ${index + 1}`}>
-              {active === index ? (
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
-              ) : (
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
-              )}
+              <MediaIcon name={active === index ? "stop" : "play"} />
             </button>
             <div>
               <p className="grammar-example-ja" lang="ja">{example.line.segments.map((segment, i) =>

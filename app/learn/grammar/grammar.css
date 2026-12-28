@@ -18,10 +18,29 @@
 
 .grammar-examples { list-style: none; display: grid; gap: 12px; padding: 0; margin: 0; }
 .grammar-example { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px; border: 1px solid var(--line); border-radius: 18px; }
-.grammar-play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--yellow); cursor: pointer; color: var(--ink); }
-.grammar-play:hover { background: var(--yellow-press); }
+.grammar-play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-control-active);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
+  box-shadow: var(--glass-control-shadow);
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform .18s ease;
+}
+.grammar-play:active { transform: scale(.94); }
 .grammar-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .grammar-play svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .grammar-play { transition: none; }
+  .grammar-play:active { transform: none; }
+}
 .grammar-example-ja { font-size: 24px; font-weight: 600; line-height: 1.6; margin: 0 0 5px; letter-spacing: 0; }
 .grammar-example-ja rt { font-size: .46em; color: #69696f; font-weight: 400; }
 .grammar-example-en { margin: 0 0 12px; color: #4e4e53; line-height: 1.5; font-size: 16px; }
