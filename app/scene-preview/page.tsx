@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
 import scene from "@/content/scenes/takoyaki-booth.json";
 import { prepareScene } from "@/lib/scenes";
 import Preview from "./preview";
@@ -11,7 +10,6 @@ export default function Page() {
   return (
     <>
       <Preview scene={prepareScene(scene)} />
-      <SiteFooter />
     </>
   );
 }

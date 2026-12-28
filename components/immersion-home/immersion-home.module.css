@@ -227,7 +227,6 @@
 .closing .appIcon { margin: 0 auto 16px; border-radius: 15px; }
 .closing h2 { margin-bottom: 8px; }
 .closing p { margin: 0 auto 23px; }
-.landing :global(.foot) { max-width: 1192px; margin: auto; }
 @media (max-width: 1192px) {
   .method, .lessons, .feed, .breakdown { margin-left: 32px; margin-right: 32px; }
   .method, .feed, .breakdown { gap: 48px; }

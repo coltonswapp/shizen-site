@@ -81,11 +81,6 @@ function Line({ line, index, showDetails }: { line: PreparedLine; index: number;
           <MediaIcon name="breakdown" size={18} />
         </button>
       )}
-      <div className="line-actions" role="group" aria-label={`Line ${line.id}`}>
-        <button type="button" data-action="replay" data-for={index}>Replay</button>
-        <button type="button" data-action="loop" data-for={index}>Loop</button>
-        <button type="button" data-action="english" data-for={index}>English</button>
-      </div>
     </li>
   );
 }

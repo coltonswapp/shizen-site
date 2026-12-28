@@ -1,5 +1,4 @@
 import { FeedShowcase } from "@/components/feed-showcase";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getFeedClips } from "@/lib/feed-clips";
 import { pageMetadata } from "@/lib/site";
@@ -20,7 +19,6 @@ export default async function Page() {
       <main className={styles.main}>
         <FeedShowcase clips={clips} standalone />
       </main>
-      <SiteFooter />
     </div>
   );
 }

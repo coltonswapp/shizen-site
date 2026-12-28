@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GRAMMAR_PATH, grammarPagePath } from "@/lib/grammar";
 import { isGrammarIndexable, listGrammarPages } from "@/lib/grammar-pages";
@@ -43,7 +42,6 @@ export default async function GrammarIndexPage() {
         </ul>
         <p><Link href="/scenes" className="grammar-all-scenes">Browse all free scenes</Link></p>
       </main>
-      <SiteFooter />
     </>
   );
 }

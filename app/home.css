@@ -219,18 +219,6 @@
           line-height: 1.4;
           color: var(--secondary);
         }
-        .foot {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: center;
-          gap: 8px 20px;
-          text-align: center;
-        }
-        .foot a { color: inherit; text-decoration: none; }
-        .foot a:hover { color: var(--ink); }
-        .foot-links { display: flex; gap: 16px; }
-
         .sheet {
           position: relative;
           letter-spacing: 0;

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/cta";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { LAUNCH_STAGE } from "@/lib/launch";
 import { pageMetadata } from "@/lib/site";
@@ -49,7 +48,6 @@ export default function AppPage() {
           />
         </div>
       </main>
-      <SiteFooter />
     </>
   );
 }

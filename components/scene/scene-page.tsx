@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cta } from "@/components/cta";
 import { MediaIcon } from "@/components/media-icon";
-import { SiteFooter } from "@/components/site-footer";
 import { AskLater, recordCompletion } from "@/components/scene/ask-later";
 import { Transcript, formatTime } from "@/components/scene/transcript";
 import { WordDetails, type WordSelection } from "@/components/scene/word-details";
@@ -144,7 +143,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
   const [askLater, setAskLater] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [loopLine, setLoopLine] = useState(-1);
-  const [autoPause, setAutoPause] = useState(false);
   const settingsRaw = useSyncExternalStore(subscribeSettings, readSettingsRaw, () => "");
   const settings = useMemo(() => parseSettings(settingsRaw), [settingsRaw]);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -164,8 +162,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     active: -1,
     tok: -1,
     loopLine: -1,
-    autoPause: false,
-    pauseLine: -1,
     stopAt: null as number | null,
     follow: true,
     raf: 0,
@@ -251,11 +247,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
         audio.currentTime = line.start;
         t = line.start;
       }
-    } else if (e.autoPause && e.pauseLine >= 0 && !audio.paused && t >= lines[e.pauseLine].end - 0.04) {
-      audio.pause();
-      audio.currentTime = lines[e.pauseLine].end;
-      t = audio.currentTime;
-      e.pauseLine = -1;
     }
 
     const li = indexAt(lineStarts, t);
@@ -359,9 +350,8 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     if (selection) closeWord();
     engine.current.stopAt = null;
     if (audio.ended || audio.currentTime >= scene.duration - 0.05) audio.currentTime = 0;
-    engine.current.pauseLine = engine.current.autoPause ? indexAt(lineStarts, audio.currentTime + 0.01) : -1;
     audio.play().catch(() => {});
-  }, [selection, closeWord, scene.duration, lineStarts]);
+  }, [selection, closeWord, scene.duration]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -401,16 +391,9 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     seekTo(lines[Math.min(lines.length - 1, engine.current.active + 1)].start);
   }, [lines, seekTo]);
 
-  const toggleLoop = useCallback(
-    (index?: number) => {
-      setLoopLine((was) => {
-        const target = index ?? Math.max(0, engine.current.active);
-        return was === target || (index === undefined && was >= 0) ? -1 : target;
-      });
-      if (index !== undefined) seekTo(lines[index].start);
-    },
-    [lines, seekTo]
-  );
+  const toggleLoop = useCallback(() => {
+    setLoopLine((current) => current >= 0 ? -1 : Math.max(0, engine.current.active));
+  }, []);
 
   const changeSpeed = useCallback((step: number) => {
     setSpeed((s) => SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, SPEEDS.indexOf(s) + step))]);
@@ -419,7 +402,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
   const playRange = useCallback((start: number, end: number) => {
     const audio = audioRef.current!;
     engine.current.stopAt = end;
-    engine.current.pauseLine = -1;
     audio.currentTime = start;
     tick();
     audio.play().catch(() => {});
@@ -431,26 +413,12 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     playRange(token.start, token.end);
   }, [selection, lines, playRange]);
 
-  const toggleLineEnglish = (index: number) => {
-    const el = engine.current.lineEls[index];
-    const on = el.classList.toggle("show-en");
-    el.querySelector('[data-action="english"]')?.setAttribute("aria-pressed", String(on));
-  };
-
   const openShortcuts = () => shortcutsRef.current?.showModal();
 
   // ---- Effects: engine refs and DOM state that mirror React state ----
   useEffect(() => {
     engine.current.loopLine = loopLine;
-    engine.current.lineEls.forEach((el, i) =>
-      el.querySelector('[data-action="loop"]')?.setAttribute("aria-pressed", String(i === loopLine))
-    );
   }, [loopLine]);
-
-  useEffect(() => {
-    engine.current.autoPause = autoPause;
-    if (!autoPause) engine.current.pauseLine = -1;
-  }, [autoPause]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -575,7 +543,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
         s: () => repeatLine(),
         d: nextLine,
         r: () => toggleLoop(),
-        p: () => setAutoPause((v) => !v),
         f: () => updateSettings({ furigana: next(FURIGANA, settings.furigana) }),
         t: () => updateSettings({ english: next(ENGLISH, settings.english) }),
         "[": () => changeSpeed(-1),
@@ -659,15 +626,8 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
     return () => observer.disconnect();
   }, []);
 
-  // ---- Transcript: clicks, and long-press for line actions on touch ----
-  const longPress = useRef({ timer: 0, fired: false, x: 0, y: 0 });
-
+  // ---- Transcript ----
   const onTranscriptClick = (event: React.MouseEvent) => {
-    if (longPress.current.fired) {
-      longPress.current.fired = false;
-      event.preventDefault();
-      return;
-    }
     const target = event.target as HTMLElement;
     const tok = target.closest<HTMLElement>(".tok");
     if (tok) {
@@ -679,40 +639,9 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
       seekTo(lines[Number(seek.dataset.seek)].start);
       return;
     }
-    const action = target.closest<HTMLElement>("[data-action]");
-    if (action) {
-      const index = Number(action.dataset.for);
-      if (action.dataset.action === "replay") {
-        setFollow(true);
-        track("line_replay", { slug, line: lines[index].id });
-        playRange(lines[index].start, lines[index].end);
-      }
-      if (action.dataset.action === "loop") toggleLoop(index);
-      if (action.dataset.action === "english") toggleLineEnglish(index);
-      return;
-    }
     const row = target.closest<HTMLElement>(".line");
     const trigger = row?.querySelector<HTMLButtonElement>(".line-detail");
     if (row && trigger) openLine(Number(row.dataset.line), trigger);
-  };
-
-  const onTranscriptPointerDown = (event: React.PointerEvent) => {
-    if (event.pointerType !== "touch") return;
-    const line = (event.target as HTMLElement).closest<HTMLElement>(".line");
-    clearTimeout(longPress.current.timer);
-    longPress.current.fired = false;
-    longPress.current.x = event.clientX;
-    longPress.current.y = event.clientY;
-    engine.current.lineEls.forEach((el) => el !== line && el.classList.remove("actions-open"));
-    if (!line) return;
-    longPress.current.timer = window.setTimeout(() => {
-      line.classList.add("actions-open");
-      longPress.current.fired = true;
-    }, 500);
-  };
-  const cancelLongPress = () => clearTimeout(longPress.current.timer);
-  const onTranscriptPointerMove = (event: React.PointerEvent) => {
-    if (Math.hypot(event.clientX - longPress.current.x, event.clientY - longPress.current.y) > 10) cancelLongPress();
   };
 
   // ---- Render ----
@@ -792,7 +721,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
             <div className="controls" role="toolbar" aria-label="More playback and reading controls">
               <button type="button" className="ctl" onClick={() => repeatLine()} aria-label="Repeat line (S)" title="Repeat line (S)"><MediaIcon name="replay" /></button>
               <button type="button" className="ctl" onClick={() => toggleLoop()} aria-pressed={loopLine >= 0} aria-label="Loop line (R)" title="Loop line (R)"><MediaIcon name="loop" /></button>
-              <button type="button" className="ctl" onClick={() => setAutoPause((v) => !v)} aria-pressed={autoPause} aria-label="Pause after each line (P)" title="Pause after each line (P)"><MediaIcon name="autoPause" /></button>
               <button type="button" className="ctl" onClick={() => setSettingsOpen((v) => !v)} aria-expanded={settingsOpen} aria-controls="reading-settings" aria-label="Reading settings" title="Reading settings"><MediaIcon name="reading" /></button>
               <button type="button" className="ctl" onClick={openShortcuts} aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)"><MediaIcon name="shortcuts" /></button>
             </div>
@@ -824,10 +752,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
               aria-label="Transcript and notes"
               ref={paneRef}
               onClick={onTranscriptClick}
-              onPointerDown={onTranscriptPointerDown}
-              onPointerUp={cancelLongPress}
-              onPointerCancel={cancelLongPress}
-              onPointerMove={onTranscriptPointerMove}
             >
               <div className="transcript-inner">
                 <p className="mobile-situation">{scene.situation}</p>
@@ -903,7 +827,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
                     </>
                   )}
                 </section>
-                <SiteFooter />
               </div>
 
               {started && !follow && (
@@ -945,7 +868,6 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
             ["S", "Repeat current line"],
             ["D", "Next line"],
             ["R", "Loop current line on or off"],
-            ["P", "Pause after each line on or off"],
             ["F", "Cycle furigana"],
             ["T", "Cycle English"],
             ["[ ]", "Slower, faster"],
