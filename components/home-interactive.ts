@@ -538,6 +538,20 @@ function initFeed({ clips, reduceMotion, onPlay, options }) {
   };
 }
 
+export function initStandaloneFeed(clips) {
+  const listeners = new AbortController();
+  const feed = initFeed({
+    clips,
+    reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    options: { signal: listeners.signal },
+  });
+
+  return () => {
+    listeners.abort();
+    feed.destroy();
+  };
+}
+
 export function initHome(clips) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const demoBuilt = buildDemo();
@@ -583,17 +597,14 @@ export function initHome(clips) {
 
   const feed = initFeed({ clips, reduceMotion, options, onPlay: () => booth.stopPlayback() });
 
-  // Toolbar: tighten once scrolled, mark the section in view, and show the
-  // bar's CTA only after the hero's CTA has scrolled away.
+  // Mark the section in view in the toolbar.
   const bar = document.querySelector(".top");
   const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
   const targets = navLinks.map((link) => document.querySelector(link.hash));
-  const heroStore = document.querySelector(".pitch .store");
 
   function syncBar() {
-    bar.classList.toggle("scrolled", window.scrollY > 8);
-    bar.classList.toggle("cta", heroStore.getBoundingClientRect().bottom < bar.offsetHeight);
-    const line = bar.offsetHeight + window.innerHeight * 0.25;
+    const barBottom = bar.getBoundingClientRect().bottom;
+    const line = barBottom + window.innerHeight * 0.25;
     let current = -1;
     targets.forEach((target, i) => {
       if (target.getBoundingClientRect().top <= line) current = i;
@@ -602,7 +613,7 @@ export function initHome(clips) {
       current = targets.length - 1;
     }
     navLinks.forEach((link, i) => {
-      if (i === current) link.setAttribute("aria-current", "true");
+      if (i === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
     // On phones the links scroll sideways; keep the current one in view.
@@ -611,7 +622,7 @@ export function initHome(clips) {
     if (active && nav.scrollWidth > nav.clientWidth) {
       const left = active.offsetLeft - nav.offsetLeft;
       if (left < nav.scrollLeft || left + active.offsetWidth > nav.scrollLeft + nav.clientWidth) {
-        nav.scrollTo({ left: left - 12, behavior: "smooth" });
+        nav.scrollTo({ left: left - 12, behavior: reduceMotion ? "instant" : "smooth" });
       }
     }
   }

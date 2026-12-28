@@ -8,6 +8,7 @@ import {
 } from "@/lib/site";
 import { WaitlistDialog } from "@/components/waitlist";
 import { WebVitals } from "@/components/web-vitals";
+import { GlassRefraction } from "@/components/glass-refraction";
 import { APP_STORE_ID, LAUNCH_STAGE } from "@/lib/launch";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <GlassRefraction />
         {children}
         <WebVitals />
         {LAUNCH_STAGE === "waitlist" && <WaitlistDialog />}
