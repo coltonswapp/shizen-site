@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Cta } from "@/components/cta";
+import { MediaIcon } from "@/components/media-icon";
 import { groupSegments, Ruby } from "@/components/scene/transcript";
 import { dict, phrases } from "@/content/demo/takoyaki-glosses";
 import type { PreparedLine } from "@/lib/scenes";
@@ -21,10 +22,6 @@ type Gloss = {
 
 const demoWords: Record<string, Gloss> = dict;
 const demoExpressions: Record<string, Gloss> = phrases;
-
-function Icon({ children }: { children: ReactNode }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
-}
 
 export default function LineDetail({ line, sceneLines, useDemoGlosses = false, panelRef, onClose, onReplay, onPlaySelection, onInspect, playing, spokenToken }: {
   line: PreparedLine;
@@ -93,12 +90,12 @@ export default function LineDetail({ line, sceneLines, useDemoGlosses = false, p
     <section ref={panelRef} className={styles.linePanel} aria-label="Sentence breakdown" data-furigana={showFurigana}>
       <div className={styles.detailTop}>
         <button type="button" ref={back} onClick={onClose} className={styles.detailCircle} aria-label="Back to dialogue">
-          <Icon><path d="m15 5-7 7 7 7" /></Icon>
+          <MediaIcon name="back" />
         </button>
         <h2>Breakdown</h2>
         <details className={styles.detailMenu}>
           <summary className={styles.detailCircle} aria-label="Reading options">
-            <Icon><circle cx="5" cy="12" r="1" fill="currentColor" /><circle cx="12" cy="12" r="1" fill="currentColor" /><circle cx="19" cy="12" r="1" fill="currentColor" /></Icon>
+            <MediaIcon name="more" />
           </summary>
           <div>
             <label><input type="checkbox" checked={showFurigana} onChange={event => setShowFurigana(event.target.checked)} /> Furigana</label>
@@ -142,14 +139,14 @@ export default function LineDetail({ line, sceneLines, useDemoGlosses = false, p
             </span>
           ))}
         </p>
-        <button type="button" onClick={onReplay} className={`${styles.detailCircle} ${styles.yellowControl}`} aria-label={playing ? "Pause line" : "Play line"}>
-          {playing ? <Icon><path d="M8 5v14M16 5v14" strokeWidth="4" /></Icon> : <Icon><path d="m8 4 13 8-13 8z" fill="currentColor" strokeLinejoin="round" /></Icon>}
+        <button type="button" onClick={onReplay} className={`${styles.detailCircle} ${styles.yellowControl}`} data-playing={playing} aria-label={playing ? "Pause line" : "Play line"}>
+          <MediaIcon name={playing ? "pause" : "play"} size={28} />
         </button>
       </div>
       <div className={styles.translationRow}>
         <p className={styles.detailEnglish} data-large={largeTranslation}>{line.en}</p>
         <button type="button" className={`${styles.detailCircle} ${styles.yellowControl}`} aria-label="Enlarge translation" aria-pressed={largeTranslation} onClick={() => setLargeTranslation(value => !value)}>
-          <Icon><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5M10 7v6M7 10h6" /></Icon>
+          <MediaIcon name="enlarge" size={28} />
         </button>
       </div>
       {!selection ? (
@@ -163,10 +160,10 @@ export default function LineDetail({ line, sceneLines, useDemoGlosses = false, p
             </div>
             <div className={styles.entryActions}>
               <button type="button" className={`${styles.detailCircle} ${styles.yellowControl}`} onClick={() => onPlaySelection(start, end)} aria-label="Play selected word">
-                <Icon><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" /><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14" /></Icon>
+                <MediaIcon name="speak" size={28} />
               </button>
               <button type="button" className={`${styles.detailCircle} ${styles.yellowControl}`} aria-label="Save word" aria-expanded={saveOpen} onClick={() => setSaveOpen(value => !value)}>
-                <Icon><path d="M20 14v5H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6l2 3h2M17 4v8M13 8h8" /></Icon>
+                <MediaIcon name="save" size={28} />
               </button>
             </div>
           </div>

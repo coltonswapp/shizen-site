@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Cta } from "@/components/cta";
+import { MediaIcon } from "@/components/media-icon";
 import { SiteFooter } from "@/components/site-footer";
 import { AskLater, recordCompletion } from "@/components/scene/ask-later";
 import { Transcript, formatTime } from "@/components/scene/transcript";
@@ -115,19 +116,6 @@ export function keyWords(scene: PreparedScene, max = 8) {
   }
   return words.slice(0, max);
 }
-
-// ---- Icons ----
-
-const Icon = ({ children }: { children: ReactNode }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{children}</svg>
-);
-const PlayIcon = () => <Icon><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></Icon>;
-const PauseIcon = () => <Icon><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></Icon>;
-const PrevIcon = () => <Icon><rect x="5" y="5" width="2.5" height="14" rx="1" /><path d="M19 6.2v11.6a1 1 0 0 1-1.55.83L9.6 13.2a1.4 1.4 0 0 1 0-2.4l7.85-5.43A1 1 0 0 1 19 6.2z" /></Icon>;
-const NextIcon = () => <Icon><rect x="16.5" y="5" width="2.5" height="14" rx="1" /><path d="M5 6.2v11.6a1 1 0 0 0 1.55.83l7.85-5.43a1.4 1.4 0 0 0 0-2.4L6.55 5.37A1 1 0 0 0 5 6.2z" /></Icon>;
-const RepeatIcon = () => <Icon><path d="M12 5a7 7 0 1 1-6.93 8h2.03A5 5 0 1 0 12 7v3L7.5 6 12 2v3z" /></Icon>;
-const LoopIcon = () => <Icon><path d="M7 7h9.6l-1.8-1.8L16.2 4l4 4-4 4-1.4-1.2L16.6 9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4zm10 10H7.4l1.8 1.8L7.8 20l-4-4 4-4 1.4 1.2L7.4 15H17a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4z" /></Icon>;
-const AutoPauseIcon = () => <Icon><rect x="4" y="5" width="3" height="14" rx="1" /><rect x="9" y="5" width="3" height="14" rx="1" /><path d="M15 7h5v2h-5zm0 4h5v2h-5zm0 4h5v2h-5z" /></Icon>;
 
 // ---- The page ----
 
@@ -763,7 +751,7 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
       </nav>
       <article className={shellClass} ref={shellRef} aria-label="Japanese listening scene">
         <div className="scene-content" ref={contentRef} inert={detailLine !== null}>
-          <Link className="scene-close" href="/scenes" aria-label="Back to all scenes">×</Link>
+          <Link className="scene-close" href="/scenes" aria-label="Back to all scenes"><MediaIcon name="close" size={18} /></Link>
           <header className="scene-info">
             <img className="scene-art" src={scene.art} width="512" height="512" alt="" fetchPriority="high" />
             <div className="scene-meta">
@@ -794,19 +782,19 @@ export function ScenePage({ scene, others }: { scene: PreparedScene; others: Oth
             </div>
             <div className="play-row">
               <button type="button" className="ctl circle-ctl" onClick={() => setSpeed(next(SPEEDS, speed))} aria-label={`Speed ${speed}×, change with [ and ]`} title="Speed ([ and ])">{speed}×</button>
-              <button type="button" className="ctl" onClick={prevLine} aria-label="Previous line (A)" title="Previous line (A)"><PrevIcon /></button>
-              <button type="button" className="play-btn" onClick={togglePlay} aria-label={playing ? "Pause (Space)" : "Play (Space)"}>
-                {playing ? <PauseIcon /> : <PlayIcon />}
+              <button type="button" className="ctl" onClick={prevLine} aria-label="Previous line (A)" title="Previous line (A)"><MediaIcon name="previous" /></button>
+              <button type="button" className="play-btn" data-playing={playing} onClick={togglePlay} aria-label={playing ? "Pause (Space)" : "Play (Space)"}>
+                <MediaIcon name={playing ? "pause" : "play"} size={30} />
               </button>
-              <button type="button" className="ctl" onClick={nextLine} aria-label="Next line (D)" title="Next line (D)"><NextIcon /></button>
+              <button type="button" className="ctl" onClick={nextLine} aria-label="Next line (D)" title="Next line (D)"><MediaIcon name="next" /></button>
               <button type="button" className="ctl circle-ctl" onClick={() => updateSettings({ english: settings.english === "off" ? "all" : "off" })} aria-pressed={settings.english !== "off"} aria-label="English translations">EN</button>
             </div>
             <div className="controls" role="toolbar" aria-label="More playback and reading controls">
-              <button type="button" className="ctl" onClick={() => repeatLine()} aria-label="Repeat line (S)" title="Repeat line (S)"><RepeatIcon /></button>
-              <button type="button" className="ctl" onClick={() => toggleLoop()} aria-pressed={loopLine >= 0} aria-label="Loop line (R)" title="Loop line (R)"><LoopIcon /></button>
-              <button type="button" className="ctl" onClick={() => setAutoPause((v) => !v)} aria-pressed={autoPause} aria-label="Pause after each line (P)" title="Pause after each line (P)"><AutoPauseIcon /></button>
-              <button type="button" className="ctl" onClick={() => setSettingsOpen((v) => !v)} aria-expanded={settingsOpen} aria-controls="reading-settings" aria-label="Reading settings" title="Reading settings">Aa</button>
-              <button type="button" className="ctl" onClick={openShortcuts} aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)">?</button>
+              <button type="button" className="ctl" onClick={() => repeatLine()} aria-label="Repeat line (S)" title="Repeat line (S)"><MediaIcon name="replay" /></button>
+              <button type="button" className="ctl" onClick={() => toggleLoop()} aria-pressed={loopLine >= 0} aria-label="Loop line (R)" title="Loop line (R)"><MediaIcon name="loop" /></button>
+              <button type="button" className="ctl" onClick={() => setAutoPause((v) => !v)} aria-pressed={autoPause} aria-label="Pause after each line (P)" title="Pause after each line (P)"><MediaIcon name="autoPause" /></button>
+              <button type="button" className="ctl" onClick={() => setSettingsOpen((v) => !v)} aria-expanded={settingsOpen} aria-controls="reading-settings" aria-label="Reading settings" title="Reading settings"><MediaIcon name="reading" /></button>
+              <button type="button" className="ctl" onClick={openShortcuts} aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)"><MediaIcon name="shortcuts" /></button>
             </div>
 
             {settingsOpen && (

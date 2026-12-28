@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { MediaIcon } from "@/components/media-icon";
 import { initStandaloneFeed } from "@/components/home-interactive";
 import { TokenTip } from "@/components/token-tip";
 import type { FeedClip } from "@/lib/feed-clips";
@@ -41,8 +42,8 @@ export function FeedShowcase({ clips, standalone = false }: { clips: FeedClip[];
               <span className={feedStyles.thumbnail}>
                 <img src={clip.media.thumbnail} alt="" width="480" height="360" loading="lazy" />
                 <span className={feedStyles.previewIcon} aria-hidden="true">
-                  <svg className={feedStyles.playIcon} width="17" height="17" viewBox="0 0 18 18"><path d="M6 3.2v11.6L16 9 6 3.2Z" fill="currentColor" /></svg>
-                  <svg className={feedStyles.collapseIcon} width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="m4 11 5-5 5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <MediaIcon name="play" size={22} className={feedStyles.playIcon} />
+                  <MediaIcon name="collapse" size={22} className={feedStyles.collapseIcon} />
                 </span>
               </span>
               <span className={feedStyles.cardCopy}>
@@ -67,14 +68,10 @@ export function FeedShowcase({ clips, standalone = false }: { clips: FeedClip[];
               <p id="feed-play-status" className={feedStyles.status} role="status" hidden></p>
             </div>
             <button type="button" className="play" id="play-feed" aria-label="Play native clip" aria-pressed="false">
-              <svg className="play-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M5 3.2v11.6L15 9 5 3.2Z" fill="currentColor" />
-              </svg>
-              <svg className="pause-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M4.5 3.5h3v11h-3v-11Zm6 0h3v11h-3v-11Z" fill="currentColor" />
-              </svg>
+              <MediaIcon name="play" className="play-icon" />
+              <MediaIcon name="pause" className="pause-icon" />
             </button>
-            <button className={feedStyles.closePreview} id="feed-close" type="button" aria-label="Close clip preview">×</button>
+            <button className={feedStyles.closePreview} id="feed-close" type="button" aria-label="Close clip preview"><MediaIcon name="close" /></button>
           </div>
           <div className={feedStyles.body}>
             <div className={feedStyles.clipSurface} id="feed-clip-surface">
@@ -93,9 +90,7 @@ export function FeedShowcase({ clips, standalone = false }: { clips: FeedClip[];
             <div className={feedStyles.detailSlot}>
               <section className={feedStyles.detail} id="feed-reading" aria-label="This line" aria-hidden="true" inert>
                 <button className={feedStyles.detailBack} type="button" id="feed-back" aria-label="Back to transcript">
-                  <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
-                    <path d="m11.5 4-6 6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <MediaIcon name="back" size={22} />
                 </button>
                 <p className="sentence" id="feed-sentence" lang="ja"></p>
                 <p className="sentence-en" id="feed-sentence-en"></p>

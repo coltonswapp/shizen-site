@@ -3,6 +3,7 @@
 import { useLayoutEffect } from "react";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
+import { MediaIcon } from "@/components/media-icon";
 import { initHome } from "@/components/home-interactive";
 import { SiteFooter } from "@/components/site-footer";
 import { StickerCarousel } from "@/components/sticker-carousel";
@@ -70,12 +71,8 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
               {scenes.demo && <Link className="demo-link" href={scenes.demo}>Open the full scene</Link>}
             </div>
             <button type="button" className="play" id="play-demo" aria-label="Play Takoyaki booth dialogue" aria-pressed="false">
-              <svg className="play-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M5 3.2v11.6L15 9 5 3.2Z" fill="currentColor" />
-              </svg>
-              <svg className="pause-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M4.5 3.5h3v11h-3v-11Zm6 0h3v11h-3v-11Z" fill="currentColor" />
-              </svg>
+              <MediaIcon name="play" className="play-icon" />
+              <MediaIcon name="pause" className="pause-icon" />
             </button>
           </div>
           <section className="conversation" id="chat" aria-label="Conversation"></section>
@@ -83,9 +80,7 @@ export function HomePage({ clips, scenes }: { clips: FeedClip[]; scenes: HomeSce
         <div className="divider" aria-hidden="true"></div>
         <section className="reading" id="reading" aria-label="This line" aria-hidden="true">
           <button className="back" type="button" id="back" aria-label="Back">
-            <svg width="13" height="20" viewBox="0.77 0 13 20" fill="none" aria-hidden="true">
-              <path d="M10 3.5 4 10l6 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"  />
-            </svg>
+            <MediaIcon name="back" size={22} />
           </button>
           <p className="sentence" id="sentence" lang="ja"></p>
           <p className="sentence-en" id="sentence-en"></p>

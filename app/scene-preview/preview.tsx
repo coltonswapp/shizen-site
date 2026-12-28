@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { MediaIcon } from "@/components/media-icon";
 import { Transcript, formatTime } from "@/components/scene/transcript";
 import type { PreparedScene, PreparedToken } from "@/lib/scenes";
 import LineDetail from "@/components/scene/line-detail";
@@ -226,7 +227,7 @@ export default function Preview({ scene }: { scene: PreparedScene }) {
 
   return (
     <main className={styles.preview} style={{ backgroundImage: `url("${scene.art}")` }}>
-      <button className={styles.open} onClick={() => dialog.current?.showModal()}>▶　Open {scene.title}</button>
+      <button className={styles.open} onClick={() => dialog.current?.showModal()}><MediaIcon name="play" size={20} /> Open {scene.title}</button>
       <dialog ref={dialog} aria-label="Scene player concepts" data-view={concept}
         onClose={() => { audio.current?.pause(); setWord(undefined); closeLine(false); }}
         onCancel={e => {
@@ -256,7 +257,7 @@ export default function Preview({ scene }: { scene: PreparedScene }) {
             onPause={e => { setPlaying(false); setTime(e.currentTarget.currentTime); }}
             onSeeked={e => setTime(e.currentTarget.currentTime)}
             onEnded={() => setTime(duration)} />
-          <button className={styles.close} aria-label="Close player" onClick={() => dialog.current?.close()}>×</button>
+          <button className={styles.close} aria-label="Close player" onClick={() => dialog.current?.close()}><MediaIcon name="close" size={18} /></button>
           <header>
             <div className={styles.art} style={{ backgroundImage: `url("${scene.art}")` }} />
             <div className={styles.title}>
@@ -297,7 +298,7 @@ export default function Preview({ scene }: { scene: PreparedScene }) {
               }} />
           )}
           {word && <aside ref={dictionary} role="region" aria-label="Word details">
-              <button aria-label="Close word" onClick={() => closeWord(true)}>×</button>
+              <button aria-label="Close word" onClick={() => closeWord(true)}><MediaIcon name="close" size={16} /></button>
               <strong>{word.surface}</strong>　{word.reading}　·　{word.romaji}
               <div>{word.meaning}</div>
             </aside>}
@@ -320,11 +321,11 @@ export default function Preview({ scene }: { scene: PreparedScene }) {
                 audio.current!.playbackRate = next;
                 setSpeed(next);
               }}>{speed}×</button>
-              <button aria-label="Previous line" onClick={() => play(Math.max(0, active - 1))}><i /></button>
+              <button aria-label="Previous line" onClick={() => play(Math.max(0, active - 1))}><MediaIcon name="previous" size={23} /></button>
               <button className={styles.play} aria-label={playing ? "Pause" : "Play"} onClick={toggle}>
-                {playing ? <b /> : <i />}
+                <MediaIcon name={playing ? "pause" : "play"} size={30} />
               </button>
-              <button aria-label="Next line" onClick={() => play(Math.min(lines.length - 1, active + 1))}><i /></button>
+              <button aria-label="Next line" onClick={() => play(Math.min(lines.length - 1, active + 1))}><MediaIcon name="next" size={23} /></button>
               <button aria-label="English translations" aria-pressed={english} onClick={() => setEnglish(!english)}>EN</button>
             </div>
           </footer>

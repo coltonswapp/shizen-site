@@ -48,14 +48,26 @@
   font-size: 12px;
   font-weight: 700;
   border-radius: 20px;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-control-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-filter);
+  box-shadow: var(--glass-control-shadow);
 }
 .play {
   right: 12px;
   bottom: 12px;
-  width: 43px;
-  height: 43px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-control-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
+  box-shadow: var(--glass-control-shadow);
+  transition: transform .18s ease;
 }
+.card:hover .play { transform: scale(1.06); }
 .play svg { width: 23px; height: 23px; }
 .body {
   display: flex;
@@ -109,4 +121,6 @@
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
   .card:hover { transform: none; }
+  .play { transition: none; }
+  .card:hover .play { transform: none; }
 }
