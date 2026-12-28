@@ -11,7 +11,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import styles from "./preview.module.css";
+import styles from "./immersion-home.module.css";
 
 const stickers = {
   travel: {

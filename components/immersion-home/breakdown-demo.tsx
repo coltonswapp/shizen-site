@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { dict } from "@/content/demo/takoyaki-glosses";
-import styles from "./preview.module.css";
+import styles from "./immersion-home.module.css";
 
 const tokens = [
   { word: "あ", punctuation: "、" },
