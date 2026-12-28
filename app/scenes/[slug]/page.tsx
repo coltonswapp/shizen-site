@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SceneJsonLd } from "@/components/json-ld";
 import { ScenePage } from "@/components/scene/scene-page";
-import { SiteFooter } from "@/components/site-footer";
 import { grammarIdsForScene } from "@/lib/grammar-pages";
 import { findScene, listScenes, otherScenes, prepareScene } from "@/lib/scenes";
 import { pageMetadata } from "@/lib/site";
@@ -43,7 +42,6 @@ export default async function Page({ params }: PageProps<"/scenes/[slug]">) {
     <>
       <SceneJsonLd scene={scene} />
       <ScenePage key={scene.slug} scene={prepareScene({ ...scene, grammar })} others={others} />
-      <SiteFooter />
     </>
   );
 }

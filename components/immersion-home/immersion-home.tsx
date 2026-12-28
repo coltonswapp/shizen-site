@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Cta } from "@/components/cta";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StickerCarousel } from "@/components/sticker-carousel";
 import { APP_STATS } from "@/lib/app-stats";
@@ -144,7 +143,6 @@ export async function ImmersionHome({ editable = false }: { editable?: boolean }
           <Cta placement="close" trackView={!editable} />
         </section>
       </main>
-      <SiteFooter credit="© 2026 Shizen" />
     </>
   );
 

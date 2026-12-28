@@ -7,7 +7,6 @@ const symbols = {
   next: "forward.end.fill",
   replay: "arrow.counterclockwise",
   loop: "repeat.1",
-  autoPause: "pause.rectangle",
   back: "chevron.left",
   close: "xmark",
   breakdown: "chevron.right",

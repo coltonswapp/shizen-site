@@ -1,14 +1,9 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 
-export function SiteFooter({
-  credit = "shizenapp.com",
-}: {
-  credit?: ReactNode;
-}) {
+export function SiteFooter() {
   return (
     <footer className="foot">
-      <span>{credit}</span>
+      <span>© 2026 Shizen</span>
       <nav className="foot-links" aria-label="Site">
         <Link href="/scenes">Free scenes</Link>
         <Link href="/privacy">Privacy</Link>

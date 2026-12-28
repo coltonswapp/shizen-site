@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SceneIndex } from "@/components/scenes-index/scene-index";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GRAMMAR_PATH } from "@/lib/grammar";
 import { sceneCards } from "@/lib/scene-cards";
@@ -33,7 +32,6 @@ export default async function ScenesPage() {
         </header>
         <SceneIndex cards={cards} />
       </main>
-      <SiteFooter />
     </>
   );
 }

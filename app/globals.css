@@ -258,11 +258,13 @@ body {
 }
 
 .foot {
+  max-width: 1192px;
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
-  padding: 0 32px 28px;
+  padding: 24px clamp(16px, 4vw, 32px) 28px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -273,6 +275,7 @@ body {
 .foot a:hover { color: var(--ink); }
 .foot-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
 }
 

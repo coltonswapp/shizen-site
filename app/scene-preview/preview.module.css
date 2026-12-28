@@ -1,4 +1,3 @@
-.preview + :global(.foot) { padding-top: 28px; }
 
 .preview {
   height: 100dvh;
@@ -157,7 +156,7 @@
   & :global(.seg-group) { white-space: nowrap; }
   & :global(.tok):hover { color: black; background: #ffd443; opacity: 1; border-radius: 5px; }
   & :global(.tok.selected) { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
-  & :global(.line-actions), & :global(.romaji), &[data-english=false] :global(.en) { display: none; }
+  & :global(.romaji), &[data-english=false] :global(.en) { display: none; }
 }
 .track, .controls { display: flex; justify-content: space-between; align-items: center; }
 .track {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { pageMetadata } from "@/lib/site";
 
@@ -30,7 +29,6 @@ export default function NotFound() {
           <Link href="/">Back to shizenapp.com</Link>
         </p>
       </main>
-      <SiteFooter />
     </>
   );
 }

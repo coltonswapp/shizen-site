@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Cta } from "@/components/cta";
 import { GrammarExamples } from "@/components/grammar/examples";
 import { LearningArticleJsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { GRAMMAR_PATH, grammarPagePath } from "@/lib/grammar";
 import { MIN_GRAMMAR_EXAMPLES, isGrammarIndexable, listGrammarPages } from "@/lib/grammar-pages";
@@ -97,7 +96,6 @@ export default async function Page({ params }: PageProps<"/learn/grammar/[slug]"
           </div>
         </article>
       </main>
-      <SiteFooter />
     </>
   );
 }
