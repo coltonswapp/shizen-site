@@ -143,7 +143,9 @@ function adaptClip(clip: StudioClip, fallback: FeedClip): FeedClip {
 
 export async function getFeedClips(): Promise<FeedClip[]> {
   "use cache";
-  cacheLife("hours");
+  // Hourly, but never expiring: the homepage takes its shortest limit, and an
+  // expired page can't be served while the Studio is down.
+  cacheLife({ stale: 300, revalidate: 3600 });
 
   // The snapshot pins the gallery order and provides a fallback for each clip.
   return Promise.all(snapshot.clips.map(async (fallback) => {

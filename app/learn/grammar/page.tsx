@@ -7,18 +7,20 @@ import { isGrammarIndexable, listGrammarPages } from "@/lib/grammar-pages";
 import { pageMetadata } from "@/lib/site";
 import "./grammar.css";
 
-const lessons = listGrammarPages();
+export async function generateMetadata(): Promise<Metadata> {
+  const lessons = await listGrammarPages();
+  return {
+    ...pageMetadata({
+      title: "Japanese grammar in conversation",
+      description: "Explore Japanese grammar in everyday dialogues with explanations, forms, and examples you can listen to.",
+      path: GRAMMAR_PATH,
+    }),
+    robots: { index: lessons.some(isGrammarIndexable), follow: true },
+  };
+}
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Japanese grammar in conversation",
-    description: "Explore Japanese grammar in everyday dialogues with explanations, forms, and examples you can listen to.",
-    path: GRAMMAR_PATH,
-  }),
-  robots: { index: lessons.some(isGrammarIndexable), follow: true },
-};
-
-export default function GrammarIndexPage() {
+export default async function GrammarIndexPage() {
+  const lessons = await listGrammarPages();
   return (
     <>
       <SiteHeader />

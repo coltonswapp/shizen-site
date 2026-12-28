@@ -1,0 +1,38 @@
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.carousel {
+  overflow: hidden;
+  margin: 20px 0 -24px;
+  padding: 24px 0 48px;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.track, .sequence { display: flex; align-items: center; width: max-content; }
+.track { animation: drift 56s linear infinite; }
+
+.sequence img {
+  flex: none;
+  display: block;
+  height: 240px;
+  width: auto;
+  margin: 18px 28px;
+  filter: drop-shadow(0 10px 18px #0002);
+}
+
+.sequence img:nth-child(odd) { rotate: -3deg; }
+.sequence img:nth-child(even) { rotate: 3deg; }
+
+.carousel[data-compact="true"] { margin: 0 0 26px; padding: 10px 0 26px; }
+.carousel[data-compact="true"] img { height: clamp(128px, 19vw, 218px); }
+.carousel[data-compact="true"]:hover .track { animation-play-state: paused; }
+
+@media (max-width: 860px) {
+  .carousel { margin-top: 8px; padding: 18px 0 36px; }
+  .sequence img { height: 160px; margin: 12px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel { overflow-x: auto; }
+  .track { animation: none; }
+  .sequence + .sequence { display: none; }
+}

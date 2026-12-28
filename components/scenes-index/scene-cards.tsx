@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MediaIcon } from "@/components/media-icon";
 import type { SceneCard } from "@/lib/scene-cards";
 import styles from "./scene-cards.module.css";
 
@@ -20,9 +21,7 @@ export function SceneCards({ cards, eager = false }: { cards: SceneCard[]; eager
               <img src={card.art} alt="" width="512" height="512" loading={eager && index < 3 ? "eager" : "lazy"} />
               <span className={styles.level}>{card.level}</span>
               <span className={styles.play} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-                </svg>
+                <MediaIcon name="play" />
               </span>
             </div>
             <div className={styles.body}>

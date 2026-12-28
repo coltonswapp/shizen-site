@@ -11,13 +11,16 @@ import { MIN_GRAMMAR_EXAMPLES, isGrammarIndexable, listGrammarPages } from "@/li
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import "../grammar.css";
 
-export function generateStaticParams() {
-  return listGrammarPages().map(({ slug }) => ({ slug }));
+// Finish the page before answering, so an unknown slug gets a real 404 status.
+export const ensureStatic = "navigation";
+
+export async function generateStaticParams() {
+  return (await listGrammarPages()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/learn/grammar/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const lesson = listGrammarPages().find((page) => page.slug === slug);
+  const lesson = (await listGrammarPages()).find((page) => page.slug === slug);
   if (!lesson) return {};
   return {
     ...pageMetadata({ title: lesson.title, description: lesson.description, path: grammarPagePath(slug), openGraphType: "article" }),
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/grammar/[sl
 
 export default async function Page({ params }: PageProps<"/learn/grammar/[slug]">) {
   const { slug } = await params;
-  const lessons = listGrammarPages();
+  const lessons = await listGrammarPages();
   const lesson = lessons.find((page) => page.slug === slug);
   if (!lesson) notFound();
 

@@ -13,6 +13,10 @@
   padding-block: clamp(32px, 4vw, 56px);
 }
 
+.feed.standalone { background: transparent; border: 0; }
+.standalone .heading { margin-bottom: 28px; }
+.standalone .heading h1 { margin: 8px 0 12px; font-size: clamp(34px, 5vw, 54px); letter-spacing: -.055em; line-height: 1.03; text-wrap: balance; }
+
 .feed .heading :global(.setting),
 .feed .clipInfo :global(.setting) {
   color: var(--feed-ink-muted);
@@ -36,9 +40,12 @@
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--feed-border);
+  border: 1px solid var(--glass-rim);
   border-radius: 100px;
-  background: #dce0e5;
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-filter);
+  box-shadow: var(--glass-shadow);
 }
 
 .views button,
@@ -55,12 +62,11 @@
 
 .views button[aria-pressed="true"],
 .closePreview {
-  background: var(--card);
-  box-shadow: 0 1px 2px #0002;
+  background: var(--glass-dense);
+  box-shadow: var(--glass-shadow);
 }
 
-.views button:hover,
-.closePreview:hover {
+.views button:hover {
   background: #fffc;
 }
 
@@ -101,16 +107,22 @@
   height: 44px;
   margin-bottom: 14px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--glass-rim);
   border-radius: 50%;
-  background: var(--feed-hover);
+  background: var(--glass-control-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
+  box-shadow: var(--glass-control-shadow);
   color: inherit;
   cursor: pointer;
 }
 
 .detailBack:hover {
-  background: #dce0e5;
+  background: var(--glass-surface);
 }
+
+.detailBack, .closePreview { transition: transform .18s ease; }
+.detailBack:active, .closePreview:active { transform: scale(.94); }
 
 .wordTooltip {
   position: fixed;
@@ -139,6 +151,11 @@
   border-bottom: 1px solid var(--feed-divider);
 }
 
+.clipBar :global(.play), .clipBar .closePreview {
+  width: 48px;
+  height: 48px;
+}
+
 .clipInfo {
   flex: 1;
   min-width: 0;
@@ -153,11 +170,15 @@
 
 .closePreview {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
   display: none;
-  font-size: 23px;
+  padding: 0;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-control-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
+  box-shadow: var(--glass-control-shadow);
 }
+.closePreview:hover { background: var(--glass-surface); }
 
 .feed[data-feed-view="gallery"] .closePreview {
   display: inline-grid;
@@ -219,13 +240,20 @@
   inset: auto 10px 10px auto;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--feed-panel);
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-control-surface);
+  -webkit-backdrop-filter: var(--glass-control-filter);
+  backdrop-filter: var(--glass-control-refraction);
   color: #262b33;
-  box-shadow: 0 1px 8px #0004;
+  box-shadow: var(--glass-control-shadow);
+  transition: transform .18s ease;
 }
+
+.card:hover .previewIcon { transform: scale(1.06); }
+.card[aria-expanded="true"] .previewIcon { background: var(--glass-control-active); }
 
 .collapseIcon,
 .card[aria-expanded="true"] .playIcon {
@@ -327,10 +355,6 @@
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.feed .clipBar :global(.play.on) {
-  background: #dce0e5;
 }
 
 .preview[data-reading] .clipBar :global(.play) {
@@ -437,11 +461,16 @@
   transform: none;
 }
 
+.feed .body :global(.line:is(:hover, .on) .shell) {
+  transform: none;
+}
+
 .feed .body :global(.line .bubble) {
   padding: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
@@ -464,9 +493,12 @@
   line-height: 1.65;
 }
 
-.body :global(.line .glow),
-.body :global(.line .bubble::after) {
+.feed .body :global(.line .glow) {
   display: none;
+}
+
+.feed .body :global(.line .bubble)::after {
+  content: none;
 }
 
 @media (min-width: 761px) {
@@ -636,7 +668,11 @@
   .feed .body,
   .media,
   .clipSurface,
-  .detailSlot {
+  .detailSlot,
+  .previewIcon,
+  .detailBack,
+  .closePreview {
     transition: none;
   }
+  .card:hover .previewIcon, .detailBack:active, .closePreview:active { transform: none; }
 }

@@ -20,6 +20,7 @@ export const STATIC_ROUTES: SiteRoute[] = [
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3, lastModified: new Date("2026-12-17T00:00:00.000Z") },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/app", changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-12-17T00:00:00.000Z") },
+  { path: "/feed", changeFrequency: "weekly", priority: 0.8 },
   { path: "/scenes", changeFrequency: "weekly", priority: 0.9, lastModified: new Date("2026-12-18T00:00:00.000Z") },
 ];
 
@@ -28,6 +29,7 @@ export const UNLISTED_ROUTES: string[] = [
   "/scenes/[slug]", // one entry per scene, from lib/scenes.ts
   "/learn/grammar", // listed once when at least one grammar page is indexable
   "/learn/grammar/[slug]", // only reviewed lessons with enough free audio examples
+  "/homepage-preview", // local-only homepage mockup
   "/scene-preview", // local-only design comparison
 ];
 

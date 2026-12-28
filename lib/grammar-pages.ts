@@ -143,15 +143,16 @@ function resolveExamples(references: ExampleReference[], scenes: Scene[]): Gramm
   return examples;
 }
 
-export function listGrammarPages(scenes = listScenes()): GrammarPage[] {
+function grammarPagesFor(scenes: Scene[]): GrammarPage[] {
   return LESSONS.map((lesson) => {
     const { references, ...details } = lesson;
     return { ...details, pattern: grammarLabel(lesson.id).pattern, examples: resolveExamples(references, scenes) };
   });
 }
 
-export function hasGrammarPage(slug: string) {
-  return LESSONS.some((lesson) => lesson.slug === slug);
+/** Every guide, with examples from the scenes that are free right now. */
+export async function listGrammarPages(): Promise<GrammarPage[]> {
+  return grammarPagesFor(await listScenes());
 }
 
 export function isGrammarIndexable(page: GrammarPage): page is GrammarPage & { reviewedAt: string } {
@@ -159,5 +160,5 @@ export function isGrammarIndexable(page: GrammarPage): page is GrammarPage & { r
 }
 
 export function grammarIdsForScene(scene: Scene) {
-  return listGrammarPages([scene]).filter((page) => page.examples.length > 0).map((page) => page.id);
+  return grammarPagesFor([scene]).filter((page) => page.examples.length > 0).map((page) => page.id);
 }

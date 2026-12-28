@@ -1,0 +1,12 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: 12px;
+}
+
+.main { flex: 1; padding-bottom: 42px; }
+
+@media (max-width: 760px) {
+  .page { padding-top: 8px; }
+}
