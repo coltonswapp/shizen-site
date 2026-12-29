@@ -14,6 +14,7 @@ const symbols = {
   more: "ellipsis",
   reading: "textformat.size",
   enlarge: "plus.magnifyingglass",
+  external: "arrow.up.right",
   speak: "speaker.wave.2.fill",
   save: "bookmark",
   shortcuts: "keyboard",
