@@ -12,10 +12,13 @@ export async function GET(_request: Request, context: RouteContext<"/beta/[featu
   const testFlight = testFlightJoinURL();
   const content = validSlug
     ? `<h1>Open the Shizen beta</h1>
-       <p>Install or update Shizen in TestFlight on your iPhone, then tap the original invitation again from Messages or Mail.</p>
+       <p>Already have Shizen on your iPhone? Open it to activate this beta feature.</p>
+       <a class="open-app" href="shizen://beta/${feature}">Open Shizen</a>
+       <p>If you need the app or the feature doesn’t open, install or update Shizen in TestFlight, then try again.</p>
        ${testFlight
          ? `<a href="${testFlight}">Get Shizen in TestFlight</a>`
-         : "<p>Use the TestFlight invitation from the person who sent you this link.</p>"}`
+         : "<p>Use the TestFlight invitation from the person who sent you this link.</p>"}
+       <p>You can also tap the original beta link from Messages or Mail.</p>`
     : `<h1>This beta link is invalid</h1>
        <p>Open the original link or ask the sender for a new one.</p>`;
 
@@ -30,7 +33,9 @@ export async function GET(_request: Request, context: RouteContext<"/beta/[featu
     body { margin: 0; background: #f7f5ef; color: #292720; font: 1rem/1.55 system-ui, sans-serif; }
     main { box-sizing: border-box; max-width: 34rem; margin: 12vh auto 0; padding: 1.5rem; }
     h1 { margin: .35em 0; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; }
-    a { display: inline-block; padding: .75rem 1rem; background: #ffdc63; color: inherit; border-radius: .6rem; font-weight: 650; }
+    a { color: inherit; font-weight: 650; text-underline-offset: .18em; }
+    .open-app { display: inline-block; padding: .75rem 1rem; background: #ffdc63; border-radius: .6rem; text-decoration: none; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   </style>
 </head>
 <body><main><span>Shizen</span>${content}</main></body>
