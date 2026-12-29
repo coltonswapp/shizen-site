@@ -12,13 +12,13 @@ export async function GET(_request: Request, context: RouteContext<"/beta/[featu
   const testFlight = testFlightJoinURL();
   const content = validSlug
     ? `<h1>Open the Shizen beta</h1>
-       <p>Already have Shizen on your iPhone? Open it to activate this beta feature.</p>
+       <p>Already have Shizen on your iPhone? Open the app below.</p>
        <a class="open-app" href="shizen://beta/${feature}">Open Shizen</a>
-       <p>If you need the app or the feature doesn’t open, install or update Shizen in TestFlight, then try again.</p>
+       <p>If the beta feature doesn’t open, tap the original beta link from Messages or Mail.</p>
+       <p>Need to install or update Shizen? Use TestFlight on your iPhone.</p>
        ${testFlight
          ? `<a href="${testFlight}">Get Shizen in TestFlight</a>`
-         : "<p>Use the TestFlight invitation from the person who sent you this link.</p>"}
-       <p>You can also tap the original beta link from Messages or Mail.</p>`
+         : "<p>Use the TestFlight invitation from the person who sent you this link.</p>"}`
     : `<h1>This beta link is invalid</h1>
        <p>Open the original link or ask the sender for a new one.</p>`;
 
