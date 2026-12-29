@@ -1,0 +1,51 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 7svh, 64px);
+  width: min(100%, 30rem);
+  min-height: calc(100svh - 146px);
+  margin: 0 auto;
+  padding: clamp(32px, 7svh, 64px) 24px 32px;
+  text-align: center;
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0 auto 24px;
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.page .openApp {
+  justify-content: center;
+  gap: 8px;
+  min-width: 10rem;
+  height: 52px;
+}
+
+.help {
+  margin: 36px auto 0;
+  padding: 2px 16px;
+  border-radius: 22px;
+  background: var(--fill);
+  text-align: left;
+}
+
+.help p {
+  margin: 0;
+  padding: 12px 0;
+  color: #54545b;
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+
+.help p + p { border-top: 1px solid var(--line); }
+.help strong { display: block; margin-bottom: 2px; }
+.help :is(strong, a) { color: var(--ink); font-weight: 600; }
+.help a { text-underline-offset: .18em; }
+.page a:focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }
+.appIcon { display: block; border-radius: 14px; }

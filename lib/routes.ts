@@ -29,6 +29,7 @@ export const UNLISTED_ROUTES: string[] = [
   "/scenes/[slug]", // one entry per scene, from lib/scenes.ts
   "/learn/grammar", // listed once when at least one grammar page is indexable
   "/learn/grammar/[slug]", // only reviewed lessons with enough free audio examples
+  "/beta/[feature]", // shared directly with testers
   "/homepage-preview", // local-only homepage mockup
   "/scene-preview", // local-only design comparison
 ];

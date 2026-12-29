@@ -4,6 +4,17 @@ import { SITE_URL } from "./lib/site";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    return [{
+      source: "/beta/:feature",
+      headers: [
+        { key: "Cache-Control", value: "no-store" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'none'" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "X-Robots-Tag", value: "noindex, nofollow" },
+      ],
+    }];
+  },
   // Run the www redirects before normalizing trailing slashes.
   skipTrailingSlashRedirect: true,
   async redirects() {
